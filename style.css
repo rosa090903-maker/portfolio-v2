@@ -981,3 +981,40 @@ html.home-on .tools.on:not(.off){opacity:var(--p);pointer-events:auto}
 .tl-g{align-items:flex-start}
 .tl-hint{position:fixed;left:calc(var(--gut,48px) - 10px);top:50%;translate:0 -50%;margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--k);opacity:0;pointer-events:none;z-index:44;transition:opacity .4s}
 html.home-on .tools.on:not(.open):not(.off) + .tl-hint{opacity:.5}
+
+/* 이름: 대문자 · Noto Serif KR Medium (덜 두껍게) */
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-weight:500;letter-spacing:-.01em;text-transform:uppercase}
+html :is(.pp,.wg) b.serif.name:not(.ko){font-size:min(calc(var(--fs,40vh) * .84),11.6vw)}
+html .pv-w b.serif{font-size:19cqh}
+
+/* Echo: 쇠 · 자석 — 금속 띠 그라데이션 위에 거친 그레인 (외곽선은 짙은 회색 그대로) */
+[data-theme="colony"] :is(.pp,.pv) b:not(#x){color:transparent;text-shadow:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .11 0 0 0 0 .13 1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(180deg,rgba(255,255,255,0) 0 3px,rgba(60,64,72,.07) 3px 4px),linear-gradient(180deg,#fdfdfe 0%,#e4e6ea 34%,#9da1aa 50%,#eef0f3 62%,#c4c7ce 84%,#f6f7f9 100%);
+  background-size:140px 140px,100% 100%,100% 100%;-webkit-background-clip:text;background-clip:text}
+[data-theme="colony"] :is(.pp,.pv) b.ko:not(#x){-webkit-text-stroke:.035em #c8321f}
+
+/* Static: 이름은 흰 글자 + 검정 외곽선 */
+[data-theme="static"] :is(.pp,.pv,.wg) b.name:not(#x),[data-theme="static"] .pv-w b.serif:not(#x){color:#fff;-webkit-text-stroke:.03em #0c0c0c;paint-order:stroke fill;text-shadow:none}
+
+/* 테마 링: 점 · 알약 모양 없이 — 적용된 화면(미리보기)만 보인다 (누르는 자리는 그대로) */
+.rg-pill{opacity:0}
+.rg-notch{display:none}
+
+/* 드래그 Tools 걷어냄 */
+.tools,.tl-hint{display:none!important}
+
+/* Tools 로 가는 빛: 펼친 화면 위쪽, 왼쪽 → 오른쪽으로 흐른다 */
+.to-tools{position:fixed;left:50%;top:30px;translate:-50% 0;z-index:44;display:flex;align-items:center;gap:14px;width:min(560px,44vw);
+  color:var(--k);text-decoration:none;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .6s}
+html.home-on .to-tools.on:not(.off){opacity:1;pointer-events:auto}
+html.bc-on .to-tools{opacity:0!important;pointer-events:none!important}
+.tt-line{position:relative;flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--k) 22%,transparent) 30%,color-mix(in srgb,var(--k) 30%,transparent));overflow:visible}
+.tt-glint{position:absolute;top:-6px;left:0;width:34%;height:13px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--k) 70%,transparent),transparent 70%);filter:blur(3px);
+  translate:calc(-100% + var(--sw,0) * 290%) 0;animation:tt-run 2.6s cubic-bezier(.5,0,.2,1) infinite}
+.tt-glint::after{content:"";position:absolute;left:10%;right:10%;top:6px;height:1px;background:linear-gradient(90deg,transparent,var(--k),transparent)}
+@keyframes tt-run{0%{left:-10%;opacity:0}15%{opacity:1}80%{opacity:1}100%{left:96%;opacity:0}}
+.to-tools span{white-space:nowrap;transition:translate .5s var(--ease)}
+.to-tools:hover span,.to-tools:focus-visible span{translate:5px 0}
+.to-tools:hover .tt-glint{animation-duration:1.2s}
+html.tt-go body{opacity:0;translate:-3vw 0;transition:opacity .5s ease,translate .55s var(--ease)}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools — KIM YEWON</title>
+<meta name="theme-color" content="#eef0f3">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#141416;--k2:#6d7078;--line:rgba(20,20,22,.12);--bg:#eef0f3;--ease:cubic-bezier(.22,1,.36,1);
+  --sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;--serif:"Nanum Myeongjo",serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--k);font-family:var(--sans)}
+body{background:radial-gradient(90% 70% at 85% 0%,#fff 0%,rgba(255,255,255,0) 60%),radial-gradient(60% 60% at 0% 100%,#dfe3ea,rgba(223,227,234,0) 70%),var(--bg);
+  animation:in .8s var(--ease) both}
+@keyframes in{from{opacity:0;translate:3vw 0}}
+html.out body{opacity:0;translate:3vw 0;transition:opacity .45s,translate .5s var(--ease)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .52 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.mono{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.back{position:fixed;left:48px;top:22px;z-index:5;padding:9px 13px;border:1px solid var(--line);border-radius:3px;text-decoration:none;background:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
+.back:hover{background:#fff}
+header{padding:15vh 48px 5vh;display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+h1{margin:0;font-weight:700;font-size:clamp(72px,13vw,210px);line-height:.8;letter-spacing:-.06em}
+h1 em{font-family:var(--serif);font-style:normal;font-weight:400;letter-spacing:-.04em;font-size:.42em;margin-left:.15em;vertical-align:.9em;color:var(--k2)}
+.intro{max-width:380px;margin:0 0 .6em;font-size:15px;line-height:1.7;color:#3a3c42;word-break:keep-all}
+.intro b{font-weight:600;color:var(--k)}
+
+.map{position:relative;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:7vw;padding:4vh 48px 14vh}
+.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wires path{fill:none;stroke:var(--k);stroke-width:1;opacity:.16;transition:opacity .4s,stroke-width .4s}
+.wires path.on{opacity:.85;stroke-width:1.4}
+.wires path.dim{opacity:.04}
+
+.pjs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;align-self:center;position:relative;z-index:1}
+.pj{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;padding:12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,255,255,.55);border:1px solid var(--line);transition:background .35s,box-shadow .35s,opacity .35s,translate .45s var(--ease)}
+.pj img{width:86px;height:64px;object-fit:cover;border-radius:5px;display:block}
+.pj b{display:block;font-size:19px;font-weight:600;letter-spacing:-.03em}
+.pj b.serif{font-family:var(--serif);font-weight:800}
+.pj small{display:block;margin-top:5px;font-size:12px;color:var(--k2);line-height:1.5}
+.pj .n{margin-top:8px;color:var(--k2);font-size:10px}
+.pj.on{background:#fff;box-shadow:0 14px 30px -18px rgba(0,0,0,.35);translate:6px 0}
+
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:34px 28px;position:relative;z-index:1}
+.grp h2{margin:0 0 14px;font-weight:500;color:var(--k2)}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tl{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:12px;background:#f4f5f7;border:1px solid transparent;
+  transition:background .35s,border-color .35s,opacity .35s,translate .45s var(--ease);opacity:0;animation:tl-in .7s var(--ease) forwards;animation-delay:calc(.25s + var(--d) * 45ms)}
+@keyframes tl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ic{position:relative;flex:none;width:46px;height:46px;border-radius:11px;display:grid;place-items:center;overflow:hidden;
+  background:var(--bgc,#1b1c20);color:var(--fg,#fff);font-weight:700;font-size:13px;letter-spacing:-.02em;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+.ic.img{background:none;box-shadow:none}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.tl b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+.tl small{display:block;margin-top:2px;font-size:12px;color:var(--k2)}
+.tl.on{background:#fff;border-color:var(--line);translate:4px 0}
+.map.hov .pj:not(.on),.map.hov .tl:not(.on){opacity:.32}
+
+.note{padding:0 48px 8vh;color:var(--k2);font-size:12px}
+@media (max-width:860px){.map{grid-template-columns:1fr}.wires{display:none}header{padding:12vh 22px 4vh}.map,.note{padding-left:22px;padding-right:22px}.back{left:22px}}
+@media (prefers-reduced-motion:reduce){body,.tl{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<a class="back mono" href="index.html#work">← Work</a>
+<header>
+  <h1>Tools<em>도구</em></h1>
+  <p class="intro">손으로 다루는 그래픽 툴부터 3D, 코드, AI 까지. 왼쪽의 <b>프로젝트</b>에 올리면 그 작업에 쓴 툴이, 툴에 올리면 그 툴로 만든 프로젝트가 이어집니다.</p>
+</header>
+<section class="map" aria-label="프로젝트와 툴">
+  <svg class="wires" aria-hidden="true"></svg>
+  <ul class="pjs"></ul>
+  <div class="groups"></div>
+</section>
+<p class="note mono">Tools · Kim Yewon · 2026</p>
+<script>
+(() => {
+  // 툴: id · 이름 · 쓰임 · 아이콘이 없을 때 보이는 글자와 색
+  const GROUPS = [
+    ['Graphic', [['figma', 'Figma', 'UI · 프로토타입'], ['illustrator', 'Illustrator', '그래픽 · 타이포'], ['photoshop', 'Photoshop', '이미지 합성 · 보정'], ['indesign', 'InDesign', '편집 · 인쇄물'], ['lightroom', 'Lightroom', '사진 보정']]],
+    ['3D · Make', [['rhino', 'Rhino 8', '형태 모델링'], ['keyshot', 'KeyShot', '렌더링'], ['bambu', 'Bambu Studio', '3D 프린트'], ['arduino', 'Arduino', '센서 · 반응']]],
+    ['Code', [['web', 'HTML · CSS · JS', '웹 구현', '</>', '#e8572a'], ['three', 'three.js', 'WebGL · 입자', '3js', '#111'], ['github', 'GitHub', '배포 · 버전 관리']]],
+    ['AI', [['claude', 'Claude Code', '터미널에서 대화로 코딩'], ['chatgpt', 'ChatGPT', '아이디어 · 정리', 'GPT', '#0d0d0d'], ['higgsfield', 'Higgsfield', 'AI 이미지 · 영상', 'Hf', '#2b2b2b']]],
+  ];
+  // 프로젝트 → 쓴 툴
+  const PROJECTS = [
+    { id: 'morph', name: 'morph lab.', serif: true, sub: '일곱 가지 자연현상을 규칙으로 옮긴 웹 실험실', img: 'assets/morph-lab.jpg', href: 'project.html?p=morph-lab', tools: ['figma', 'chatgpt', 'claude', 'higgsfield'] },
+    { id: 'cmf', name: 'Kelp · CMF', sub: '다시마와 글리세린으로 만든 화분 커버', img: 'assets/kelp.jpg', href: 'project.html?p=kelp-cmf', tools: ['illustrator', 'photoshop', 'lightroom', 'figma'] },
+    { id: 'site', name: 'This Site', sub: '지금 보고 있는 이 포트폴리오', img: 'assets/site-posters.png', href: 'project.html?p=portfolio-v2', tools: ['claude', 'web', 'three', 'github'] },
+  ];
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const map = $('.map'), svg = $('.wires');
+  let d = 0;
+  $('.groups').innerHTML = GROUPS.map(([g, list]) => `<div class="grp"><h2 class="mono">${g}</h2><ul>${list.map(([id, n, k, m, c]) =>
+    `<li class="tl" data-id="${id}" tabindex="0" style="--d:${d++}"><span class="ic img" style="${c ? `--bgc:${c}` : ''}"><img src="assets/tools/${id}.png" alt="" onerror="this.parentNode.classList.remove('img');this.parentNode.textContent='${m || n[0]}'"></span><span><b>${n}</b><small>${k}</small></span></li>`).join('')}</ul></div>`).join('');
+  $('.pjs').innerHTML = PROJECTS.map((p, i) => `<li><a class="pj" data-id="${p.id}" href="${p.href}"><img src="${p.img}" alt=""><span><b class="${p.serif ? 'serif' : ''}">${p.name}</b><small>${p.sub}</small><span class="n mono">${p.tools.length} tools</span></span></a></li>`).join('');
+
+  // 선: 프로젝트 오른쪽 끝 → 툴 아이콘 왼쪽 끝
+  const wires = [];
+  function draw() {
+    const m = map.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${m.width} ${m.height}`);
+    svg.innerHTML = ''; wires.length = 0;
+    PROJECTS.forEach(p => {
+      const a = $(`.pj[data-id="${p.id}"]`).getBoundingClientRect();
+      p.tools.forEach(t => {
+        const b = $(`.tl[data-id="${t}"] .ic`).getBoundingClientRect();
+        const x1 = a.right - m.left, y1 = a.top + a.height / 2 - m.top, x2 = b.left - m.left - 4, y2 = b.top + b.height / 2 - m.top, k = Math.max(60, (x2 - x1) * .5);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M${x1},${y1} C${x1 + k},${y1} ${x2 - k},${y2} ${x2},${y2}`);
+        svg.appendChild(path); wires.push({ p: p.id, t, path });
+      });
+    });
+  }
+  function light(kind, id) {
+    const pjs = new Set(), tls = new Set();
+    if (kind === 'p') { pjs.add(id); PROJECTS.find(p => p.id === id).tools.forEach(t => tls.add(t)); }
+    if (kind === 't') { tls.add(id); PROJECTS.forEach(p => { if (p.tools.includes(id)) pjs.add(p.id); }); }
+    map.classList.toggle('hov', !!kind);
+    $$('.pj').forEach(el => el.classList.toggle('on', pjs.has(el.dataset.id)));
+    $$('.tl').forEach(el => el.classList.toggle('on', tls.has(el.dataset.id)));
+    wires.forEach(w => { const on = kind === 'p' ? w.p === id : kind === 't' ? w.t === id : false; w.path.classList.toggle('on', on); w.path.classList.toggle('dim', !!kind && !on); });
+  }
+  $$('.pj').forEach(el => { el.addEventListener('pointerenter', () => light('p', el.dataset.id)); el.addEventListener('focus', () => light('p', el.dataset.id)); });
+  $$('.tl').forEach(el => { el.addEventListener('pointerenter', () => light('t', el.dataset.id)); el.addEventListener('focus', () => light('t', el.dataset.id)); });
+  $$('.pj,.tl').forEach(el => { el.addEventListener('pointerleave', () => light()); el.addEventListener('blur', () => light()); });
+
+  // 툴 카드가 다 올라온 뒤 선을 긋는다
+  addEventListener('load', () => setTimeout(draw, 50)); setTimeout(draw, 1200);
+  addEventListener('resize', draw);
+  if (document.fonts) document.fonts.ready.then(draw);
+
+  // 돌아갈 때도 옆으로 넘어가듯
+  $('.back').addEventListener('click', e => { e.preventDefault(); const to = e.currentTarget.href; document.documentElement.classList.add('out'); setTimeout(() => { location.href = to; }, 420); });
+  addEventListener('pageshow', () => document.documentElement.classList.remove('out'));
+})();
+</script>
+</body>
+</html>

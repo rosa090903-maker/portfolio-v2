@@ -38,7 +38,6 @@
     about: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#146466'], ['#c92f1c'], ['#5aaba9'], ['#e2e2c4']] },
     cmf: { kind: 'mk', name: 'Marker', w: .026, colors: [['#000000', 'Black'], ['#7d39eb', 'Violet'], ['#c6ff33', 'Lime'], ['#ffffff', 'White']] },
     site: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#d9d9de'], ['#c23a1c'], ['#22e2f0'], ['#ffd400']] },
-    tools: { kind: 'mk', name: 'Marker', w: .026, colors: [['#000000', 'Black'], ['#1c4ea6', 'Blue'], ['#ff5fa8', 'Pink'], ['#ffffff', 'White']] },
     web: { kind: 'glow', name: 'Glow pen', w: .034, colors: [['#d8312c', 'Parsing', '#ff8fa0'], ['#46661c', 'Planning', '#eaff6e'], ['#5b5ff0', 'Reasoning', '#d2dcff']] },
   };
   const ZOOM_AT = .45;          // 최대 확대의 몇 % 부터 펜이 나오나
@@ -101,15 +100,17 @@
   tray.innerHTML = `<p class="pens-l mono"><b></b><span></span></p><div class="pens-row"></div>
     <p class="pens-act mono"><button type="button" class="pens-hand"><span class="sw"><span class="en">Hand</span><span class="ko" lang="ko" aria-hidden="true">손</span></span></button><button type="button" class="pens-undo"><span class="sw"><span class="en">Undo</span><span class="ko" lang="ko" aria-hidden="true">되돌리기</span></span></button><button type="button" class="pens-x"><span class="sw"><span class="en">Clear</span><span class="ko" lang="ko" aria-hidden="true">지우기</span></span></button></p>`;
   document.body.appendChild(tray);
-  const TOOLS = [['Graphic', [['Figma', 'UI · 프로토타입'], ['Illustrator', '그래픽 · 타이포'], ['Photoshop', '이미지 합성'], ['InDesign', '편집 · 인쇄물'], ['Lightroom', '사진 보정']]],
-    ['3D', [['Rhino 8', '형태 모델링'], ['KeyShot', '렌더링'], ['Bambu Studio', '3D 프린트']]],
-    ['Make', [['Arduino', '센서 · 반응']]],
-    ['Code', [['HTML · CSS · JS', '웹 구현'], ['three.js', 'WebGL · 입자'], ['GitHub', '배포 · 버전 관리']]],
-    ['AI', [['Claude Code', '코드를 대화로'], ['ChatGPT', '아이디어 · 정리']]]];
-  const tools = document.createElement('nav'); tools.className = 'tools mono'; tools.setAttribute('aria-label', 'Tools');
-  tools.innerHTML = `<b>Tools</b>${TOOLS.map(([g, list]) => `<span class="tl-g"><i>${g}</i>${list.map(([n, k]) => `<span class="tl" tabindex="0">${sw(n, k)}</span>`).join('')}</span>`).join('')}`;
-  document.body.appendChild(tools);
-  const tHint = document.createElement('p'); tHint.className = 'tl-hint mono'; tHint.setAttribute('aria-hidden', 'true'); tHint.textContent = 'Drag → Tools'; document.body.appendChild(tHint);
+  // Tools: 펼친 화면 위쪽에 오른쪽으로 흐르는 빛 — 누르거나 옆으로 넘기면 Tools 페이지로 넘어간다
+  const toTools = document.createElement('a'); toTools.className = 'to-tools mono'; toTools.href = 'tools.html'; toTools.setAttribute('aria-label', 'Tools');
+  toTools.innerHTML = `<i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><span>${sw('Tools →', '툴 →')}</span>`;
+  document.body.appendChild(toTools);
+  let leaving = false;
+  function goTools() {
+    if (leaving) return; leaving = true; drum(2);
+    root.classList.add('tt-go'); setTimeout(() => { location.href = 'tools.html'; }, 560);
+  }
+  addEventListener('pageshow', () => { leaving = false; root.classList.remove('tt-go'); });
+  toTools.addEventListener('click', e => { e.preventDefault(); goTools(); });
   const bc = document.createElement('div'); bc.className = 'bc'; bc.id = 'bc'; bc.setAttribute('aria-hidden', 'true');
   bc.innerHTML = `
     <div class="bc-stage">
@@ -226,7 +227,7 @@
     posters.forEach((el, k) => el.classList.toggle('full', s === 'full' && k === i));
     state = s; layout();
     drum(s === 'spread' ? 2 : 6);
-    tools.classList.toggle('on', s === 'spread'); setToolsP(0, true);
+    toTools.classList.toggle('on', s === 'spread');
     back.classList.toggle('on', s !== 'stack');
     syncTray();
     // 세 이야기를 다 보고 나오면 명함이 뜬다
@@ -277,7 +278,6 @@
     view.x = clamp(view.x, -mx, mx); view.y = clamp(view.y, -my, my);
   }
   function zoomTo(nz, cx, cy, at) {
-    if (toolsP) { setToolsP(0, true); view.x = 0; }
     nz = clamp(nz, 1, view.max);
     const k = nz / view.z;
     view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = nz;
@@ -288,6 +288,12 @@
   home.addEventListener('wheel', e => {
     if (state !== 'spread' || !root.classList.contains('home-on') || drag) return;
     e.preventDefault();
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && view.z < 1.001) {
+      swX += e.deltaX; setSwipe(clamp(Math.abs(swX) / 260, 0, 1));
+      clearTimeout(home._sw); home._sw = setTimeout(() => { swX = 0; setSwipe(0); }, 380);
+      if (Math.abs(swX) > 260) goTools();
+      return;
+    }
     const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
     const under = e.target.closest('.hp');
     zoomTo(view.z * Math.exp(-clamp(d, -120, 120) * .0024), e.clientX - innerWidth / 2, e.clientY - innerHeight / 2, under ? +under.dataset.i : undefined);
@@ -335,12 +341,8 @@
   }
 
   /* ---------- 끌기 (확대 중 손) · 그리기 (펜) ---------- */
-  let drag = null, toolsP = 0;
-  const toolsShift = () => Math.min(250, innerWidth * .2);
-  function setToolsP(p, quiet) {
-    toolsP = p; tools.style.setProperty('--p', p.toFixed(3)); tools.classList.toggle('open', p > .5);
-    if (!quiet) { view.x = p * toolsShift(); layout(); }
-  }
+  let drag = null, swX = 0;
+  const setSwipe = p => toTools.style.setProperty('--sw', p.toFixed(3));
   home.addEventListener('pointerdown', e => {
     suppress = false;
     if (state !== 'spread' || e.button !== 0 || e.target.closest('button,a')) return;
@@ -354,7 +356,7 @@
     }
     if (pen && el) { suppress = true; return; }   // 고른 펜은 제 카드에만
     if (view.z > 1.001) drag = { type: 'pan', x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, id: e.pointerId };
-    else if (!pen) drag = { type: 'tools', x: e.clientX, y: e.clientY, p0: toolsP, moved: false, id: e.pointerId };
+    else if (!pen) drag = { type: 'swipe', x: e.clientX, y: e.clientY, moved: false, id: e.pointerId };
   });
   home.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -365,9 +367,9 @@
       return;
     }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (drag.type === 'tools') {
-      if (!drag.moved) { if (Math.hypot(dx, dy) < 6) return; if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } drag.moved = true; home.setPointerCapture(e.pointerId); home.classList.add('panning'); }
-      setToolsP(clamp(drag.p0 + dx / (toolsShift() * 1.1), 0, 1));
+    if (drag.type === 'swipe') {   // 옆으로 넘기면 Tools
+      if (!drag.moved) { if (Math.hypot(dx, dy) < 6) return; if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } drag.moved = true; home.setPointerCapture(e.pointerId); }
+      drag.dx = dx; setSwipe(clamp(Math.abs(dx) / 170, 0, 1));
       return;
     }
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
@@ -379,7 +381,7 @@
     if (drag.type === 'draw') {
       const p = drag.s.pts; if (p.length === 1) p.push([p[0][0] + .004, p[0][1] + .001]);   // 콕 찍은 점
       suppress = true; drawInk(drag.i);
-    } else if (drag.type === 'tools') { if (drag.moved) { suppress = true; home.classList.remove('panning'); const open = toolsP > .4; setToolsP(open ? 1 : 0); if (open !== (drag.p0 > .5)) drum(2); } }
+    } else if (drag.type === 'swipe') { if (drag.moved) { suppress = true; if (Math.abs(drag.dx || 0) > 150) goTools(); else setSwipe(0); } }
     else if (drag.moved) { suppress = true; home.classList.remove('panning'); focus = -1; syncTray(); }
     drag = null;
   };
@@ -411,7 +413,7 @@
       }
     }
     tray.classList.toggle('on', f >= 0);
-    tools.classList.toggle('off', f >= 0);
+    toTools.classList.toggle('off', f >= 0);
     tray.setAttribute('aria-hidden', f >= 0 ? 'false' : 'true');
   }
   const dot = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='9' fill='${c}' stroke='#fff' stroke-width='2'/><circle cx='13' cy='13' r='10.5' fill='none' stroke='#151212' stroke-opacity='.35' stroke-width='1'/></svg>`)}") 13 13, crosshair`;

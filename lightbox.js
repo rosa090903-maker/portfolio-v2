@@ -35,7 +35,7 @@
     { w: '감각', ko: true, serif: true, red: true, d: '얼고, 자라고, 부식되는 순간을 감각으로 읽습니다' },
     { w: 'Nature|into form', d: '자연을 형태로 — 관찰한 현상을 그래픽과 인터랙션으로 옮깁니다' },
     { w: '변화', ko: true, serif: true, red: true, d: '형태가 바뀌는 순간 — 변화가 제 작업의 주제입니다' },
-    { w: 'Kim Yewon', name: true, d: '디자이너 김예원 — 자연을 관찰하고, 형태를 바꾸고, 놀게 합니다' },   // 마지막: 이름에서 멈춘다
+    { w: 'KIM YEWON', name: true, d: '디자이너 김예원 — 자연을 관찰하고, 형태를 바꾸고, 놀게 합니다' },   // 마지막: 이름에서 멈춘다
   ];
   // 단어가 다 쌓인 뒤 멈춘 상태의 진하기: 맨 앞 → 뒤로 갈수록 (뒤 종이 흐림도 거의 걷힌다)
   const HOLD_INK = [.95, .5, .34, .24, .16];
@@ -84,7 +84,7 @@
   }
 
   // 한글 명조(몰입 · 경험 · 감각)는 쓰일 때 받아지면 처음 한 번 다른 글꼴로 보이므로 미리 받아 둔다
-  if (document.fonts) ['400 100px "KY Ddag"', '400 100px "Nanum Myeongjo"', '300 100px "Noto Serif KR"', '400 100px "KY Sungkok"', '200 100px "Pretendard Variable"', '600 100px "Pretendard Variable"'].forEach(f => document.fonts.load(f, '몰입경험감각변화 나의당신이느낄수있도록 Kim Yewon').catch(() => {}));
+  if (document.fonts) ['400 100px "KY Ddag"', '400 100px "Nanum Myeongjo"', '500 100px "Noto Serif KR"', '400 100px "KY Sungkok"', '200 100px "Pretendard Variable"', '600 100px "Pretendard Variable"'].forEach(f => document.fonts.load(f, '몰입경험감각변화 나의당신이느낄수있도록 Kim Yewon').catch(() => {}));
 
   /* ---------- 글자 겹 만들기 ---------- */
   const fill = (box, list, html) => !box ? [] : list.map(c => {
@@ -153,7 +153,7 @@
   const mood = document.createElement('div'); mood.className = 'mood'; mood.id = 'mood';
   mood.innerHTML = `    <p class="md-t"><span class="md-1 tx"><span class="en">My immersion,</span><span class="ko" lang="ko">나의 몰입,</span></span><span class="md-2 tx"><span class="en">for you to feel</span><span class="ko" lang="ko">당신이 느낄 수 있도록</span></span></p>
     <div class="ring" role="listbox" aria-label="Colour"><div class="rg-arc"></div><div class="rg-rot">${THEMES.map((T, i) => `<div class="rg-it" data-i="${i}" style="--i:${i};--a:${T.a};--b:${T.b}"><div><button type="button" class="rg-pill" role="option" aria-label="${T.name}"></button><span class="rg-lab">${T.name}</span></div></div>`).join('')}</div><i class="rg-notch"></i></div>
-    <div class="pv" aria-hidden="true"><i class="pv-sun"></i><i class="pv-paper"></i><p class="pv-w"><b class="g">Portfolio</b><b class="serif">Kim Yewon</b></p><i class="pv-tex"></i><p class="pv-name"></p></div>`;
+    <div class="pv" aria-hidden="true"><i class="pv-sun"></i><i class="pv-paper"></i><p class="pv-w"><b class="g">Portfolio</b><b class="serif">KIM YEWON</b></p><i class="pv-tex"></i><p class="pv-name"></p></div>`;
   document.body.insertAdjacentHTML('beforeend', '<button type="button" class="snd-chip" aria-label="Sound on / off" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>');
   document.body.appendChild(mood);
   let heardLine = false;
