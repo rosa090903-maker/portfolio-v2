@@ -913,3 +913,11 @@ html .pv-w b.serif{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300}
 .rg-arc{border:0}
 .rg-arc::after{background:conic-gradient(from var(--ra),transparent 0deg,#0a0a0a 4deg,transparent 9deg,transparent 360deg);filter:blur(1px)}
 .rg-lab{display:none}
+
+/* 첫 화면: 두 줄 사이를 띄운다 */
+.md-t>.tx+.tx{margin-top:.14em}
+/* 글자 쌓이는 장면: 한글은 나눔명조 */
+html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.04em;font-size:calc(var(--fs,40vh) * .95)}
+/* 이름: 자간을 좁혀 Yewon 이 덜 넓어 보이게 */
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko){font-family:"Hahmlet","KY Bodoni",serif;font-weight:300;letter-spacing:-.075em}
+html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .8);transform:scaleX(.9)}
