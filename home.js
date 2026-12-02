@@ -109,6 +109,7 @@
   const tools = document.createElement('nav'); tools.className = 'tools mono'; tools.setAttribute('aria-label', 'Tools');
   tools.innerHTML = `<b>Tools</b>${TOOLS.map(([g, list]) => `<span class="tl-g"><i>${g}</i>${list.map(([n, k]) => `<span class="tl" tabindex="0">${sw(n, k)}</span>`).join('')}</span>`).join('')}`;
   document.body.appendChild(tools);
+  const tHint = document.createElement('p'); tHint.className = 'tl-hint mono'; tHint.setAttribute('aria-hidden', 'true'); tHint.textContent = 'Drag → Tools'; document.body.appendChild(tHint);
   const bc = document.createElement('div'); bc.className = 'bc'; bc.id = 'bc'; bc.setAttribute('aria-hidden', 'true');
   bc.innerHTML = `
     <div class="bc-stage">
@@ -225,7 +226,7 @@
     posters.forEach((el, k) => el.classList.toggle('full', s === 'full' && k === i));
     state = s; layout();
     drum(s === 'spread' ? 2 : 6);
-    tools.classList.toggle('on', s !== 'full');
+    tools.classList.toggle('on', s === 'spread'); setToolsP(0, true);
     back.classList.toggle('on', s !== 'stack');
     syncTray();
     // 세 이야기를 다 보고 나오면 명함이 뜬다
@@ -276,6 +277,7 @@
     view.x = clamp(view.x, -mx, mx); view.y = clamp(view.y, -my, my);
   }
   function zoomTo(nz, cx, cy, at) {
+    if (toolsP) { setToolsP(0, true); view.x = 0; }
     nz = clamp(nz, 1, view.max);
     const k = nz / view.z;
     view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = nz;
@@ -333,7 +335,12 @@
   }
 
   /* ---------- 끌기 (확대 중 손) · 그리기 (펜) ---------- */
-  let drag = null;
+  let drag = null, toolsP = 0;
+  const toolsShift = () => Math.min(250, innerWidth * .2);
+  function setToolsP(p, quiet) {
+    toolsP = p; tools.style.setProperty('--p', p.toFixed(3)); tools.classList.toggle('open', p > .5);
+    if (!quiet) { view.x = p * toolsShift(); layout(); }
+  }
   home.addEventListener('pointerdown', e => {
     suppress = false;
     if (state !== 'spread' || e.button !== 0 || e.target.closest('button,a')) return;
@@ -347,6 +354,7 @@
     }
     if (pen && el) { suppress = true; return; }   // 고른 펜은 제 카드에만
     if (view.z > 1.001) drag = { type: 'pan', x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false, id: e.pointerId };
+    else if (!pen) drag = { type: 'tools', x: e.clientX, y: e.clientY, p0: toolsP, moved: false, id: e.pointerId };
   });
   home.addEventListener('pointermove', e => {
     if (!drag || e.pointerId !== drag.id) return;
@@ -357,6 +365,11 @@
       return;
     }
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.type === 'tools') {
+      if (!drag.moved) { if (Math.hypot(dx, dy) < 6) return; if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } drag.moved = true; home.setPointerCapture(e.pointerId); home.classList.add('panning'); }
+      setToolsP(clamp(drag.p0 + dx / (toolsShift() * 1.1), 0, 1));
+      return;
+    }
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (!drag.moved) { drag.moved = true; home.setPointerCapture(e.pointerId); home.classList.add('panning'); }
     view.x = drag.vx + dx; view.y = drag.vy + dy; clampView(); layout();
@@ -366,7 +379,8 @@
     if (drag.type === 'draw') {
       const p = drag.s.pts; if (p.length === 1) p.push([p[0][0] + .004, p[0][1] + .001]);   // 콕 찍은 점
       suppress = true; drawInk(drag.i);
-    } else if (drag.moved) { suppress = true; home.classList.remove('panning'); focus = -1; syncTray(); }
+    } else if (drag.type === 'tools') { if (drag.moved) { suppress = true; home.classList.remove('panning'); const open = toolsP > .4; setToolsP(open ? 1 : 0); if (open !== (drag.p0 > .5)) drum(2); } }
+    else if (drag.moved) { suppress = true; home.classList.remove('panning'); focus = -1; syncTray(); }
     drag = null;
   };
   home.addEventListener('pointerup', endDrag); home.addEventListener('pointercancel', endDrag);

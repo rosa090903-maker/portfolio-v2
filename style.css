@@ -958,3 +958,26 @@ html.bc-on .tools{opacity:0!important;pointer-events:none!important}
 .tl-g{flex-direction:column;align-items:flex-end;gap:5px}
 .tl-g>i{margin-bottom:2px;font-size:.9em}
 .tools>b{margin-bottom:4px;letter-spacing:.16em}
+
+/* 첫 화면: for you to feel 을 윗줄보다 크게 */
+.md-t .md-2 .en{font-size:1.22em}
+/* 이름: 더 크고 굵은 명조 (Noto Serif KR Bold) */
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-weight:700;letter-spacing:-.035em}
+html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * 1.02)}
+/* Echo: 글자는 흰색 (외곽선은 짙은 회색 그대로) */
+[data-theme="colony"] :is(.pp,.pv) b:not(#x){color:#fff}
+[data-theme="colony"] :is(.pp,.pv) b.ko:not(#x){color:#fff;-webkit-text-stroke:.035em #c8321f}
+/* Pulse 한글: 흰 글자 + 민트 외곽선 */
+[data-theme="pulse"] :is(.pp,.pv) b.ko:not(#x){color:#fff;-webkit-text-stroke:.035em #2fe6cf;paint-order:stroke fill;text-shadow:none}
+/* Static 한글: 테마 민트 + 흰 외곽선 */
+[data-theme="static"] :is(.pp,.pv,.wg) b.ko:not(#x){color:#17b8c8;-webkit-text-stroke:.035em #fff;paint-order:stroke fill}
+/* Ripple: 외곽 형광 없이 */
+[data-theme="ripple"] :is(.pp,.pv) b:not(#x){text-shadow:none}
+
+/* Tools: 펼친 화면을 누르고 오른쪽으로 끌면 왼쪽에서 나온다 */
+.tools{--p:0;left:calc(var(--gut,48px) - 4px);right:auto;align-items:flex-start;text-align:left;translate:calc((var(--p) - 1) * 120%) -50%;opacity:0;transition:opacity .5s,translate .55s var(--ease)}
+home.panning ~ .tools,.home.panning ~ .tools{transition:none}
+html.home-on .tools.on:not(.off){opacity:var(--p);pointer-events:auto}
+.tl-g{align-items:flex-start}
+.tl-hint{position:fixed;left:calc(var(--gut,48px) - 10px);top:50%;translate:0 -50%;margin:0;writing-mode:vertical-rl;rotate:180deg;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--k);opacity:0;pointer-events:none;z-index:44;transition:opacity .4s}
+html.home-on .tools.on:not(.open):not(.off) + .tl-hint{opacity:.5}
