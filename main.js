@@ -5,7 +5,7 @@
   /* ═════════ 값 (여기만 고치면 된다) ═════════ */
   // 첫 화면 뒤에 깔리는 글자 = 원래 포트폴리오 오프닝의 이름과 키워드 (자리 x · y = 화면 비율, 원래 SEED_SLOTS)
   const OPENING = {
-    name: { text: 'Kim Yewon', x: .5, y: .5, size: .15, font: '300 %px "Hahmlet", "Nanum Myeongjo", serif' },   // size = 화면 폭 비율
+    name: { text: 'Kim Yewon', x: .5, y: .5, size: .15, font: '300 %px "Noto Serif KR", "Nanum Myeongjo", serif' },   // size = 화면 폭 비율
     words: [
       { text: 'Natural phenomena', x: .17, y: .24 }, { text: 'CMF', x: .44, y: .16 }, { text: 'Graphic tool', x: .8, y: .22 },
       { text: 'Experiment', x: .23, y: .8 }, { text: 'Web tool', x: .57, y: .85 }, { text: 'Natural interaction', x: .85, y: .77 },

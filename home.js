@@ -29,11 +29,7 @@
     { id: 'site', lay: 'cmf', label: 'This site',
       cover: { a: ['This', 'Site'], b: '감각', t: 'Light · Sound · AI', c: '빛 비친 종이 위로 단어가 쌓이고, 테마를 고르면 화면의 결이 바뀌는 이 포트폴리오 웹', d: 'This portfolio itself. Paper on a lightbox, a parade of 25 words, seven themes, melting type and sound — directed by me, coded in conversation with Claude Code.', e: ['Web', 'Solo', '2026'] },
       story: ['이', '포트폴리오도', '하나의', '작업입니다.', { img: 'assets/site-intro.png', alt: '첫 화면 — My immersion, for you to feel 과 테마 링' }, '빛', '비친', '종이', '위로', '스물다섯', '개의', '단어가', '쌓이고,', '일곱', '가지', '테마가', '화면의', '결을', '바꿉니다.', { img: 'assets/site-echo.png', alt: 'Echo 테마의 이름 화면' }, '슬로건은', '커서에', '녹아', '한글이', '드러나고,', '고를', '때마다', '낮은', '소리가', '울립니다.', { img: 'assets/site-melt.png', alt: '녹아서 드러난 한글 슬로건' }, '레퍼런스를', '모으고', '무엇을', '바꿀지', '정하는', '것은', '나,', '그', '말을', '코드로', '옮긴', '것은', 'AI', '—', 'Claude', 'Code', '와', '대화하며', '수십', '번', { k: '실험' }, '했습니다.'],
-      bg: ['assets/site-dusk.png', 'Dusk 테마 화면'], links: [['Open this site ↗', '사이트 열기 ↗', 'https://rosa090903-maker.github.io/portfolio-v2/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=portfolio-v2']] },
-    { id: 'tools', lay: 'web', label: 'Tools',
-      cover: { a: ['Tools'], b: ['Figma', 'Illustrator', 'Photoshop', 'InDesign', 'Rhino 8', 'KeyShot', 'Arduino', 'Claude Code'], c: '그래픽 · 3D · 하드웨어 · 코드 · AI — 작업에 따라 손에 쥐는 도구들', d: 'Graphic and UI in Figma and Adobe, form in Rhino and KeyShot, response in Arduino, and the web in HTML, CSS and JavaScript with Claude Code.', e: ['Tools', 'Skills', '2026'] },
-      story: ['Figma', '와', 'Illustrator,', 'Photoshop,', 'InDesign', '으로', '그래픽과', 'UI', '를', '그리고,', 'Lightroom', '으로', '사진을', '다듬습니다.', 'Rhino', '8', '과', 'KeyShot', '으로', '형태를', '만들어', '보고,', 'Bambu', 'Studio', '로', '3D', '프린트,', 'Arduino', '로', '손에', '닿는', '반응을', '만듭니다.', '웹은', 'HTML,', 'CSS,', 'JavaScript,', 'three.js', '—', 'GitHub', '에', '올리고,', 'AI', '는', 'Claude', 'Code', '와', 'ChatGPT', '를', '함께', '쓰는', { k: '도구' }, '입니다.'],
-      bg: ['assets/morph-lab.jpg', 'morph lab 화면'], links: [['GitHub ↗', '깃허브 ↗', 'https://github.com/rosa090903-maker']] },
+      bg: ['assets/site-posters.png', '펼친 포스터 화면'], links: [['Open this site ↗', '사이트 열기 ↗', 'https://rosa090903-maker.github.io/portfolio-v2/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=portfolio-v2']] },
   ];
   /* 펜: 펼친 카드를 휠로 가까이 당기면 그 카드의 펜이 아래에서 올라온다 (카드마다 팔레트가 다르다)
      hl = 형광펜 (반투명, 겹치면 곱해짐) · mk = 마커 (불투명) · glow = 빛 번지는 펜 (바깥 색 + 밝은 심)
@@ -105,6 +101,14 @@
   tray.innerHTML = `<p class="pens-l mono"><b></b><span></span></p><div class="pens-row"></div>
     <p class="pens-act mono"><button type="button" class="pens-hand"><span class="sw"><span class="en">Hand</span><span class="ko" lang="ko" aria-hidden="true">손</span></span></button><button type="button" class="pens-undo"><span class="sw"><span class="en">Undo</span><span class="ko" lang="ko" aria-hidden="true">되돌리기</span></span></button><button type="button" class="pens-x"><span class="sw"><span class="en">Clear</span><span class="ko" lang="ko" aria-hidden="true">지우기</span></span></button></p>`;
   document.body.appendChild(tray);
+  const TOOLS = [['Graphic', [['Figma', 'UI · 프로토타입'], ['Illustrator', '그래픽 · 타이포'], ['Photoshop', '이미지 합성'], ['InDesign', '편집 · 인쇄물'], ['Lightroom', '사진 보정']]],
+    ['3D', [['Rhino 8', '형태 모델링'], ['KeyShot', '렌더링'], ['Bambu Studio', '3D 프린트']]],
+    ['Make', [['Arduino', '센서 · 반응']]],
+    ['Code', [['HTML · CSS · JS', '웹 구현'], ['three.js', 'WebGL · 입자'], ['GitHub', '배포 · 버전 관리']]],
+    ['AI', [['Claude Code', '코드를 대화로'], ['ChatGPT', '아이디어 · 정리']]]];
+  const tools = document.createElement('nav'); tools.className = 'tools mono'; tools.setAttribute('aria-label', 'Tools');
+  tools.innerHTML = `<b>Tools</b>${TOOLS.map(([g, list]) => `<span class="tl-g"><i>${g}</i>${list.map(([n, k]) => `<span class="tl" tabindex="0">${sw(n, k)}</span>`).join('')}</span>`).join('')}`;
+  document.body.appendChild(tools);
   const bc = document.createElement('div'); bc.className = 'bc'; bc.id = 'bc'; bc.setAttribute('aria-hidden', 'true');
   bc.innerHTML = `
     <div class="bc-stage">
@@ -211,7 +215,7 @@
   }
 
   /* ---------- 상태 바꾸기 ---------- */
-  const drum = i => window.Site.sound && window.Site.sound.word(i, {}, false);
+  const drum = i => window.Site.sound && window.Site.sound.dung(i);   // 카드에서는 낮은 둥 소리만
   const seen = new Set();          // 이야기를 끝까지 본 포스터 → 다 보면 명함
   let cardShown = false, suppress = false;
   function set(s, i = -1) {
@@ -220,8 +224,8 @@
     view.z = 1; view.x = view.y = 0; setPen(null);
     posters.forEach((el, k) => el.classList.toggle('full', s === 'full' && k === i));
     state = s; layout();
-    if ((s === 'full') !== (from === 'full') && window.Site.sound && window.Site.sound.play('page-whoosh', { volume: .2 })) {}   // 작품을 열고 닫을 때: 휙
-    else drum(s === 'spread' ? 2 : 6);
+    drum(s === 'spread' ? 2 : 6);
+    tools.classList.toggle('on', s !== 'full');
     back.classList.toggle('on', s !== 'stack');
     syncTray();
     // 세 이야기를 다 보고 나오면 명함이 뜬다
@@ -386,15 +390,18 @@
       trayFor = f; setPen(null);
       if (f >= 0) {
         const P = PENS[POSTERS[f].id];
-        trayB.textContent = POSTERS[f].label; trayS.textContent = P.name;
+        trayB.textContent = POSTERS[f].label; trayS.textContent = 'Cursor colour';
         tray.dataset.kind = P.kind;
         row.innerHTML = P.colors.map((c, k) => `<button type="button" class="pen" data-k="${k}" style="--c:${c[0]};--c2:${c[2] || c[0]};--d:${k * .07}s" aria-label="${esc(P.name + ' ' + (c[1] || c[0]))}"><i class="pen-tip"></i><i class="pen-body"></i><span class="pen-n mono">${esc(c[1] ? c[1] + ' ' : '')}${esc(c[0].toUpperCase())}</span></button>`).join('');
+        if (penFor[f]) setPen(penFor[f]);
       }
     }
     tray.classList.toggle('on', f >= 0);
+    tools.classList.toggle('off', f >= 0);
     tray.setAttribute('aria-hidden', f >= 0 ? 'false' : 'true');
   }
-  const dot = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='8' fill='${c}' fill-opacity='.7' stroke='#151212' stroke-width='1.2'/><circle cx='13' cy='13' r='1.4' fill='#151212'/></svg>`)}") 13 13, crosshair`;
+  const dot = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><circle cx='13' cy='13' r='9' fill='${c}' stroke='#fff' stroke-width='2'/><circle cx='13' cy='13' r='10.5' fill='none' stroke='#151212' stroke-opacity='.35' stroke-width='1'/></svg>`)}") 13 13, crosshair`;
+  const penFor = {};   // 카드마다 고른 커서 색
   function setPen(p) {
     pen = p; home.classList.toggle('drawing', !!p);
     $$('.pen', tray).forEach(b => b.classList.toggle('sel', !!p && +b.dataset.k === p.idx));
@@ -404,10 +411,11 @@
   row.addEventListener('click', e => {
     const b = e.target.closest('.pen'); if (!b || trayFor < 0) return;
     const P = PENS[POSTERS[trayFor].id], k = +b.dataset.k, c = P.colors[k];
-    if (pen && pen.idx === k) return setPen(null);
-    setPen({ card: trayFor, idx: k, k: P.kind, w: P.w, c: c[0], c2: c[2] || c[0] }); drum(3);
+    if (pen && pen.idx === k) { penFor[trayFor] = null; return setPen(null); }
+    penFor[trayFor] = { card: trayFor, idx: k, k: P.kind, w: P.w, c: c[0], c2: c[2] || c[0] };
+    setPen(penFor[trayFor]); drum(3);
   });
-  $('.pens-hand', tray).addEventListener('click', () => setPen(null));
+  $('.pens-hand', tray).addEventListener('click', () => { if (trayFor >= 0) penFor[trayFor] = null; setPen(null); });
   $('.pens-undo', tray).addEventListener('click', () => { if (trayFor >= 0) { inks[trayFor].strokes.pop(); drawInk(trayFor); } });
   $('.pens-x', tray).addEventListener('click', () => { if (trayFor >= 0) { inks[trayFor].strokes.length = 0; drawInk(trayFor); } });
 
@@ -650,7 +658,7 @@
     const n = clamp(Math.floor(p) + 1, 0, N);
     const done = p > N + 1.5;   // 다 쌓이고 조금 더 내리면 사진이 배경이 된다
     if (n !== st.n) {
-      if (n > st.n && st.n >= 0) window.Site.sound && window.Site.sound.word(n, {}, false);
+      if (n > st.n && st.n >= 0) drum(n);
       st.n = n; if (n > 0) place(st, n);
     }
     if (done !== st.done) { st.done = done; st.stage.classList.toggle('done', done); if (done) seen.add(cur); }

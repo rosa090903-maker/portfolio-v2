@@ -880,7 +880,7 @@ html.intro .snd-chip{top:22px;bottom:auto}
 [data-theme="colony"]{
   --t-bg:#a4a6ad;--t-sun:#d9d9de;--t-sun2:#c5c6cc;--t-sun3:#7d808a;--t-vig:rgba(4,6,12,.4);--k:#fff;--t-glow:#c23a1c;--t-kwfill:#fff;
   --t-paper:transparent;--t-full:linear-gradient(90deg,#c6c7cd 0%,#9c9fa7 30%,#61656f 55%,#252932 78%,#070a10 100%);--t-chip:rgba(214,215,220,.86);--t-sheet:transparent;--t-sheet-sh:none;
-  --t-tex:linear-gradient(180deg,transparent calc(50% - .5px),rgba(40,42,50,.5) calc(50% - .5px),rgba(40,42,50,.5) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(1.6% 7% at 10% 50%,rgba(8,10,16,.55),transparent 72%),radial-gradient(2.6% 8% at 19% 50%,rgba(14,16,22,.5),transparent 72%),radial-gradient(1.4% 11% at 27% 50%,rgba(30,32,40,.45),transparent 72%),radial-gradient(2.6% 10% at 36% 50%,rgba(70,72,80,.45),transparent 72%),radial-gradient(1.6% 14% at 45% 50%,rgba(120,122,130,.4),transparent 72%),radial-gradient(1.8% 13% at 52% 50%,rgba(150,40,20,.28),transparent 72%),radial-gradient(2.4% 9% at 62% 50%,rgba(200,200,206,.42),transparent 72%),radial-gradient(2.6% 9% at 74% 50%,rgba(240,240,244,.55),transparent 72%),radial-gradient(3.4% 11% at 74% 50%,rgba(170,50,20,.3),transparent 72%),radial-gradient(0.9% 6% at 83% 50%,rgba(240,240,244,.4),transparent 72%),radial-gradient(0.5% 4% at 90% 50%,rgba(220,220,226,.3),transparent 72%);--t-tex-size:auto;--t-tex-rep:no-repeat}
+  --t-tex:radial-gradient(1.6% 7% at 10% 50%,rgba(8,10,16,.55),transparent 72%),radial-gradient(2.6% 8% at 19% 50%,rgba(14,16,22,.5),transparent 72%),radial-gradient(1.4% 11% at 27% 50%,rgba(30,32,40,.45),transparent 72%),radial-gradient(2.6% 10% at 36% 50%,rgba(70,72,80,.45),transparent 72%),radial-gradient(1.6% 14% at 45% 50%,rgba(120,122,130,.4),transparent 72%),radial-gradient(1.8% 13% at 52% 50%,rgba(150,40,20,.28),transparent 72%),radial-gradient(2.4% 9% at 62% 50%,rgba(200,200,206,.42),transparent 72%),radial-gradient(2.6% 9% at 74% 50%,rgba(240,240,244,.55),transparent 72%),radial-gradient(3.4% 11% at 74% 50%,rgba(170,50,20,.3),transparent 72%),radial-gradient(0.9% 6% at 83% 50%,rgba(240,240,244,.4),transparent 72%),radial-gradient(0.5% 4% at 90% 50%,rgba(220,220,226,.3),transparent 72%);--t-tex-size:auto;--t-tex-rep:no-repeat}
 [data-theme="colony"] .lb::after{background:radial-gradient(130% 100% at 50% 50%,transparent 60%,var(--t-vig))}
 [data-theme="colony"] .lb-sun{opacity:0}
 [data-theme="colony"] .lb{background:var(--t-tex),linear-gradient(90deg,#c6c7cd 0%,#9c9fa7 30%,#61656f 55%,#252932 78%,#070a10 100%)}
@@ -921,3 +921,40 @@ html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:"Nanum Myeongjo"
 /* 이름: 자간을 좁혀 Yewon 이 덜 넓어 보이게 */
 html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko){font-family:"Hahmlet","KY Bodoni",serif;font-weight:300;letter-spacing:-.075em}
 html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .8);transform:scaleX(.9)}
+
+/* 이름: 나눔명조가 아닌 다른 명조 — Noto Serif KR Light */
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:300;letter-spacing:-.04em}
+html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .86);transform:none}
+
+/* Echo: 짙은 회색 글자 + 더 짙은 외곽선 · 한글은 흰 글자 + 빨간 외곽선 */
+[data-theme="colony"] :is(.pp,.pv) b:not(#x){color:#3c3e45;-webkit-text-stroke:.03em #111318;paint-order:stroke fill;text-shadow:-.012em 0 rgba(200,60,30,.35),.012em 0 rgba(40,90,210,.3)}
+[data-theme="colony"] :is(.pp,.pv) b.ko:not(#x){color:#fff;-webkit-text-stroke:.035em #c8321f;text-shadow:none}
+
+/* 카드(포스터) 안 명조는 모두 나눔명조 */
+.hp :is(.serif,.kw),.hp .st-t:is(.serif,.kw){font-family:"Nanum Myeongjo",serif}
+.hp .kw,.hp .st-t.kw{font-weight:800}
+
+/* 커서 색 고르기: 펜 대신 색 동그라미 */
+.pens-row{height:auto;align-items:center;gap:12px;margin-bottom:22px}
+.pens .pen{width:34px;height:34px;border-radius:50%;background:var(--c);translate:0 140%;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 6px 14px -6px rgba(0,0,0,.35)}
+.pens.on .pen{translate:0 0}
+.pens.on .pen:hover{translate:0 -4px}
+.pens.on .pen.sel{translate:0 -6px;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--k),0 8px 18px -6px rgba(0,0,0,.4)}
+.pens .pen-tip,.pens .pen-body{display:none}
+.pens .pen-n{bottom:calc(100% + 10px)}
+
+/* Tools: 카드가 아니라 위쪽 한 줄 */
+.tools{position:fixed;left:50%;top:26px;translate:-50% 0;z-index:44;display:flex;align-items:baseline;gap:18px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--k);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .5s}
+html.home-on .tools.on:not(.off){opacity:1;pointer-events:auto}
+html.bc-on .tools{opacity:0!important;pointer-events:none!important}
+.tools>b{font-weight:600}
+.tl-g{display:flex;gap:10px;align-items:baseline}
+.tl-g>i{font-style:normal;opacity:.45}
+.tl{cursor:default;padding-bottom:1px;border-bottom:1px solid transparent}
+.tl:hover,.tl:focus-visible{border-bottom-color:currentColor}
+@media (max-width:1100px){.tools{display:none}}
+/* Tools: 펼친 카드 오른쪽 빈자리에 세로 목록 */
+.tools{left:auto;right:calc(var(--gut,48px) - 4px);top:50%;translate:0 -50%;flex-direction:column;align-items:flex-end;gap:14px;text-align:right;white-space:nowrap}
+.tl-g{flex-direction:column;align-items:flex-end;gap:5px}
+.tl-g>i{margin-bottom:2px;font-size:.9em}
+.tools>b{margin-bottom:4px;letter-spacing:.16em}

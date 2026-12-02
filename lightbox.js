@@ -84,7 +84,7 @@
   }
 
   // 한글 명조(몰입 · 경험 · 감각)는 쓰일 때 받아지면 처음 한 번 다른 글꼴로 보이므로 미리 받아 둔다
-  if (document.fonts) ['400 100px "KY Ddag"', '400 100px "Nanum Myeongjo"', '300 100px "Hahmlet"', '400 100px "KY Sungkok"', '200 100px "Pretendard Variable"', '600 100px "Pretendard Variable"'].forEach(f => document.fonts.load(f, '몰입경험감각변화 나의당신이느낄수있도록 Kim Yewon').catch(() => {}));
+  if (document.fonts) ['400 100px "KY Ddag"', '400 100px "Nanum Myeongjo"', '300 100px "Noto Serif KR"', '400 100px "KY Sungkok"', '200 100px "Pretendard Variable"', '600 100px "Pretendard Variable"'].forEach(f => document.fonts.load(f, '몰입경험감각변화 나의당신이느낄수있도록 Kim Yewon').catch(() => {}));
 
   /* ---------- 글자 겹 만들기 ---------- */
   const fill = (box, list, html) => !box ? [] : list.map(c => {
@@ -458,6 +458,7 @@
         g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.32, t + .09); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
         o.connect(g); g.connect(bus); o.start(t); o.stop(t + 1);
       },
+      dung(i = 0) { if (!ok() || reduce) return; drum(ac.currentTime + .004, 104 - (i % 4) * 7, 48, .5, .34, .09); },   // 카드: 낮은 둥
       ringIn() { for (let j = 0; j < 3; j++) setTimeout(() => this.tick(j * 2), j * 140); },   // 링이 올라올 때 둥둥둥   // 링이 올라올 때 딸깍딸깍
       // 색을 고를 때: 맑은 종소리 + 낮은 둥
       choose() {
