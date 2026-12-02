@@ -24,8 +24,16 @@
       bg: ['assets/kelp.jpg', '다시마 화분 커버'], links: [['View project →', '작업 자세히 보기 →', 'project.html?p=kelp-cmf']] },
     { id: 'web', label: 'WEB',
       cover: { a: ['morph', 'lab.'], b: ['Frost', 'Microbe', 'Moss', 'Slime', 'Bubble', 'Desert', 'Corrode'], c: '일곱 가지 자연현상을 그래픽 규칙으로 옮긴 웹 실험실', d: 'A web lab for natural phenomena. Change the conditions — temperature, humidity, light, air — and watch an image freeze, grow and corrode.', e: ['Web', 'Tool', '2026'] },
-      story: [{ s: 'morph lab.' }, '은', '사진', '한', '장', { img: 'assets/morph-normal.jpg', alt: 'morph lab 화면' }, '위에서', '온도,', '습도,', '빛,', '공기를', '바꾸면', '이미지가', 'Frost', { img: 'assets/frost.jpg', alt: '결빙 모드' }, '얼고,', 'Moss', { img: 'assets/moss.jpg', alt: '이끼 모드' }, '자라고,', 'Corrode', { img: 'assets/corrode.jpg', alt: '부식 모드' }, '부식되는', '일곱', '가지', '현상의', 'Web', 'Lab', '입니다.'],
+      story: [{ s: 'morph lab.' }, '은', '사진', '한', '장', { img: 'assets/morph-normal.jpg', alt: 'morph lab 화면' }, '위에서', '온도,', '습도,', '빛,', '공기를', '바꾸면', '이미지가', 'Frost', { img: 'assets/frost.jpg', alt: '결빙 모드' }, '얼고,', 'Moss', { img: 'assets/moss.jpg', alt: '이끼 모드' }, '자라고,', 'Corrode', { img: 'assets/corrode.jpg', alt: '부식 모드' }, '부식되는', '일곱', '가지', '현상의', 'Web', 'Lab', '입니다.', '코드는', 'Claude', 'Code', '와', 'ChatGPT', '의', '도움으로', '짜고,', '사진', '속', '대상은', '브라우저', '안의', 'AI', '가', '오려', '냅니다.'],
       bg: ['assets/morph-lab.jpg', 'morph lab Lab 모드 화면'], links: [['Open morph lab. ↗', 'morph lab. 열어 보기 ↗', 'https://rosa090903-maker.github.io/morph-lab/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=morph-lab']] },
+    { id: 'site', lay: 'cmf', label: 'This site',
+      cover: { a: ['This', 'Site'], b: '감각', t: 'Light · Sound · AI', c: '빛 비친 종이 위로 단어가 쌓이고, 테마를 고르면 화면의 결이 바뀌는 이 포트폴리오 웹', d: 'This portfolio itself. Paper on a lightbox, a parade of 25 words, seven themes, melting type and sound — directed by me, coded in conversation with Claude Code.', e: ['Web', 'Solo', '2026'] },
+      story: ['이', '포트폴리오도', '하나의', '작업입니다.', { img: 'assets/site-intro.png', alt: '첫 화면 — My immersion, for you to feel 과 테마 링' }, '빛', '비친', '종이', '위로', '스물다섯', '개의', '단어가', '쌓이고,', '일곱', '가지', '테마가', '화면의', '결을', '바꿉니다.', { img: 'assets/site-echo.png', alt: 'Echo 테마의 이름 화면' }, '슬로건은', '커서에', '녹아', '한글이', '드러나고,', '고를', '때마다', '낮은', '소리가', '울립니다.', { img: 'assets/site-melt.png', alt: '녹아서 드러난 한글 슬로건' }, '레퍼런스를', '모으고', '무엇을', '바꿀지', '정하는', '것은', '나,', '그', '말을', '코드로', '옮긴', '것은', 'AI', '—', 'Claude', 'Code', '와', '대화하며', '수십', '번', { k: '실험' }, '했습니다.'],
+      bg: ['assets/site-dusk.png', 'Dusk 테마 화면'], links: [['Open this site ↗', '사이트 열기 ↗', 'https://rosa090903-maker.github.io/portfolio-v2/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=portfolio-v2']] },
+    { id: 'tools', lay: 'web', label: 'Tools',
+      cover: { a: ['Tools'], b: ['Figma', 'Illustrator', 'Photoshop', 'InDesign', 'Rhino 8', 'KeyShot', 'Arduino', 'Claude Code'], c: '그래픽 · 3D · 하드웨어 · 코드 · AI — 작업에 따라 손에 쥐는 도구들', d: 'Graphic and UI in Figma and Adobe, form in Rhino and KeyShot, response in Arduino, and the web in HTML, CSS and JavaScript with Claude Code.', e: ['Tools', 'Skills', '2026'] },
+      story: ['Figma', '와', 'Illustrator,', 'Photoshop,', 'InDesign', '으로', '그래픽과', 'UI', '를', '그리고,', 'Lightroom', '으로', '사진을', '다듬습니다.', 'Rhino', '8', '과', 'KeyShot', '으로', '형태를', '만들어', '보고,', 'Bambu', 'Studio', '로', '3D', '프린트,', 'Arduino', '로', '손에', '닿는', '반응을', '만듭니다.', '웹은', 'HTML,', 'CSS,', 'JavaScript,', 'three.js', '—', 'GitHub', '에', '올리고,', 'AI', '는', 'Claude', 'Code', '와', 'ChatGPT', '를', '함께', '쓰는', { k: '도구' }, '입니다.'],
+      bg: ['assets/morph-lab.jpg', 'morph lab 화면'], links: [['GitHub ↗', '깃허브 ↗', 'https://github.com/rosa090903-maker']] },
   ];
   /* 펜: 펼친 카드를 휠로 가까이 당기면 그 카드의 펜이 아래에서 올라온다 (카드마다 팔레트가 다르다)
      hl = 형광펜 (반투명, 겹치면 곱해짐) · mk = 마커 (불투명) · glow = 빛 번지는 펜 (바깥 색 + 밝은 심)
@@ -33,6 +41,8 @@
   const PENS = {
     about: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#146466'], ['#c92f1c'], ['#5aaba9'], ['#e2e2c4']] },
     cmf: { kind: 'mk', name: 'Marker', w: .026, colors: [['#000000', 'Black'], ['#7d39eb', 'Violet'], ['#c6ff33', 'Lime'], ['#ffffff', 'White']] },
+    site: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#d9d9de'], ['#c23a1c'], ['#22e2f0'], ['#ffd400']] },
+    tools: { kind: 'mk', name: 'Marker', w: .026, colors: [['#000000', 'Black'], ['#1c4ea6', 'Blue'], ['#ff5fa8', 'Pink'], ['#ffffff', 'White']] },
     web: { kind: 'glow', name: 'Glow pen', w: .034, colors: [['#d8312c', 'Parsing', '#ff8fa0'], ['#46661c', 'Planning', '#eaff6e'], ['#5b5ff0', 'Reasoning', '#d2dcff']] },
   };
   const ZOOM_AT = .45;          // 최대 확대의 몇 % 부터 펜이 나오나
@@ -53,14 +63,15 @@
       <p class="hp-h2 kw">${c.a.slice(2).map(esc).join('<br>')}</p>
       <p class="hp-v" style="--len:${c.b.length}">${esc(c.b)}</p>
       <p class="hp-m">${esc(c.c)}</p>${ed}${se}`;
-    if (p.id === 'cmf') return `
-      <p class="hp-no-top mono"><span>Edition no. ${no}</span><span>Kelp · Glycerin</span></p>
+    const lay = p.lay || p.id;
+    if (lay === 'cmf') return `
+      <p class="hp-no-top mono"><span>Edition no. ${no}</span><span>${esc(c.t || 'Kelp · Glycerin')}</span></p>
       <h2 class="hp-h">${esc(c.a[0])}</h2>
       <p class="hp-big">${esc(c.a[1])}</p>
       <p class="hp-kw kw">${esc(c.b)}</p>
       <p class="hp-m">${esc(c.c)}</p>
       <p class="hp-j hp-j2">${esc(c.d)}</p>${se}`;
-    if (p.id === 'web') return `
+    if (lay === 'web') return `
       <h2 class="hp-h serif">${c.a.map(esc).join('<br>')}</h2>
       <ol class="hp-list">${c.b.map((m, k) => `<li><span>${String(k + 1).padStart(2, '0')}</span><span>${esc(m)}</span></li>`).join('')}</ol>
       <p class="hp-m">${esc(c.c)}</p>${ed}${se}`;
@@ -69,7 +80,7 @@
   const tokens = p => p.story.map(t => typeof t === 'string' ? { w: t, cls: KO.test(t) ? 'ko' : '' } : t.img ? { img: t.img, alt: t.alt } : t.k ? { w: t.k, cls: 'kw' } : { w: t.s, cls: 'serif' });
   const home = document.createElement('div'); home.className = 'home'; home.id = 'home';
   home.innerHTML = POSTERS.map((p, i) => `
-    <article class="hp hp-${p.id}${i === 0 ? ' top' : ''}" data-i="${i}" data-lenis-prevent tabindex="0" aria-label="${esc(p.label)}">
+    <article class="hp hp-${p.lay || p.id}${p.lay ? ' hp-' + p.id : ''}${i === 0 ? ' top' : ''}" data-i="${i}" data-lenis-prevent tabindex="0" aria-label="${esc(p.label)}">
       <div class="hp-cover">${cover(p, i)}<canvas class="hp-ink" aria-hidden="true"></canvas></div>
       <section class="st" aria-label="${esc(p.label)} 이야기">
         <div class="st-stage">
@@ -110,8 +121,8 @@
   const get = document.createElement('button'); get.type = 'button'; get.className = 'bc-get mono'; get.innerHTML = sw('Get my card', '명함 받기'); document.body.appendChild(get);
 
   /* ---------- 자리: 겹침 · 펼침 · 꽉 참 ---------- */
-  const STACK = [{ x: 0, y: 0, r: 1.5 }, { x: 2.6, y: -1.4, r: -3.5 }, { x: -2.8, y: 1.6, r: 4.5 }, { x: 1.2, y: 2.4, r: -6.5 }];
-  const SPREAD_R = [-2, 1.5, -1, 2.2];
+  const STACK = [{ x: 0, y: 0, r: 1.5 }, { x: 2.6, y: -1.4, r: -3.5 }, { x: -2.8, y: 1.6, r: 4.5 }, { x: 1.8, y: 2.2, r: -5 }, { x: -1.6, y: -2.2, r: 6 }, { x: 1.2, y: 2.4, r: -6.5 }];
+  const SPREAD_R = [-2, 1.5, -1, 2.2, -1.6, 1.2];
   let state = 'stack', cur = -1, peek = false, hov = -1;
   const view = { z: 1, x: 0, y: 0, max: 2.4, bw: 0, bh: 0 };   // 펼친 상태 확대: 화면 자리 = 중심 + 자리 × z + (x, y)
   const spots = [];                                              // 마지막으로 정한 카드 자리 (화면 중심 기준)
@@ -125,10 +136,10 @@
       else if (state === 'stack' || state === 'full') {
         h = Math.min(H * .8, W * (phone ? .82 : .5) * RATIO); w = h / RATIO;
         const s = STACK[i]; x = s.x * W / 100; y = s.y * H / 100; r = s.r; z = 10 - i;
-        if (peek && state === 'stack') { x += (i - 1.5) * -14; r += (i - 1.5) * -1.2; }
+        if (peek && state === 'stack') { x += (i - (posters.length - 1) / 2) * -14; r += (i - (posters.length - 1) / 2) * -1.2; }
       } else {
-        const cols = phone ? 2 : 4, rows = phone ? 2 : 1, gap = phone ? 14 : Math.max(18, W * .022);
-        w = Math.min((W - 2 * (phone ? 18 : W * .05) - (cols - 1) * gap) / cols, (H * (phone ? .4 : .68)) / RATIO); h = w * RATIO;
+        const n = posters.length, cols = phone ? 2 : n > 4 ? 3 : 4, rows = Math.ceil(n / cols), gap = phone ? 14 : Math.max(18, W * .022);
+        w = Math.min((W - 2 * (phone ? 18 : W * .05) - (cols - 1) * gap) / cols, (H * (phone ? .4 : rows > 1 ? .4 : .68)) / RATIO); h = w * RATIO;
         const c = i % cols, rw = Math.floor(i / cols);
         x = (c - (cols - 1) / 2) * (w + gap); y = (rw - (rows - 1) / 2) * (h + gap) + (phone ? 0 : H * .02); r = SPREAD_R[i]; z = 10 + i;
         if (hov === i && !pen) { y -= 14; r *= .3; }
@@ -444,7 +455,7 @@
       used += s.pts.length;
       const am = fade ? (ago <= 0 ? 1 : 1 - ago / 50) : 1; if (am <= 0) continue;
       const ph = H * 1.1, pw = ph / RATIO;
-      g.save(); g.translate(W * (.2 + .3 * i), H * .5); g.rotate(SPREAD_R[i] * 1.8 * Math.PI / 180); g.translate(-pw / 2, -ph / 2);
+      g.save(); g.translate(W * (NP <= 3 ? .2 + .3 * i : (i + .5) / NP), H * .5); g.rotate(SPREAD_R[i] * 1.8 * Math.PI / 180); g.translate(-pw / 2, -ph / 2);
       paint(g, n < s.pts.length ? { ...s, pts: s.pts.slice(0, Math.max(2, n)) } : s, pw, ph, relief, 1, am);
       g.restore();
     }

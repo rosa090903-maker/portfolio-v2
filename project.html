@@ -51,6 +51,7 @@ figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var
   .modes{grid-template-columns:repeat(2,1fr)}
   .pair{grid-template-columns:1fr;gap:24px}
 }
+.pj-ai{max-width:860px;margin:0 auto 8vh;padding:0 6vw}.pj-ai-h{font:600 12px/1 var(--sans,system-ui);letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 1.4em}.pj-ai p{font-size:clamp(16px,1.3vw,20px);line-height:1.7;margin:0 0 1em}.pj-ai b{font-weight:600}
 </style>
 </head>
 <body>
@@ -77,6 +78,8 @@ const WORKS = {
     lead: 'Freeze, grow, <i>corrode.</i>',
     body: ['사진 한 장을 실험대 위에 올리고, 온도·습도·빛·공기 같은 조건을 바꾸면 이미지가 얼고, 자라고, 부식된다.',
       'morph lab.은 결빙·미생물·이끼·점액·거품·사막화·부식 — 일곱 가지 자연현상을 그래픽 규칙으로 옮긴 웹 실험실이다. 사용자는 정답을 고르는 대신 조건을 조절하며 형태가 변해가는 과정을 관찰하고, 마음에 드는 순간을 아카이브와 실험노트에 기록한다.'],
+    ai: ['코드는 <b>Claude Code</b>(Anthropic) 와 <b>ChatGPT</b> 의 도움을 받아 구현했다. 어떤 현상을 어떤 그래픽 규칙으로 보여줄지는 직접 관찰하고 정했고, AI 에게는 그 규칙을 말로 설명해 코드로 옮겼다.',
+      '사진에서 대상만 오려 내는 배경 제거는 브라우저 안에서 도는 AI 모델 <b>@imgly/background-removal</b> 이 맡는다. 서버 없이 방문자의 컴퓨터에서 바로 돌아간다.'],
     sections: [
       { id: 'modes', label: '01 — Seven modes', modes: [['frost', 'Frost'], ['microbe', 'Microbe'], ['moss', 'Moss'], ['slime', 'Slime'], ['bubble', 'Bubble'], ['desert', 'Desert'], ['corrode', 'Corrode']] },
       { id: 'lab', label: '02 — Lab mode', img: ['assets/morph-lab.jpg', 'morph lab Lab 모드 화면'], cap: 'Lab Mode — 여러 모드를 섞어 새로운 현상을 만든다' },
@@ -94,10 +97,27 @@ const WORKS = {
     body: ['자연물이 자연물의 상태를 알려준다.',
       '다시마를 활용해 화분을 감싸는 커버를 만들고, 다시마의 색과 표면 변화로 식물(자연)의 상태를 알 수 있게 했다. 화면도 센서도 없이, 자연물로 인터랙션하는 프로젝트.'],
     sections: [],
+    next: 'portfolio-v2',
+  },
+  'portfolio-v2': {
+    tag: 'Web · 03', title: 'Portfolio <i>Web</i>',
+    sub: '빛 비친 종이 위로 단어가 쌓이는 포트폴리오 — 이 사이트',
+    meta: [['Role', '기획 · 디자인 · 사운드 · 웹 구현 (1인)'], ['Tools', 'Claude Code · Figma · Pretendard · 나눔명조'], ['Output', '25단어 오프닝 · 7가지 테마 · 포스터 · 명함'], ['Year', '2026']],
+    hero: ['assets/site-intro.png', '첫 화면 — 슬로건과 테마 링'],
+    lead: 'My immersion, <i>for you to feel.</i>',
+    body: ['포트폴리오 자체를 하나의 작업으로 만들었다.',
+      '빛 비친 종이 위로 스물다섯 개의 단어가 한 장씩 쌓이고, 링을 돌려 고른 테마에 따라 화면의 색과 결이 바뀐다. 슬로건은 커서가 지나간 자리가 녹아 한글이 드러나고, 고를 때마다 낮은 소리가 울린다.'],
+    ai: ['이 웹은 <b>Claude Code</b>(Anthropic) 와 대화하며 만들었다. 레퍼런스를 모으고, 무엇을 어떻게 바꿀지 말하고, 화면을 보고 다시 고치는 판단은 내가 했다.',
+      'Claude Code 는 그 말을 HTML · CSS · JavaScript 코드로 옮기고, 브라우저에서 화면을 캡처해 바뀐 결과를 확인했다. 소리(Web Audio), 글자가 녹는 효과, 테마 텍스처도 모두 이렇게 주고받으며 다듬었다.'],
+    sections: [
+      { id: 'themes', label: '01 — Themes', pair: [['assets/site-echo.png', 'Echo — 소리 파형을 닮은 테마'], ['assets/site-dusk.png', 'Dusk — 짙은 남보라 위로 번진 빛']] },
+      { id: 'melt', label: '02 — Melting type', img: ['assets/site-melt.png', '녹아서 드러난 한글 슬로건'], cap: '커서가 지나간 자리가 녹아 한글이 보이고, 몇 초 뒤 다시 영어로 돌아온다' },
+    ],
+    cta: ['Open this site', 'https://rosa090903-maker.github.io/portfolio-v2/'],
     next: 'morph-lab',
   },
 };
-const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>' };
+const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>' };
 
 (() => {
   const id = new URLSearchParams(location.search).get('p');
@@ -119,6 +139,7 @@ const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>' 
     </header>
     <figure class="pj-wide" data-rv><img src="${w.hero[0]}" alt="${w.hero[1]}"></figure>
     <div class="pj-text"><h2 class="lead" data-rv>${w.lead}</h2><div class="body" data-rv>${w.body.map(p => `<p>${p}</p>`).join('')}</div></div>
+    ${w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     ${w.sections.map(sec).join('')}
     ${w.cta ? `<p class="pj-cta"><a class="pill lg" href="${w.cta[1]}" target="_blank" rel="noopener">${w.cta[0]} <span>↗</span></a></p>` : ''}
     <a class="pj-next solid" href="project.html?p=${w.next}"><span class="mono">Next work</span><b>${NAMES[w.next]}</b></a>`;
