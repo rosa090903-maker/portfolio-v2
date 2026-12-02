@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work — KIM YEWON</title>
+<meta name="theme-color" content="#050403">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&text=%E8%AE%8A&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.pj{padding:22vh 0 0}
+.pj-head{background:radial-gradient(110% 80% at 50% 130%,#8a0d06 0%,#4a0a07 22%,#1e0706 48%,var(--bg) 76%);padding:22vh var(--gut) 8vh;margin-top:-22vh}
+.pj-head .tag{margin-bottom:22px}
+.pj-title{font-family:var(--serif);font-size:clamp(64px,12vw,220px);line-height:.86;letter-spacing:-.01em;
+  background:linear-gradient(164deg,#fff0ee 0%,#ffc2bc 50%,#ff5a4e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pj-sub{margin-top:26px;font-size:clamp(16px,1.5vw,22px);color:var(--ink);max-width:640px}
+.pj-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:9vh;padding-top:18px;border-top:1px solid var(--line)}
+.pj-meta dt{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:8px}
+.pj-meta dd{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.pj-wide{margin:8vh var(--gut) 0;border-radius:10px;overflow:hidden;clip-path:inset(18% 0 0 0 round 10px);transition:clip-path 1.4s var(--ease)}
+.pj-wide.in{clip-path:inset(0 0 0 0 round 10px)}
+.pj-wide img{width:100%}
+.pj-text{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:14vh var(--gut) 4vh}
+.pj-text .lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,58px);line-height:1.05}
+.pj-text .body p{font-size:clamp(15px,1.15vw,18px);line-height:1.75;color:var(--ink-2);margin-bottom:1em}
+.pj-sec{padding:10vh var(--gut) 0}
+.pj-sec>.mono{color:var(--acc);margin-bottom:24px}
+.modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.modes li{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.modes img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.modes li:hover img{transform:scale(1.08)}
+.modes span{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.pair figure,.pj-sec figure{margin:0}
+.pair img,.pj-sec figure img{border-radius:8px;width:100%}
+figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--ink-2);text-transform:uppercase}
+.pj-cta{padding:10vh var(--gut) 0}
+.pj-next{display:block;margin-top:16vh;padding:10vh var(--gut) 12vh;border-top:1px solid var(--line)}
+.pj-next .mono{color:var(--ink-2)}
+.pj-next b{display:block;font:400 clamp(56px,10vw,180px)/.9 var(--serif);text-transform:uppercase;margin-top:12px;transition:color .5s var(--ease),padding .6s var(--ease)}
+.pj-next:hover b{color:var(--acc-2);padding-left:2vw}
+.pj-next i{font-style:italic;text-transform:none}
+.hd{background:rgba(10,7,5,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media (max-width:900px){
+  .pj-meta{grid-template-columns:1fr 1fr}
+  .pj-text{grid-template-columns:1fr}
+  .modes{grid-template-columns:repeat(2,1fr)}
+  .pair{grid-template-columns:1fr;gap:24px}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <a class="logo" href="index.html" aria-label="김예원 홈"><span class="mk">Kim Yewon</span></a>
+  <nav class="mono" aria-label="주요 메뉴">
+    <a href="index.html#about">About</a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#experience">Experience</a>
+  </nav>
+  <a class="pill" href="index.html#contact">Contact <span>↪︎</span></a>
+</header>
+
+<main id="main" class="pj"></main>
+
+<!-- ═════════ 작업 내용 (여기서 고친다) ═════════ -->
+<script>
+const WORKS = {
+  'morph-lab': {
+    tag: 'Web tool · 01', title: 'morph lab<i>.</i>',
+    sub: '자연의 형태 변화를 시각 언어로 사용한 그래픽 실험실',
+    meta: [['Role', '기획 · 디자인 · 웹 구현'], ['Tools', 'Figma · Claude · ChatGPT · WebGL'], ['Output', '7가지 모드 · Lab Mode · 아카이브 · 실험노트'], ['Year', '2026']],
+    hero: ['assets/morph-normal.jpg', 'morph lab 일반 모드 화면'],
+    lead: 'Freeze, grow, <i>corrode.</i>',
+    body: ['사진 한 장을 실험대 위에 올리고, 온도·습도·빛·공기 같은 조건을 바꾸면 이미지가 얼고, 자라고, 부식된다.',
+      'morph lab.은 결빙·미생물·이끼·점액·거품·사막화·부식 — 일곱 가지 자연현상을 그래픽 규칙으로 옮긴 웹 실험실이다. 사용자는 정답을 고르는 대신 조건을 조절하며 형태가 변해가는 과정을 관찰하고, 마음에 드는 순간을 아카이브와 실험노트에 기록한다.'],
+    sections: [
+      { id: 'modes', label: '01 — Seven modes', modes: [['frost', 'Frost'], ['microbe', 'Microbe'], ['moss', 'Moss'], ['slime', 'Slime'], ['bubble', 'Bubble'], ['desert', 'Desert'], ['corrode', 'Corrode']] },
+      { id: 'lab', label: '02 — Lab mode', img: ['assets/morph-lab.jpg', 'morph lab Lab 모드 화면'], cap: 'Lab Mode — 여러 모드를 섞어 새로운 현상을 만든다' },
+      { id: 'process', label: '03 — Process', pair: [['assets/morph-v1.jpg', 'V1 — 흩어진 점이 글자로 모인다'], ['assets/morph-v2.jpg', 'V2 — 사진에서 결빙, 미생물까지']] },
+    ],
+    cta: ['Open morph lab.', 'https://rosa090903-maker.github.io/morph-lab/'],
+    next: 'kelp-cmf',
+  },
+  'kelp-cmf': {
+    tag: 'CMF · 02', title: 'KELP <i>CMF</i>',
+    sub: '다시마 커버로 자연의 상태를 읽는 인터랙션',
+    meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 · PPT'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린'], ['Year', '2026']],
+    hero: ['assets/kelp.jpg', '다시마로 만든 화분 커버 두 개'],
+    lead: 'Nature reads <i>nature.</i>',
+    body: ['자연물이 자연물의 상태를 알려준다.',
+      '다시마를 활용해 화분을 감싸는 커버를 만들고, 다시마의 색과 표면 변화로 식물(자연)의 상태를 알 수 있게 했다. 화면도 센서도 없이, 자연물로 인터랙션하는 프로젝트.'],
+    sections: [],
+    next: 'morph-lab',
+  },
+};
+const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>' };
+
+(() => {
+  const id = new URLSearchParams(location.search).get('p');
+  const w = WORKS[id] || WORKS['morph-lab'];
+  document.title = w.title.replace(/<[^>]+>/g, '') + ' — KIM YEWON';
+  const sec = s => {
+    let inner = '';
+    if (s.modes) inner = `<ul class="modes">${s.modes.map(([f, n]) => `<li data-rv><img src="assets/${f}.jpg" alt="" loading="lazy"><span>${n}</span></li>`).join('')}</ul>`;
+    if (s.img) inner = `<figure data-rv><img src="${s.img[0]}" alt="${s.img[1]}" loading="lazy"></figure><p class="cap">${s.cap || ''}</p>`;
+    if (s.pair) inner = `<div class="pair">${s.pair.map(([src, c]) => `<figure data-rv><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+    return `<section class="pj-sec" id="${s.id}"><p class="mono">${s.label}</p>${inner}</section>`;
+  };
+  document.getElementById('main').innerHTML = `
+    <header class="pj-head">
+      <span class="tag" data-rv>${w.tag}</span>
+      <h1 class="pj-title" data-rv>${w.title}</h1>
+      <p class="pj-sub" data-rv>${w.sub}</p>
+      <dl class="pj-meta" data-rv>${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </header>
+    <figure class="pj-wide" data-rv><img src="${w.hero[0]}" alt="${w.hero[1]}"></figure>
+    <div class="pj-text"><h2 class="lead" data-rv>${w.lead}</h2><div class="body" data-rv>${w.body.map(p => `<p>${p}</p>`).join('')}</div></div>
+    ${w.sections.map(sec).join('')}
+    ${w.cta ? `<p class="pj-cta"><a class="pill lg" href="${w.cta[1]}" target="_blank" rel="noopener">${w.cta[0]} <span>↗</span></a></p>` : ''}
+    <a class="pj-next solid" href="project.html?p=${w.next}"><span class="mono">Next work</span><b>${NAMES[w.next]}</b></a>`;
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="common.js"></script>
+<script>
+if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => Site.scrollToEl(t, 1.4), 300); }
+</script>
+</body>
+</html>
