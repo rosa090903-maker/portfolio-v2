@@ -870,8 +870,46 @@ html.intro .snd-chip{top:22px;bottom:auto}
 /* 첫 화면 for you to feel = 성곡 명조 (국민대 KMU80 Sungkok Serif) · 테마를 고른 뒤의 세리프 = 나눔명조 */
 .md-t .md-2 .en{font-family:"KY Sungkok",var(--serif);font-style:normal;font-weight:400;letter-spacing:-.04em;font-size:1em}
 /* 첫 화면 성곡 명조: 한 가지(굵은) 굵기뿐이라, 바탕색 테두리로 획을 깎아 얇게 */
-.md-t .md-2 .en{-webkit-text-stroke:.016em var(--t-bg,#fff)}
+.md-t .md-2 .en{-webkit-text-stroke:0}
 /* 글자 쌓이는 장면: Pretendard 영어는 가볍게 · 명조는 Hahmlet (얇은 현대 명조) */
 :is(.pp,.wg) b{font-weight:300;letter-spacing:-.04em}
 :is(.pp,.wg) b.thin{font-weight:200}
 :is(.pp,.wg) b.serif:not(.ko){font-family:"Hahmlet","Nanum Myeongjo",serif;font-weight:300;letter-spacing:-.03em}
+
+/* ═══ 02 Echo (다운로드 (6) · 소리 파형): 밝은 회색 → 검푸른 그라데이션, 가운데 가는 선 위로 번진 파형 덩어리 · 붉은/푸른 번짐 ═══ */
+[data-theme="colony"]{
+  --t-bg:#a4a6ad;--t-sun:#d9d9de;--t-sun2:#c5c6cc;--t-sun3:#7d808a;--t-vig:rgba(4,6,12,.4);--k:#fff;--t-glow:#c23a1c;--t-kwfill:#fff;
+  --t-paper:transparent;--t-full:linear-gradient(90deg,#c6c7cd 0%,#9c9fa7 30%,#61656f 55%,#252932 78%,#070a10 100%);--t-chip:rgba(214,215,220,.86);--t-sheet:transparent;--t-sheet-sh:none;
+  --t-tex:linear-gradient(180deg,transparent calc(50% - .5px),rgba(40,42,50,.5) calc(50% - .5px),rgba(40,42,50,.5) calc(50% + .5px),transparent calc(50% + .5px)),radial-gradient(1.6% 7% at 10% 50%,rgba(8,10,16,.55),transparent 72%),radial-gradient(2.6% 8% at 19% 50%,rgba(14,16,22,.5),transparent 72%),radial-gradient(1.4% 11% at 27% 50%,rgba(30,32,40,.45),transparent 72%),radial-gradient(2.6% 10% at 36% 50%,rgba(70,72,80,.45),transparent 72%),radial-gradient(1.6% 14% at 45% 50%,rgba(120,122,130,.4),transparent 72%),radial-gradient(1.8% 13% at 52% 50%,rgba(150,40,20,.28),transparent 72%),radial-gradient(2.4% 9% at 62% 50%,rgba(200,200,206,.42),transparent 72%),radial-gradient(2.6% 9% at 74% 50%,rgba(240,240,244,.55),transparent 72%),radial-gradient(3.4% 11% at 74% 50%,rgba(170,50,20,.3),transparent 72%),radial-gradient(0.9% 6% at 83% 50%,rgba(240,240,244,.4),transparent 72%),radial-gradient(0.5% 4% at 90% 50%,rgba(220,220,226,.3),transparent 72%);--t-tex-size:auto;--t-tex-rep:no-repeat}
+[data-theme="colony"] .lb::after{background:radial-gradient(130% 100% at 50% 50%,transparent 60%,var(--t-vig))}
+[data-theme="colony"] .lb-sun{opacity:0}
+[data-theme="colony"] .lb{background:var(--t-tex),linear-gradient(90deg,#c6c7cd 0%,#9c9fa7 30%,#61656f 55%,#252932 78%,#070a10 100%)}
+[data-theme="colony"] .pp{background:none;box-shadow:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-theme="colony"] :is(.pp,.pv) b{color:#f4f4f6;text-shadow:-.014em 0 rgba(200,60,30,.55),.014em 0 rgba(40,90,210,.45),0 0 .35em rgba(5,8,14,.18)}
+[data-theme="colony"] :is(.pp,.pv) b.red{-webkit-text-stroke:0}
+[data-theme="colony"].pv{background:var(--t-tex),linear-gradient(90deg,#c6c7cd 0%,#9c9fa7 30%,#61656f 55%,#252932 78%,#070a10 100%)}
+[data-theme="colony"] .pv-sun,[data-theme="colony"] .pv-paper,[data-theme="colony"] .pv-tex{display:none}
+
+/* 글자 쌓이는 장면: Pretendard Regular · Bold · 나눔명조(얇은 400)만 · 이름만 다른 명조 (Hahmlet) */
+html :is(.pp,.wg) b,html :is(.pp,.wg) b.thin{font-family:var(--sans);font-weight:400;letter-spacing:-.04em}
+html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:var(--kr);font-weight:700;letter-spacing:-.05em;font-size:calc(var(--fs,40vh) * .9)}
+html :is(.pp,.wg) b.serif:not(.ko){font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.03em}
+html :is(.pp,.wg,.pv-w) b.name{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300;letter-spacing:-.02em}
+html .pv-w b.serif{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300}
+[data-theme="static"] :is(.pp,.pv) b:not(.serif):not(.ko){font-family:var(--sans);font-weight:400}
+
+/* 03 Pulse: 파란 그림자 없이 */
+[data-theme="pulse"] :is(.pp,.pv) b{text-shadow:none}
+/* 04 Static: 한글은 노랑 (흰 바탕에서 보이게 검은 외곽선) */
+[data-theme="static"]{--t-kwfill:#ffd400}
+[data-theme="static"] :is(.pp,.pv,.wg) b.ko{color:#ffd400;-webkit-text-stroke:max(2px, calc(var(--fs,40vh) * .012)) #0c0c0c;paint-order:stroke fill}
+/* Dusk: 형광(빛 번짐) 없이 */
+[data-theme="halftone"] :is(.pp,.pv) b{text-shadow:none}
+
+/* 첫 화면 for you to feel = 나눔명조 얇은 것 */
+.md-t .md-2 .en{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.04em}
+
+/* 테마 링: 회색 선 없이 · 빛은 진하게 (흰 바탕이라 흰빛은 안 보여서 검정) · 이름표 없이 */
+.rg-arc{border:0}
+.rg-arc::after{background:conic-gradient(from var(--ra),transparent 0deg,#0a0a0a 4deg,transparent 9deg,transparent 360deg);filter:blur(1px)}
+.rg-lab{display:none}

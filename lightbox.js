@@ -107,7 +107,7 @@
   const pages = PARADE.map((it, i) => {
     const el = document.createElement('div'); el.className = 'pp';
     const b = document.createElement('b'); b.innerHTML = it.w.replace('|', '<br>'); el.appendChild(b);
-    if (it.serif) b.classList.add('serif'); if (it.ko) b.classList.add('ko'); if (it.red) b.classList.add('red'); if (it.thin) b.classList.add('thin'); if (it.name) b.classList.add('serif');   // 이름 = Instrument Serif
+    if (it.serif) b.classList.add('serif'); if (it.ko) b.classList.add('ko'); if (it.red) b.classList.add('red'); if (it.thin) b.classList.add('thin'); if (it.name) b.classList.add('serif', 'name');   // 이름 = Instrument Serif
     // 참고 이미지처럼: 모든 단어가 같은 크기로 한가운데에 겹친다
     b.style.setProperty('--fs', P_SIZE); b.style.left = b.style.top = '50%';
     el.style.display = 'none'; pBox.appendChild(el);
@@ -143,7 +143,7 @@
      a = 화면 바탕색, b = 글자색 (링 칸에 칠해진다). 실제 색 · 결은 style.css 맨 아래 html[data-theme] */
   const THEMES = [
     { id: 'light', name: 'Lightbox', a: '#e3ebf3', b: '#151212' },              // 지금 그대로
-    { id: 'colony', name: 'Colony', a: '#c4d9ef', b: '#1c4ea6' },               // 하늘색 위 군청 균, 붉은 가장자리
+    { id: 'colony', name: 'Echo', a: '#c9cace', b: '#0b0f18' },               // 하늘색 위 군청 균, 붉은 가장자리
     { id: 'pulse', name: 'Pulse', a: '#ec1408', b: '#22e2f0', dark: 1 },        // 새빨강 위 청록 입자
     { id: 'static', name: 'Static', a: '#f6fafa', b: '#17b8c8' },               // 흰 종이 위 타자 글자 · 청록 얼룩
     { id: 'haze', name: 'Haze', a: '#46e0bd', b: '#2b38ee' },                   // 민트 위 흐릿한 파랑
