@@ -145,8 +145,8 @@
     { id: 'static', name: 'Static', a: '#f6fafa', b: '#17b8c8' },               // 흰 종이 위 타자 글자 · 청록 얼룩
     { id: 'haze', name: 'Haze', a: '#46e0bd', b: '#2b38ee' },                   // 민트 위 흐릿한 파랑
     { id: 'ripple', name: 'Ripple', a: '#d3e9e3', b: '#0a0f0e' },               // 옅은 민트 위 검정 · 초록 빛
-    { id: 'halftone', name: 'Dusk', a: '#130c40', b: '#f3f0a8', dark: 1 },  // 보라 망점 위 옅은 노랑
-    { id: 'aura', name: 'Aura', a: '#2a9dd7', b: '#f4ef6a', dark: 1 },          // 파랑 위 노랑 점
+    { id: 'halftone', name: 'Dusk', a: '#130c40', b: '#f1efff', dark: 1 },  // 보라 망점 위 옅은 노랑
+    { id: 'aura', name: 'Aura', a: '#2a9dd7', b: '#ffffff', dark: 1 },          // 파랑 위 노랑 점
   ];
   const STEP = 7.2;   // 링 한 칸의 각도 (deg)
   let themeI = 0, sel = 0, goT = 0;
@@ -431,7 +431,7 @@
     return {
       wake, play, setMuted, muted: () => muted,
       word(i, it, last) {   // 단어마다 word-note 1~5 를 돌아가며 (파일이 없으면 둥, 이름에서 두웅-)
-        if (play(NOTES[noteI % NOTES.length], { volume: last ? .4 : .3, rate: last ? .5 : 1 })) { noteI++; return; }
+        /* 단어마다 둥 (파일 소리 대신 북) */
         if (!ok() || reduce) return;
         const t = ac.currentTime + .005;
         if (last) return boom(t, 55, 8);   // 이름: 여운이 아주 길게
