@@ -90,7 +90,7 @@
       <i class="bk"></i><i class="bk"></i><i class="bk"></i><i class="bk"></i><i class="bk"></i>
     </div>
     <div class="hp-hint" aria-hidden="true">${[[12, 70, 0], [22, 46, 1.1], [31, 88, .4], [40, 58, 2.2], [48, 96, .8], [55, 40, 1.7], [63, 74, .2], [71, 52, 2.6], [80, 84, 1.3], [88, 44, .6]].map(([y, w, d]) => `<i style="--y:${y}%;--w:${w}%;--d:${d}s"></i>`).join('')}</div><p class="vh">Scroll up to zoom in</p>
-    <button class="hp-back mono" type="button">← Back</button>`;
+    <button class="hp-back mono" type="button" aria-label="Back">←</button>`;
   document.body.appendChild(home);
   const posters = $$('.hp', home), back = $('.hp-back', home);
   const NP = POSTERS.length;   // 이야기가 있는 포스터 수 (마지막 한 장은 빈 종이 더미)
@@ -102,7 +102,7 @@
   document.body.appendChild(tray);
   // Tools: 펼친 화면 위쪽에 오른쪽으로 흐르는 빛 — 누르거나 옆으로 넘기면 Tools 페이지로 넘어간다
   const toTools = document.createElement('a'); toTools.className = 'to-tools mono'; toTools.href = 'tools.html'; toTools.setAttribute('aria-label', 'Tools');
-  toTools.innerHTML = `<i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><span>${sw('Tools →', '툴 →')}</span>`;
+  toTools.innerHTML = `<i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><span>→</span>`;
   document.body.appendChild(toTools);
   let leaving = false;
   function goTools() {
@@ -295,6 +295,12 @@
       return;
     }
     const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    if (d > 0 && view.z < 1.001 && !root.classList.contains('bc-on')) {   // 다 줌 아웃한 데서 더 줄이면 명함
+      zo += d; clearTimeout(home._zo); home._zo = setTimeout(() => { zo = 0; }, 400);
+      if (zo > 240) { zo = 0; openCard(); }
+      return;
+    }
+    zo = 0;
     const under = e.target.closest('.hp');
     zoomTo(view.z * Math.exp(-clamp(d, -120, 120) * .0024), e.clientX - innerWidth / 2, e.clientY - innerHeight / 2, under ? +under.dataset.i : undefined);
   }, { passive: false });
@@ -341,7 +347,7 @@
   }
 
   /* ---------- 끌기 (확대 중 손) · 그리기 (펜) ---------- */
-  let drag = null, swX = 0;
+  let drag = null, swX = 0, zo = 0;
   const setSwipe = p => toTools.style.setProperty('--sw', p.toFixed(3));
   home.addEventListener('pointerdown', e => {
     suppress = false;

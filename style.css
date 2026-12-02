@@ -1018,3 +1018,8 @@ html.bc-on .to-tools{opacity:0!important;pointer-events:none!important}
 .to-tools:hover span,.to-tools:focus-visible span{translate:5px 0}
 .to-tools:hover .tt-glint{animation-duration:1.2s}
 html.tt-go body{opacity:0;translate:-3vw 0;transition:opacity .5s ease,translate .55s var(--ease)}
+/* Get my card 버튼 없이 — 펼친 화면에서 더 줌 아웃하면 명함 */
+.bc-get{display:none!important}
+/* 화살표만 */
+.hp-back{font-size:15px!important;letter-spacing:0!important;line-height:1}
+.to-tools span{font-size:15px;letter-spacing:0}
