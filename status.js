@@ -13,7 +13,10 @@
   font:500 13px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;color:#fff;background:rgba(18,18,22,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   box-shadow:0 18px 40px -18px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .4s,translate .5s cubic-bezier(.22,1,.36,1);word-break:keep-all}
 .st-toast.on{opacity:1;translate:-50% 0;pointer-events:auto}
+.st-toast>span:first-child{flex:1 1 auto;min-width:0}
 .st-toast .acts{display:flex;gap:6px;flex:none}
+@media (max-width:560px){.st-toast{flex-wrap:wrap;width:calc(100vw - 28px);border-radius:18px;gap:10px}.st-toast>span:first-child{flex-basis:calc(100% - 30px)}.st-toast .acts{width:100%;justify-content:flex-end}}
+html:has(.pjpens) .st-toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .st-toast button,.st-toast a{font:inherit;font-size:12px;color:inherit;background:rgba(255,255,255,.14);border:0;border-radius:20px;padding:6px 11px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .st-toast button:hover,.st-toast a:hover{background:rgba(255,255,255,.26)}
 .st-toast .x{background:none;padding:6px 4px;opacity:.7}
