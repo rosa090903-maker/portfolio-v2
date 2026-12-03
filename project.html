@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — KIM YEWON</title>
 <script src="theme.js"></script>
+<script src="status.js"></script>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -127,6 +128,7 @@ html.drawing .ink{pointer-events:auto;touch-action:none}
 </style>
 </head>
 <body>
+<noscript><p style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;margin:0;padding:24px;text-align:center;background:#f4f5f7;color:#151212;font:500 15px/1.7 system-ui,sans-serif">이 포트폴리오는 JavaScript 로 움직여요.<br>브라우저 설정에서 JavaScript 를 켠 뒤 새로고침해 주세요.</p></noscript>
 <button class="pj-back" type="button" aria-label="Back">←</button>
 <a class="to-next" href="#" aria-label="Next work"><i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><small></small><span>→</span></a>
 
@@ -227,7 +229,9 @@ const WORKS = {
   },
 };
 const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>' };
-const ID = WORKS[new URLSearchParams(location.search).get('p')] ? new URLSearchParams(location.search).get('p') : 'morph-lab';
+const ASK = new URLSearchParams(location.search).get('p');
+const ID = WORKS[ASK] ? ASK : 'morph-lab';
+if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없어서 morph lab. 을 먼저 보여 드려요.', [{ t: '전체 작업', href: 'index.html#work' }], 7000);
 
 (() => {
   const w = WORKS[ID];

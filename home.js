@@ -228,6 +228,7 @@
     state = s; layout();
     drum(s === 'spread' ? 2 : 6);
     toTools.classList.toggle('on', s === 'spread');
+    if (s === 'spread' && window.KYStatus) KYStatus.desktopNote('spread', '확대 · 펜 낙서 · 명함은 데스크톱에서 마우스 휠로 써 볼 수 있어요. 모바일에서는 카드를 눌러 이야기를 읽고, 옆으로 밀면 Tools 로 넘어가요.');
     back.classList.toggle('on', s !== 'stack');
     syncTray();
     // 세 이야기를 다 보고 나오면 명함이 뜬다

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools — KIM YEWON</title>
 <script src="theme.js"></script>
+<script src="status.js"></script>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="pages.css">
@@ -73,11 +74,12 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
 .outro p{margin:0 0 1em;font-size:15px;line-height:1.8;color:var(--pg-k2);word-break:keep-all;max-width:460px}
 .outro .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--pg-k)}
 .outro .links a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-@media (max-width:760px){.outro{grid-template-columns:1fr;padding:10vh 22px}.back{left:22px}h1{left:22px}.lab b{font-size:16px}.tl>b{font-size:10.5px}.tl>small{display:none}.tn i{display:none}}
+@media (max-width:760px){.outro{grid-template-columns:1fr;padding:10vh 22px}.back{left:22px}h1{left:22px}.lab b{font-size:16px}.tl>b{font-size:10.5px}.tl>small{display:none}.tn i{display:none}.tn b{font-size:9.5px}.board{background-size:20px 20px,auto}.board::before{display:none}.tb-h b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){body,.hint{animation:none}}
 </style>
 </head>
 <body>
+<noscript><p style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;margin:0;padding:24px;text-align:center;background:#f4f5f7;color:#151212;font:500 15px/1.7 system-ui,sans-serif">이 포트폴리오는 JavaScript 로 움직여요.<br>브라우저 설정에서 JavaScript 를 켠 뒤 새로고침해 주세요.</p></noscript>
 <a class="back" href="index.html#work" aria-label="Back">←</a>
 <section class="scroll" aria-label="툴">
   <div class="stage" style="--g:0;--z:0">
@@ -168,7 +170,12 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   function slotXY(i, W, H) {   // 공구판 위 자리 (화면 px, 도구 고리 위치)
-    const bw = Math.min(1180, W * .9), bh = Math.min(H * .78, 720), top = i < 8, k = top ? i : i - 8, n = top ? 8 : 7;
+    const bw = Math.min(1180, W * .9), bh = Math.min(H * .78, 720);
+    if (W < 760) {   // 휴대폰: 4칸 × 4줄
+      const c = i % 4, r = Math.floor(i / 4), cw = bw / 4, rh = bh / 4;
+      return [W / 2 + (c - 1.5) * cw, H * .52 - bh / 2 + rh * (r + .08)];
+    }
+    const top = i < 8, k = top ? i : i - 8, n = top ? 8 : 7;
     return [W / 2 + (k - (n - 1) / 2) * (bw / 8.4), H * .52 + (top ? -bh * .43 : bh * .07)];
   }
   let last = '';
@@ -181,7 +188,7 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
       const g = clamp((p - .03) / .4, 0, 1);    // 흩어짐 → 프로젝트별 원
       const z = clamp((p - .5) / .42, 0, 1);    // 원 → 공구판 (줌 아웃)
       stage.style.setProperty('--g', g.toFixed(3)); stage.style.setProperty('--z', z.toFixed(3));
-      const ic = tiles[0].el.offsetWidth, th = Math.min(H * .28, 250), tw = th / 3;
+      const ic = tiles[0].el.offsetWidth, th = W < 760 ? Math.min(H * .14, (Math.min(H * .78, 720) / 4) * .62) : Math.min(H * .28, 250), tw = th / 3;
       stage.style.setProperty('--th', th + 'px'); stage.style.setProperty('--tw', tw + 'px');
       // 원들은 멀어지듯 작아지며 사라진다
       const ze = ease(z);
