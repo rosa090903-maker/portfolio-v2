@@ -12,7 +12,7 @@
 :root{--ease:cubic-bezier(.22,1,.36,1);--sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;--serif:"Nanum Myeongjo",serif;--ic:min(64px,8vw)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--pg-base);color:var(--pg-k);font-family:var(--sans)}
-body{background:var(--pg-bg);background-attachment:fixed;animation:in .8s var(--ease) both}
+body{background:var(--pg-bg);background-attachment:fixed;animation:in .8s var(--ease) backwards}
 @keyframes in{from{opacity:0;translate:3vw 0}}
 html.out body{opacity:0;translate:3vw 0;transition:opacity .45s,translate .5s var(--ease)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pg-grain);mix-blend-mode:var(--pg-blend);z-index:9;

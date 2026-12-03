@@ -13,7 +13,7 @@
 /* 첫 화면에서 고른 테마 그대로 (pages.css) */
 :root{--bg:var(--pg-base);--ink:var(--pg-k);--ink-2:var(--pg-k2);--line:var(--pg-line);--acc:var(--pg-acc);--acc-2:var(--pg-acc)}
 html,body{background:var(--pg-base);color:var(--pg-k)}
-body{background:var(--pg-bg);background-attachment:fixed;animation:pin .8s var(--ease) both}
+body{background:var(--pg-bg);background-attachment:fixed;animation:pin .8s var(--ease) backwards}
 @keyframes pin{from{opacity:0;translate:-3vw 0}}
 html.out body{opacity:0;translate:-3vw 0;transition:opacity .45s,translate .5s var(--ease)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pg-grain);mix-blend-mode:var(--pg-blend);z-index:1;
@@ -36,7 +36,7 @@ main{position:relative;z-index:2}
 
 .pj{padding:0}
 .pj-head{padding:20vh var(--gut) 8vh}
-.pj-head .tag{margin-bottom:22px;color:var(--pg-k);border-color:var(--pg-line)}
+.pj-head .tag{margin-bottom:22px;background:var(--pg-k);color:var(--pg-base);border:0;box-shadow:none}
 .pj-title{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,220px);line-height:.86;letter-spacing:-.03em;color:var(--pg-k)}
 .pj-sub{margin-top:26px;font-size:clamp(16px,1.5vw,22px);color:var(--pg-k);max-width:640px}
 .pj-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:9vh;padding-top:18px;border-top:1px solid var(--pg-line)}
@@ -105,15 +105,16 @@ figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var
 /* 펜: 페이지 위에 낙서 (스크롤해도 그 자리에 남는다) */
 .ink{position:absolute;left:0;top:0;z-index:40;pointer-events:none}
 html.drawing .ink{pointer-events:auto;touch-action:none}
-.pens{position:fixed;right:calc(var(--gut) - 6px);bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:30px;background:var(--pg-chip);
+.pjpens{position:fixed;right:calc(var(--gut) - 6px);bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:30px;background:var(--pg-chip);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--pg-k) 12%,transparent),0 16px 30px -18px rgba(0,0,0,.45)}
-.pens .pen{width:24px;height:24px;border-radius:50%;border:0;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:transform .3s var(--ease),box-shadow .3s}
-.pens .pen:hover{transform:translateY(-3px)}
-.pens .pen.sel{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--pg-base),0 0 0 3.5px var(--pg-k)}
-.pens button.t{border:0;background:none;color:var(--pg-k);font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 4px;opacity:.75}
-.pens button.t:hover,.pens button.t.sel{opacity:1;text-decoration:underline;text-underline-offset:3px}
-.pens .lab{font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pg-k2);padding:0 4px}
-.pens i.sep{width:1px;height:18px;background:var(--pg-line)}
+.pjpens .pen{width:24px;height:24px;border-radius:50%;border:0;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:transform .3s var(--ease),box-shadow .3s}
+.pjpens .pen{translate:none!important;margin:0}
+.pjpens .pen:hover{transform:translateY(-3px)}
+.pjpens .pen.sel{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--pg-base),0 0 0 3.5px var(--pg-k)}
+.pjpens button.t{border:0;background:none;color:var(--pg-k);font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 4px;opacity:.75}
+.pjpens button.t:hover,.pjpens button.t.sel{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.pjpens .lab{font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pg-k2);padding:0 4px}
+.pjpens i.sep{width:1px;height:18px;background:var(--pg-line)}
 @media (max-width:900px){
   .pj-meta{grid-template-columns:1fr 1fr}
   .pj-text,.quote{grid-template-columns:1fr}
@@ -121,7 +122,7 @@ html.drawing .ink{pointer-events:auto;touch-action:none}
   .pair,.cards{grid-template-columns:1fr;gap:24px}
   .steps{grid-template-columns:1fr 1fr}
   .to-next{width:40vw}.to-next small{display:none}
-  .pens .lab{display:none}
+  .pjpens .lab{display:none}
 }
 </style>
 </head>
@@ -131,7 +132,7 @@ html.drawing .ink{pointer-events:auto;touch-action:none}
 
 <main id="main" class="pj"></main>
 <canvas class="ink" aria-hidden="true"></canvas>
-<div class="pens" role="toolbar" aria-label="Pen"></div>
+<div class="pjpens" role="toolbar" aria-label="Pen"></div>
 <div class="lbx" aria-hidden="true"><img alt=""></div>
 
 <!-- ═════════ 작업 내용 (여기서 고친다) — ppt: 발표 자료에서 옮긴 블록 ═════════
@@ -176,7 +177,7 @@ const WORKS = {
   'kelp-cmf': {
     tag: 'CMF · 02', title: 'KELP <i>CMF</i>',
     sub: '다시마의 색 · 질감 · 투과성으로 자연의 상태를 읽는 제품들',
-    meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 촬영 · PPT 제작'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린 · 아세톤'], ['Year', '2025']],
+    meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 촬영 · PPT 제작'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린 · 아세톤'], ['Year', '2026']],
     hero: ['assets/kelp.jpg', '다시마로 만든 화분 커버 두 개'],
     lead: 'Nature reads <i>nature.</i>',
     body: ['자연물이 자연물의 상태를 알려준다.',
@@ -191,7 +192,7 @@ const WORKS = {
       { id: 'pot', label: '03 — Kelp sheeting · Glycerin', ppt: { t: 'quote', small: '빛의 시각화', q: '“빛과 식물을 연결하는 인터랙티브 장치”', p: '글리세린으로 염색한 다시마는 빛의 노출량에 따라 색이 변한다. 화분을 감싼 커버가 식물이 받는 일조량을 색으로 드러내, 단순한 보호 커버를 넘어 빛과 식물을 잇는 장치가 된다.', flow: ['빛', '엽록소 파괴', '색 변화'], img: ['assets/ppt/kelp-14.jpg', '다시마 화분 커버'] } },
       { id: 'wine', label: '04 — Kelp leatherization', ppt: { t: 'quote', small: '변화의 표면화', q: '“와인 컨디션을 드러내는 환경 기반 보호 패키징”', p: '글리세린으로 가죽화한 다시마는 불필요한 빛을 막아 와인의 안정적인 보관을 돕고, 온도와 습도가 바뀌면 그 반응이 표면에 드러난다. 사용자는 보관 환경을 눈과 손으로 바로 알아챈다.', flow: ['온도', '습도', '조도', '→', '광 노출 ↓ · 반응 표면화', '안정적인 보관'], img: ['assets/ppt/kelp-23.jpg', '다시마 가죽 와인 패키징'] } },
       { id: 'light', label: '05 — Kelp light cover', ppt: { t: 'cards', h: '소재의 결을 가장 자연스럽게 드러내는 텍스타일형 조명 갓', items: [
-        ['Acetone', '“레이어”', '반투명하고 가벼운 시트의 겹침과 투과 — 빛이 레이어 사이를 지나며 서로 다른 깊이와 분위기를 만든다.', null, 'assets/ppt/kelp-27.jpg'],
+        ['Acetone', '“레이어”', '반투명하고 가벼운 시트의 겹침과 투과 — 빛이 레이어 사이를 지나며 서로 다른 깊이와 분위기를 만든다.'],
         ['Glycerin', '“형태적 변형”', '가공성과 유연성이 높아 구부림 · 꼬임 · 재봉 같은 다양한 형태 가공을 받아들인다.'],
         ['Leatherization', '“재봉”', '가죽 같은 표면감과 재봉 안정성 — 재료를 구조적으로 다시 읽고 직물의 물성을 강조하는 재봉 기법을 썼다.'],
       ] } },
@@ -287,7 +288,7 @@ const ID = WORKS[new URLSearchParams(location.search).get('p')] ? new URLSearchP
   const COLORS = [css.getPropertyValue('--pg-k').trim(), css.getPropertyValue('--pg-acc').trim(), '#e5352b', '#2b38ee', '#22d98a'].filter((c, i, a) => c && a.indexOf(c) === i).slice(0, 4);
   let strokes = []; try { strokes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
   let pen = null, cur = null, W0 = 0;
-  const tray = $('.pens');
+  const tray = $('.pjpens');
   tray.innerHTML = `<span class="lab">Pen</span>${COLORS.map((c, i) => `<button type="button" class="pen" data-i="${i}" style="--c:${c}" aria-label="Pen ${c}"></button>`).join('')}<i class="sep"></i><button type="button" class="t hand sel">Hand</button><button type="button" class="t undo">Undo</button><button type="button" class="t clear">Clear</button>`;
   function size() {
     const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
@@ -311,7 +312,7 @@ const ID = WORKS[new URLSearchParams(location.search).get('p')] ? new URLSearchP
   function setPen(i) {
     pen = i == null ? null : { c: COLORS[i], i };
     root.classList.toggle('drawing', !!pen); cv.style.cursor = pen ? dot(pen.c) : '';
-    $$('.pens .pen').forEach(b => b.classList.toggle('sel', !!pen && +b.dataset.i === i));
+    $$('.pjpens .pen').forEach(b => b.classList.toggle('sel', !!pen && +b.dataset.i === i));
     tray.querySelector('.hand').classList.toggle('sel', !pen);
   }
   tray.addEventListener('click', e => {
