@@ -1,0 +1,28 @@
+/* tools.html · project.html 공통 테마 색 (첫 화면 링에서 고른 테마 = html[data-theme], theme.js)
+   --pg-bg 바탕 · --pg-k 글자 · --pg-k2 옅은 글자 · --pg-line 선 · --pg-acc 강조 · --pg-chip 버튼 바탕 */
+:root,[data-theme="light"],[data-theme="plain"]{
+  --pg-bg:radial-gradient(90% 70% at 80% 0%,#fbfdff 0%,rgba(251,253,255,0) 60%),radial-gradient(60% 60% at 0% 100%,#d6e1ee,rgba(214,225,238,0) 70%),#e3ebf3;
+  --pg-base:#e3ebf3;--pg-k:#151212;--pg-k2:#5d6470;--pg-line:rgba(21,18,18,.13);--pg-acc:#3d7fe0;--pg-chip:rgba(255,255,255,.6);--pg-tile:#fff;--pg-grain:.35;--pg-blend:multiply}
+[data-theme="colony"]{
+  --pg-bg:linear-gradient(160deg,#c6c7cd 0%,#9c9fa7 14%,#61656f 34%,#252932 60%,#070a10 100%);
+  --pg-base:#252932;--pg-k:#f4f4f6;--pg-k2:rgba(244,244,246,.62);--pg-line:rgba(255,255,255,.16);--pg-acc:#e2553a;--pg-chip:rgba(20,22,28,.45);--pg-tile:#2b2f38;--pg-grain:.5;--pg-blend:overlay}
+[data-theme="pulse"]{
+  --pg-bg:radial-gradient(90% 70% at 70% 10%,#ff3416 0%,rgba(255,52,22,0) 65%),#e8120a;
+  --pg-base:#e8120a;--pg-k:#fff;--pg-k2:rgba(255,255,255,.72);--pg-line:rgba(255,255,255,.24);--pg-acc:#22e2f0;--pg-chip:rgba(150,8,4,.4);--pg-tile:#fff;--pg-grain:.4;--pg-blend:overlay}
+[data-theme="static"]{
+  --pg-bg:radial-gradient(70% 60% at 85% 10%,rgba(23,184,200,.14),rgba(23,184,200,0) 70%),#f6fafa;
+  --pg-base:#f6fafa;--pg-k:#0c0c0c;--pg-k2:#5b6466;--pg-line:rgba(12,12,12,.13);--pg-acc:#139aa8;--pg-chip:rgba(255,255,255,.75);--pg-tile:#fff;--pg-grain:.3;--pg-blend:multiply}
+[data-theme="haze"]{
+  --pg-bg:radial-gradient(80% 70% at 75% 5%,#7af2d6 0%,rgba(122,242,214,0) 65%),#46e0bd;
+  --pg-base:#46e0bd;--pg-k:#2b38ee;--pg-k2:rgba(43,56,238,.7);--pg-line:rgba(43,56,238,.2);--pg-acc:#2b38ee;--pg-chip:rgba(122,242,214,.6);--pg-tile:#fff;--pg-grain:.3;--pg-blend:overlay}
+[data-theme="ripple"]{
+  --pg-bg:radial-gradient(80% 70% at 80% 5%,#e6f4f0 0%,rgba(230,244,240,0) 65%),#d3e9e3;
+  --pg-base:#d3e9e3;--pg-k:#0a0f0e;--pg-k2:#4b5d58;--pg-line:rgba(10,15,14,.13);--pg-acc:#13a866;--pg-chip:rgba(236,248,244,.7);--pg-tile:#fff;--pg-grain:.35;--pg-blend:multiply}
+[data-theme="halftone"]{
+  --pg-bg:radial-gradient(55% 45% at 18% 12%,rgba(150,120,255,.38),transparent 70%),radial-gradient(50% 45% at 84% 20%,rgba(210,110,230,.22),transparent 72%),radial-gradient(70% 40% at 55% 105%,rgba(255,196,150,.2),transparent 70%),#17104a;
+  --pg-base:#17104a;--pg-k:#f1efff;--pg-k2:rgba(241,239,255,.62);--pg-line:rgba(241,239,255,.16);--pg-acc:#b9a8ff;--pg-chip:rgba(34,24,100,.6);--pg-tile:#2a2170;--pg-grain:.45;--pg-blend:overlay}
+[data-theme="aura"]{
+  --pg-bg:radial-gradient(rgba(255,255,255,.22) 26%,transparent 30%) 0 0/5px 5px,#2a9dd7;
+  --pg-base:#2a9dd7;--pg-k:#fff;--pg-k2:rgba(255,255,255,.75);--pg-line:rgba(255,255,255,.28);--pg-acc:#fff;--pg-chip:rgba(20,110,170,.45);--pg-tile:#fff;--pg-grain:.3;--pg-blend:overlay}
+html[data-dark]{color-scheme:dark}
+html:not([data-dark]){color-scheme:light}
