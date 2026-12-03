@@ -4,70 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — KIM YEWON</title>
-<meta name="theme-color" content="#050403">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&text=%E8%AE%8A&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pages.css">
 <style>
-.pj{padding:22vh 0 0}
-.pj-head{background:radial-gradient(110% 80% at 50% 130%,#8a0d06 0%,#4a0a07 22%,#1e0706 48%,var(--bg) 76%);padding:22vh var(--gut) 8vh;margin-top:-22vh}
-.pj-head .tag{margin-bottom:22px}
-.pj-title{font-family:var(--serif);font-size:clamp(64px,12vw,220px);line-height:.86;letter-spacing:-.01em;
-  background:linear-gradient(164deg,#fff0ee 0%,#ffc2bc 50%,#ff5a4e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pj-sub{margin-top:26px;font-size:clamp(16px,1.5vw,22px);color:var(--ink);max-width:640px}
-.pj-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:9vh;padding-top:18px;border-top:1px solid var(--line)}
-.pj-meta dt{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:8px}
-.pj-meta dd{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
-.pj-wide{margin:8vh var(--gut) 0;border-radius:10px;overflow:hidden;clip-path:inset(18% 0 0 0 round 10px);transition:clip-path 1.4s var(--ease)}
+/* 첫 화면에서 고른 테마 그대로 (pages.css) */
+:root{--bg:var(--pg-base);--ink:var(--pg-k);--ink-2:var(--pg-k2);--line:var(--pg-line);--acc:var(--pg-acc);--acc-2:var(--pg-acc)}
+html,body{background:var(--pg-base);color:var(--pg-k)}
+body{background:var(--pg-bg);background-attachment:fixed;animation:pin .8s var(--ease) both}
+@keyframes pin{from{opacity:0;translate:-3vw 0}}
+html.out body{opacity:0;translate:-3vw 0;transition:opacity .45s,translate .5s var(--ease)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pg-grain);mix-blend-mode:var(--pg-blend);z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .52 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+.pill{color:var(--pg-k);border-color:var(--pg-line)}
+.pill>span:not(.roll):not(.pg){background:color-mix(in srgb,var(--pg-acc) 20%,transparent);color:var(--pg-k)}
+
+/* 위 바 대신: 펼친 화면과 같은 ← 칩 · 가운데 흐르는 빛 (→ 다음 작업) */
+.pj-back{position:fixed;left:calc(var(--gut) - 12px);top:22px;z-index:60;padding:7px 12px 6px;border-radius:3px;font-size:15px;line-height:1;color:var(--pg-k);background:var(--pg-chip);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px color-mix(in srgb,var(--pg-k) 10%,transparent);cursor:pointer;border:0}
+.pj-back:hover{background:var(--pg-k);color:var(--pg-base)}
+.to-next{position:fixed;left:50%;top:30px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:14px;width:min(560px,44vw);color:var(--pg-k);font-size:15px;text-decoration:none}
+.to-next .tt-line{position:relative;flex:1;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pg-k) 22%,transparent) 30%,color-mix(in srgb,var(--pg-k) 30%,transparent))}
+.to-next .tt-glint{position:absolute;top:-6px;left:0;width:34%;height:13px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--pg-k) 70%,transparent),transparent 70%);filter:blur(3px);animation:tt-run 2.6s cubic-bezier(.5,0,.2,1) infinite}
+.to-next small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-k2);white-space:nowrap}
+.to-next span{white-space:nowrap;transition:translate .5s var(--ease)}
+.to-next:hover span{translate:5px 0}
+@keyframes tt-run{0%{left:-10%;opacity:0}15%{opacity:1}80%{opacity:1}100%{left:96%;opacity:0}}
+
+.pj{padding:0}
+.pj-head{padding:20vh var(--gut) 8vh}
+.pj-head .tag{margin-bottom:22px;color:var(--pg-k);border-color:var(--pg-line)}
+.pj-title{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,220px);line-height:.86;letter-spacing:-.03em;color:var(--pg-k)}
+.pj-sub{margin-top:26px;font-size:clamp(16px,1.5vw,22px);color:var(--pg-k);max-width:640px}
+.pj-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:9vh;padding-top:18px;border-top:1px solid var(--pg-line)}
+.pj-meta dt{font-family:var(--mono);font-size:10px;color:var(--pg-k2);text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}
+.pj-meta dd{margin:0;font-size:14px;line-height:1.6;color:var(--pg-k)}
+.pj-wide{margin:4vh var(--gut) 0;border-radius:10px;overflow:hidden;clip-path:inset(18% 0 0 0 round 10px);transition:clip-path 1.4s var(--ease)}
 .pj-wide.in{clip-path:inset(0 0 0 0 round 10px)}
 .pj-wide img{width:100%}
 .pj-text{display:grid;grid-template-columns:1fr 1fr;gap:4vw;padding:14vh var(--gut) 4vh}
-.pj-text .lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,58px);line-height:1.05}
-.pj-text .body p{font-size:clamp(15px,1.15vw,18px);line-height:1.75;color:var(--ink-2);margin-bottom:1em}
-.pj-sec{padding:10vh var(--gut) 0}
-.pj-sec>.mono{color:var(--acc);margin-bottom:24px}
+.pj-text .lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,58px);line-height:1.08;letter-spacing:-.03em}
+.pj-text .body p{font-size:clamp(15px,1.15vw,18px);line-height:1.75;color:var(--pg-k2);margin-bottom:1em;word-break:keep-all}
+.pj-sec{padding:12vh var(--gut) 0}
+.pj-sec>.mono{color:var(--pg-k2);margin-bottom:24px;letter-spacing:.14em}
+.pj-sec h3{font-family:var(--serif);font-size:clamp(28px,3vw,50px);line-height:1.1;letter-spacing:-.03em;margin:0 0 3vh;max-width:900px}
+.pj-sec .intro{font-size:clamp(15px,1.1vw,17px);line-height:1.75;color:var(--pg-k2);max-width:720px;margin:-1vh 0 5vh;word-break:keep-all}
 .modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .modes li{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
 .modes img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .modes li:hover img{transform:scale(1.08)}
-.modes span{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase}
+.modes span{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
 .pair figure,.pj-sec figure{margin:0}
 .pair img,.pj-sec figure img{border-radius:8px;width:100%}
-figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--ink-2);text-transform:uppercase}
+figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--pg-k2);text-transform:uppercase;letter-spacing:.1em}
+
+/* PPT 에서 옮긴 블록 */
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:16px}
+.card{border-top:1px solid var(--pg-k);padding:18px 0 0}
+.card .no{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--pg-k2)}
+.card b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,36px);letter-spacing:-.03em;margin:10px 0 12px}
+.card b i{font-style:normal;font-family:var(--sans);font-size:.42em;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-k2);margin-left:.6em;vertical-align:.3em}
+.card p{font-size:14.5px;line-height:1.7;color:var(--pg-k2);word-break:keep-all;margin:0}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;margin-bottom:16px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;font-size:13px}
+.card dt{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--pg-k2);text-transform:uppercase;padding-top:2px}
+.card dd{margin:0;color:var(--pg-k)}
+.quote{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:center}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(26px,2.8vw,46px);line-height:1.2;letter-spacing:-.03em}
+.quote blockquote small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-k2);margin-bottom:18px}
+.quote p{font-size:15px;line-height:1.75;color:var(--pg-k2);word-break:keep-all}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+.flow span{padding:8px 16px;border:1px solid var(--pg-k);border-radius:40px;font-size:14px}
+.flow span.k{background:var(--pg-k);color:var(--pg-base)}
+.flow i{font-style:normal;color:var(--pg-k2)}
+.quote img{border-radius:8px;width:100%}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{border-top:1px solid var(--pg-k);padding-top:14px;font-size:15px;line-height:1.6;counter-increment:s}
+.steps li::before{content:"0" counter(s);display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--pg-k2);margin-bottom:10px}
+/* 슬라이드: 옆으로 넘기는 띠 */
+.deck{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 18px;margin:0 calc(var(--gut) * -1);scrollbar-width:thin}
+.deck figure{flex:none;width:min(78vw,980px);scroll-snap-align:center;margin:0}
+.deck img{width:100%;border-radius:8px;box-shadow:0 0 0 1px var(--pg-line),0 24px 50px -30px rgba(0,0,0,.45);cursor:zoom-in}
+.deck-n{display:flex;justify-content:space-between;align-items:baseline}
+.lbx{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:color-mix(in srgb,var(--pg-base) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s;cursor:zoom-out}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx img{max-width:94vw;max-height:90vh;border-radius:8px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+
+.pj-ai{max-width:860px;margin:12vh auto 0;padding:0 6vw}.pj-ai-h{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pg-k2);margin:0 0 1.4em}.pj-ai p{font-size:clamp(16px,1.3vw,20px);line-height:1.7;margin:0 0 1em;word-break:keep-all}.pj-ai b{font-weight:600}
 .pj-cta{padding:10vh var(--gut) 0}
-.pj-next{display:block;margin-top:16vh;padding:10vh var(--gut) 12vh;border-top:1px solid var(--line)}
-.pj-next .mono{color:var(--ink-2)}
-.pj-next b{display:block;font:400 clamp(56px,10vw,180px)/.9 var(--serif);text-transform:uppercase;margin-top:12px;transition:color .5s var(--ease),padding .6s var(--ease)}
-.pj-next:hover b{color:var(--acc-2);padding-left:2vw}
-.pj-next i{font-style:italic;text-transform:none}
-.hd{background:rgba(10,7,5,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.pj-next{display:block;margin-top:16vh;padding:10vh var(--gut) 16vh;border-top:1px solid var(--pg-line)}
+.pj-next .mono{color:var(--pg-k2)}
+.pj-next b{display:block;font:400 clamp(56px,10vw,180px)/.9 var(--serif);letter-spacing:-.03em;margin-top:12px;transition:padding .6s var(--ease)}
+.pj-next:hover b{padding-left:2vw}
+.pj-next i{font-style:normal}
+
+/* 펜: 페이지 위에 낙서 (스크롤해도 그 자리에 남는다) */
+.ink{position:absolute;left:0;top:0;z-index:40;pointer-events:none}
+html.drawing .ink{pointer-events:auto;touch-action:none}
+.pens{position:fixed;right:calc(var(--gut) - 6px);bottom:22px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:30px;background:var(--pg-chip);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px color-mix(in srgb,var(--pg-k) 12%,transparent),0 16px 30px -18px rgba(0,0,0,.45)}
+.pens .pen{width:24px;height:24px;border-radius:50%;border:0;padding:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:transform .3s var(--ease),box-shadow .3s}
+.pens .pen:hover{transform:translateY(-3px)}
+.pens .pen.sel{transform:translateY(-4px) scale(1.12);box-shadow:0 0 0 2px var(--pg-base),0 0 0 3.5px var(--pg-k)}
+.pens button.t{border:0;background:none;color:var(--pg-k);font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 4px;opacity:.75}
+.pens button.t:hover,.pens button.t.sel{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.pens .lab{font:500 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--pg-k2);padding:0 4px}
+.pens i.sep{width:1px;height:18px;background:var(--pg-line)}
 @media (max-width:900px){
   .pj-meta{grid-template-columns:1fr 1fr}
-  .pj-text{grid-template-columns:1fr}
+  .pj-text,.quote{grid-template-columns:1fr}
   .modes{grid-template-columns:repeat(2,1fr)}
-  .pair{grid-template-columns:1fr;gap:24px}
+  .pair,.cards{grid-template-columns:1fr;gap:24px}
+  .steps{grid-template-columns:1fr 1fr}
+  .to-next{width:40vw}.to-next small{display:none}
+  .pens .lab{display:none}
 }
-.pj-ai{max-width:860px;margin:0 auto 8vh;padding:0 6vw}.pj-ai-h{font:600 12px/1 var(--sans,system-ui);letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 1.4em}.pj-ai p{font-size:clamp(16px,1.3vw,20px);line-height:1.7;margin:0 0 1em}.pj-ai b{font-weight:600}
 </style>
 </head>
 <body>
-<header class="hd" id="hd">
-  <a class="logo" href="index.html" aria-label="김예원 홈"><span class="mk">Kim Yewon</span></a>
-  <nav class="mono" aria-label="주요 메뉴">
-    <a href="index.html#about">About</a>
-    <a href="index.html#work">Work</a>
-    <a href="index.html#experience">Experience</a>
-  </nav>
-  <a class="pill" href="index.html#contact">Contact <span>↪︎</span></a>
-</header>
+<button class="pj-back" type="button" aria-label="Back">←</button>
+<a class="to-next" href="#" aria-label="Next work"><i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><small></small><span>→</span></a>
 
 <main id="main" class="pj"></main>
+<canvas class="ink" aria-hidden="true"></canvas>
+<div class="pens" role="toolbar" aria-label="Pen"></div>
+<div class="lbx" aria-hidden="true"><img alt=""></div>
 
-<!-- ═════════ 작업 내용 (여기서 고친다) ═════════ -->
+<!-- ═════════ 작업 내용 (여기서 고친다) — ppt: 발표 자료에서 옮긴 블록 ═════════
+     ppt 블록 종류: quote (큰 인용 + 흐름) · cards (카드 여러 장) · steps (순서) · deck (슬라이드 띠) -->
 <script>
 const WORKS = {
   'morph-lab': {
@@ -81,28 +149,61 @@ const WORKS = {
     ai: ['코드는 <b>Claude Code</b>(Anthropic) 와 <b>ChatGPT</b> 의 도움을 받아 구현했다. 어떤 현상을 어떤 그래픽 규칙으로 보여줄지는 직접 관찰하고 정했고, AI 에게는 그 규칙을 말로 설명해 코드로 옮겼다.',
       '사진에서 대상만 오려 내는 배경 제거는 브라우저 안에서 도는 AI 모델 <b>@imgly/background-removal</b> 이 맡는다. 서버 없이 방문자의 컴퓨터에서 바로 돌아간다.'],
     sections: [
-      { id: 'modes', label: '01 — Seven modes', modes: [['frost', 'Frost'], ['microbe', 'Microbe'], ['moss', 'Moss'], ['slime', 'Slime'], ['bubble', 'Bubble'], ['desert', 'Desert'], ['corrode', 'Corrode']] },
-      { id: 'lab', label: '02 — Lab mode', img: ['assets/morph-lab.jpg', 'morph lab Lab 모드 화면'], cap: 'Lab Mode — 여러 모드를 섞어 새로운 현상을 만든다' },
-      { id: 'process', label: '03 — Process', pair: [['assets/morph-v1.jpg', 'V1 — 흩어진 점이 글자로 모인다'], ['assets/morph-v2.jpg', 'V2 — 사진에서 결빙, 미생물까지']] },
+      { id: 'concept', label: '01 — Concept', ppt: { t: 'quote', small: '취향 ≠ 지식', q: '강한 대비와 생명성은 좋아하지만, 그 이름은 모른다', p: '부식된 금속, 얼음 결정, 거품, 균사처럼 강한 대비와 생명성을 가진 이미지에 끌렸지만, 그 현상들을 부르는 이름과 조건은 잘 몰랐다. 그래서 현상을 외우는 대신, 조건을 바꿔 가며 직접 일으켜 보는 실험실을 만들기로 했다.', img: ['assets/ppt/morph-02.jpg', '취향 무드보드'] } },
+      { id: 'how', label: '02 — Plan', ppt: { t: 'cards', h: '환경 값으로 사진의 상태를 바꾸는 웹 그래픽 툴', items: [
+        ['Input', 'Temperature · Humidity', '기온 −60 ~ +60°, 습도 0 ~ 100%. 성에 · 부식 · 사막화 · 미생물이 이 값에 반응한다.'],
+        ['Input', 'Air · Light', '산소 0 ~ 100%, 빛 0.1 ~ 100k lx. 기포와 부식, 화면의 밝기와 대비를 바꾼다.'],
+        ['Vitality', 'Off ↔ On', '끄면 결빙 쪽(무생물 · 물질의 변화), 켜면 생장 쪽(생물 · 생명의 성장) 모드가 피어난다.'],
+      ] } },
+      { id: 'modes', label: '03 — Seven modes', modes: [['frost', 'Frost'], ['microbe', 'Microbe'], ['moss', 'Moss'], ['slime', 'Slime'], ['bubble', 'Bubble'], ['desert', 'Desert'], ['corrode', 'Corrode']] },
+      { id: 'rules', label: '04 — Conditions', ppt: { t: 'cards', n: 4, items: [
+        ['Life off', '성에 <i>Frost</i>', '사진이 파란 · 흰 점으로 얼어붙는다.', [['Temp', '0°C 이하'], ['Dial', '습도↑ 녹아 흐름']]],
+        ['Life off', '부식 <i>Corrosion</i>', '녹 · 녹청 점이 표면을 갉아 들어간다.', [['Temp', '15 ~ 45°C'], ['Hum', '60% 이상']]],
+        ['Life off', '버블 <i>Bubbles</i>', '끓는 물처럼 기포가 맺히고 터진다.', [['Temp', '45°C 이상'], ['Hum', '70% 이상']]],
+        ['Life off', '사막화 <i>Desert</i>', '거친 모래가 되어 흘러내려 쌓인다.', [['Temp', '30°C 이상'], ['Hum', '25% 이하']]],
+        ['Life on', '미생물 <i>Microbes</i>', '점과 선의 군집이 피사체를 채운다.', [['Temp', '28 ~ 45°C'], ['Hum', '55% 이상']]],
+        ['Life on', '점균 <i>Slime</i>', '노란 맥이 가지 치며 뻗어 나간다.', [['Temp', '18 ~ 28°C'], ['Light', '100 lx 이하']]],
+        ['Life on', '이끼 <i>Moss</i>', '별 모양 싹이 방석처럼 덮는다.', [['Temp', '13 ~ 28°C'], ['Light', '500 lx 이상']]],
+      ] } },
+      { id: 'lab', label: '05 — Lab mode', img: ['assets/morph-lab.jpg', 'morph lab Lab 모드 화면'], cap: 'Lab Mode — 조건과 상관없이 Mix 로 모드를 섞고, Type · Prism 으로 글자와 색을 실험한다' },
+      { id: 'process', label: '06 — Process', ppt: { t: 'steps', h: '프롬프트로 짓고, 화면을 보고 다시 고친다', items: ['레퍼런스 이미지 · 영상 찾기', 'Claude · ChatGPT 프롬프트 1차 작성', '확인 후 프롬프트 재수정', '웹 구현 — 수정, 확인, 수정'] } },
+      { id: 'v', label: '07 — Versions', pair: [['assets/morph-v1.jpg', 'V1 — 흩어진 점이 글자로 모인다'], ['assets/morph-v2.jpg', 'V2 — 사진에서 결빙, 미생물까지']] },
+      { id: 'deck', label: '08 — From the deck', deck: [['assets/ppt/morph-02.jpg', 'Concept'], ['assets/ppt/morph-03.jpg', 'morph lab. — Lab Mode Off / On'], ['assets/ppt/morph-04.jpg', 'Production — POLAR 에서 morph lab. 까지'], ['assets/ppt/morph-05.jpg', 'Production — 프롬프트와 수정'], ['assets/ppt/morph-06.jpg', 'Introduction — 일곱 모드의 조건'], ['assets/ppt/morph-09.jpg', 'Graphic tool plan']] },
     ],
     cta: ['Open morph lab.', 'https://rosa090903-maker.github.io/morph-lab/'],
     next: 'kelp-cmf',
   },
   'kelp-cmf': {
     tag: 'CMF · 02', title: 'KELP <i>CMF</i>',
-    sub: '다시마 커버로 자연의 상태를 읽는 인터랙션',
-    meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 · PPT'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린'], ['Year', '2026']],
+    sub: '다시마의 색 · 질감 · 투과성으로 자연의 상태를 읽는 제품들',
+    meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 촬영 · PPT 제작'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린 · 아세톤'], ['Year', '2025']],
     hero: ['assets/kelp.jpg', '다시마로 만든 화분 커버 두 개'],
     lead: 'Nature reads <i>nature.</i>',
     body: ['자연물이 자연물의 상태를 알려준다.',
-      '다시마를 활용해 화분을 감싸는 커버를 만들고, 다시마의 색과 표면 변화로 식물(자연)의 상태를 알 수 있게 했다. 화면도 센서도 없이, 자연물로 인터랙션하는 프로젝트.'],
-    sections: [],
+      '다시마를 글리세린으로 염색하고, 가죽처럼 만들고, 아세톤으로 얇은 시트로 펴 보며 소재의 성질을 실험했다. 그렇게 얻은 물성으로 빛을 보여 주는 화분 커버, 보관 상태를 드러내는 와인 패키징, 결이 비치는 조명 갓을 만들었다. 화면도 센서도 없이, 소재 스스로 반응한다.'],
+    sections: [
+      { id: 'review', label: '01 — Review', ppt: { t: 'cards', h: '다시마가 가진 세 가지 성질', items: [
+        ['01', '변색', '빛에 노출되면 짙은 초록에서 갈색, 옅은 초록, 투명으로 색이 변한다.'],
+        ['02', '연질감', '말린 다시마를 불리면 고무와 가죽의 중간 같은 질감 — 탄성과 유연성을 함께 가진다.'],
+        ['03', '투과성', '해감한 다시마에 빛을 비추거나 뒤에 물체를 두면 반투명하게 비친다.'],
+      ] } },
+      { id: 'texture', label: '02 — Texture contrast', ppt: { t: 'quote', small: 'Glycerin vs. Acetone', q: '글리세린은 직물처럼, 아세톤은 필름처럼', p: '같은 다시마라도 처리하는 용매에 따라 전혀 다른 소재가 된다. 글리세린으로 염색 · 가죽화하면 부드럽게 늘어지는 직물성을, 아세톤으로 처리하면 바스락거리는 필름성을 얻는다.', img: ['assets/ppt/kelp-09.jpg', 'Texture contrast — 직물성과 필름성'] } },
+      { id: 'pot', label: '03 — Kelp sheeting · Glycerin', ppt: { t: 'quote', small: '빛의 시각화', q: '“빛과 식물을 연결하는 인터랙티브 장치”', p: '글리세린으로 염색한 다시마는 빛의 노출량에 따라 색이 변한다. 화분을 감싼 커버가 식물이 받는 일조량을 색으로 드러내, 단순한 보호 커버를 넘어 빛과 식물을 잇는 장치가 된다.', flow: ['빛', '엽록소 파괴', '색 변화'], img: ['assets/ppt/kelp-14.jpg', '다시마 화분 커버'] } },
+      { id: 'wine', label: '04 — Kelp leatherization', ppt: { t: 'quote', small: '변화의 표면화', q: '“와인 컨디션을 드러내는 환경 기반 보호 패키징”', p: '글리세린으로 가죽화한 다시마는 불필요한 빛을 막아 와인의 안정적인 보관을 돕고, 온도와 습도가 바뀌면 그 반응이 표면에 드러난다. 사용자는 보관 환경을 눈과 손으로 바로 알아챈다.', flow: ['온도', '습도', '조도', '→', '광 노출 ↓ · 반응 표면화', '안정적인 보관'], img: ['assets/ppt/kelp-23.jpg', '다시마 가죽 와인 패키징'] } },
+      { id: 'light', label: '05 — Kelp light cover', ppt: { t: 'cards', h: '소재의 결을 가장 자연스럽게 드러내는 텍스타일형 조명 갓', items: [
+        ['Acetone', '“레이어”', '반투명하고 가벼운 시트의 겹침과 투과 — 빛이 레이어 사이를 지나며 서로 다른 깊이와 분위기를 만든다.', null, 'assets/ppt/kelp-27.jpg'],
+        ['Glycerin', '“형태적 변형”', '가공성과 유연성이 높아 구부림 · 꼬임 · 재봉 같은 다양한 형태 가공을 받아들인다.'],
+        ['Leatherization', '“재봉”', '가죽 같은 표면감과 재봉 안정성 — 재료를 구조적으로 다시 읽고 직물의 물성을 강조하는 재봉 기법을 썼다.'],
+      ] } },
+      { id: 'photo', label: '06 — Products', pair: [['assets/ppt/kelp-16.jpg', '글리세린 화분 커버 — 색이 다른 두 커버'], ['assets/ppt/kelp-21.jpg', '가죽화 다시마 와인 패키징']] },
+      { id: 'deck', label: '07 — From the deck', deck: [['assets/ppt/kelp-04.jpg', 'Review — 변색 · 연질감 · 투과성'], ['assets/ppt/kelp-05.jpg', 'Kelp sheeting — glycerin'], ['assets/ppt/kelp-06.jpg', 'Kelp leatherization'], ['assets/ppt/kelp-07.jpg', 'Kelp sheeting — acetone'], ['assets/ppt/kelp-10.jpg', 'Manufacturing difference'], ['assets/ppt/kelp-12.jpg', '빛의 시각화'], ['assets/ppt/kelp-19.jpg', '변화의 표면화'], ['assets/ppt/kelp-24.jpg', 'Wine packaging'], ['assets/ppt/kelp-26.jpg', 'Light cover — 텍스타일형 조명 갓'], ['assets/ppt/kelp-27.jpg', 'Texture contrast'], ['assets/ppt/kelp-28.jpg', 'Form contrast']] },
+    ],
     next: 'portfolio-v2',
   },
   'portfolio-v2': {
     tag: 'Web · 03', title: 'Portfolio <i>Web</i>',
     sub: '빛 비친 종이 위로 단어가 쌓이는 포트폴리오 — 이 사이트',
-    meta: [['Role', '기획 · 디자인 · 사운드 · 웹 구현 (1인)'], ['Tools', 'Claude Code · Figma · Pretendard · 나눔명조'], ['Output', '25단어 오프닝 · 7가지 테마 · 포스터 · 명함'], ['Year', '2026']],
+    meta: [['Role', '기획 · 디자인 · 사운드 · 웹 구현 (1인)'], ['Tools', 'Claude Code · Figma · Pretendard · 나눔명조'], ['Output', '25단어 오프닝 · 8가지 테마 · 포스터 · 명함 · Toolbox'], ['Year', '2026']],
     hero: ['assets/site-intro.png', '첫 화면 — 슬로건과 테마 링'],
     lead: 'My immersion, <i>for you to feel.</i>',
     body: ['포트폴리오 자체를 하나의 작업으로 만들었다.',
@@ -110,24 +211,39 @@ const WORKS = {
     ai: ['이 웹은 <b>Claude Code</b>(Anthropic) 와 대화하며 만들었다. 레퍼런스를 모으고, 무엇을 어떻게 바꿀지 말하고, 화면을 보고 다시 고치는 판단은 내가 했다.',
       'Claude Code 는 그 말을 HTML · CSS · JavaScript 코드로 옮기고, 브라우저에서 화면을 캡처해 바뀐 결과를 확인했다. 소리(Web Audio), 글자가 녹는 효과, 테마 텍스처도 모두 이렇게 주고받으며 다듬었다.'],
     sections: [
-      { id: 'themes', label: '01 — Themes', pair: [['assets/site-echo.png', 'Echo — 소리 파형을 닮은 테마'], ['assets/site-posters.png', '포스터 — 이야기가 담긴 종이들']] },
-      { id: 'melt', label: '02 — Melting type', img: ['assets/site-melt.png', '녹아서 드러난 한글 슬로건'], cap: '커서가 지나간 자리가 녹아 한글이 보이고, 몇 초 뒤 다시 영어로 돌아온다' },
+      { id: 'kw', label: '01 — Self introduction', ppt: { t: 'cards', h: '경험으로 자라고, 감각으로 전하다', items: [['01', '변화', '자연이 형태를 바꾸는 순간 — 모든 작업의 주제.'], ['02', '감각', '보고, 듣고, 만지는 것으로 읽는다. 그래서 이 사이트엔 소리와 질감이 있다.'], ['03', '도전 / 경험', '해 보지 않은 도구와 소재를 직접 손에 쥐어 본다.']] } },
+      { id: 'ref', label: '02 — Direction', ppt: { t: 'cards', h: '닮고 싶은 방향의 스튜디오 3곳', items: [
+        ['Studio · Paris', 'Immersive Garden', 'WebGL · 3D · 사운드로 몰입형 웹 경험을 만드는 스튜디오. 인터랙션이 과하지 않고 쉽게 몰입되는 점.'],
+        ['Lab · New York', 'OXMAN', '자연을 공동 클라이언트로 보는 Material Ecology. 자연현상에 집중한 포트폴리오인 만큼, 자라나는 현상을 활용한 인터랙션.'],
+        ['Project', 'Penderecki’s Garden', '실제 정원을 스캔해 만든 인터랙티브 웹. 이후 꾸준히 작업을 더해 갈 수 있는 구조.'],
+      ] } },
+      { id: 'themes', label: '03 — Themes', pair: [['assets/site-echo.png', 'Echo — 소리 파형을 닮은 테마'], ['assets/site-posters.png', '포스터 — 이야기가 담긴 종이들']] },
+      { id: 'melt', label: '04 — Melting type', img: ['assets/site-melt.png', '녹아서 드러난 한글 슬로건'], cap: '커서가 지나간 자리가 녹아 한글이 보이고, 몇 초 뒤 다시 영어로 돌아온다' },
+      { id: 'deck', label: '05 — From the plan', deck: [['assets/ppt/site-02.jpg', '닮고 싶은 방향의 스튜디오 3곳'], ['assets/ppt/site-03.jpg', '나를 설명하는 키워드 3개']] },
     ],
     cta: ['Open this site', 'https://rosa090903-maker.github.io/portfolio-v2/'],
     next: 'morph-lab',
   },
 };
 const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>' };
+const ID = WORKS[new URLSearchParams(location.search).get('p')] ? new URLSearchParams(location.search).get('p') : 'morph-lab';
 
 (() => {
-  const id = new URLSearchParams(location.search).get('p');
-  const w = WORKS[id] || WORKS['morph-lab'];
+  const w = WORKS[ID];
   document.title = w.title.replace(/<[^>]+>/g, '') + ' — KIM YEWON';
+  const ppt = b => {
+    if (b.t === 'quote') return `<div class="quote" data-rv><div><blockquote><small>${b.small || ''}</small>${b.q}</blockquote><p>${b.p}</p>${b.flow ? `<p class="flow">${b.flow.map((f, i) => f === '→' ? '<i>→</i>' : `<span class="${i === Math.floor(b.flow.length / 2) && b.flow.length === 3 ? 'k' : ''}">${f}</span>`).join(b.flow.length === 3 ? '<i>→</i>' : '')}</p>` : ''}</div>${b.img ? `<figure><img src="${b.img[0]}" alt="${b.img[1]}" loading="lazy" class="zoom"></figure>` : ''}</div>`;
+    if (b.t === 'cards') return `${b.h ? `<h3 data-rv>${b.h}</h3>` : ''}<div class="cards" style="--n:${b.n || b.items.length}">${b.items.map(([no, t, p, dl, img]) => `<div class="card" data-rv>${img ? `<img src="${img}" alt="" loading="lazy" class="zoom">` : ''}<span class="no">${no}</span><b>${t}</b><p>${p}</p>${dl ? `<dl>${dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}</div>`).join('')}</div>`;
+    if (b.t === 'steps') return `${b.h ? `<h3 data-rv>${b.h}</h3>` : ''}<ol class="steps" data-rv>${b.items.map(s => `<li>${s}</li>`).join('')}</ol>`;
+    return '';
+  };
   const sec = s => {
     let inner = '';
+    if (s.ppt) inner = ppt(s.ppt);
     if (s.modes) inner = `<ul class="modes">${s.modes.map(([f, n]) => `<li data-rv><img src="assets/${f}.jpg" alt="" loading="lazy"><span>${n}</span></li>`).join('')}</ul>`;
-    if (s.img) inner = `<figure data-rv><img src="${s.img[0]}" alt="${s.img[1]}" loading="lazy"></figure><p class="cap">${s.cap || ''}</p>`;
-    if (s.pair) inner = `<div class="pair">${s.pair.map(([src, c]) => `<figure data-rv><img src="${src}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+    if (s.img) inner = `<figure data-rv><img src="${s.img[0]}" alt="${s.img[1]}" loading="lazy" class="zoom"></figure><p class="cap">${s.cap || ''}</p>`;
+    if (s.pair) inner = `<div class="pair">${s.pair.map(([src, c]) => `<figure data-rv><img src="${src}" alt="${c}" loading="lazy" class="zoom"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
+    if (s.deck) inner = `<div class="deck" data-lenis-prevent>${s.deck.map(([src, c], i) => `<figure><img src="${src}" alt="${c}" loading="lazy" class="zoom"><figcaption class="deck-n"><span>${c}</span><span>${String(i + 1).padStart(2, '0')} / ${String(s.deck.length).padStart(2, '0')}</span></figcaption></figure>`).join('')}</div>`;
     return `<section class="pj-sec" id="${s.id}"><p class="mono">${s.label}</p>${inner}</section>`;
   };
   document.getElementById('main').innerHTML = `
@@ -139,16 +255,81 @@ const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>',
     </header>
     <figure class="pj-wide" data-rv><img src="${w.hero[0]}" alt="${w.hero[1]}"></figure>
     <div class="pj-text"><h2 class="lead" data-rv>${w.lead}</h2><div class="body" data-rv>${w.body.map(p => `<p>${p}</p>`).join('')}</div></div>
-    ${w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     ${w.sections.map(sec).join('')}
+    ${w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     ${w.cta ? `<p class="pj-cta"><a class="pill lg" href="${w.cta[1]}" target="_blank" rel="noopener">${w.cta[0]} <span>↗</span></a></p>` : ''}
-    <a class="pj-next solid" href="project.html?p=${w.next}"><span class="mono">Next work</span><b>${NAMES[w.next]}</b></a>`;
+    <a class="pj-next" href="project.html?p=${w.next}"><span class="mono">Next work</span><b>${NAMES[w.next]}</b></a>`;
+  const nx = document.querySelector('.to-next'); nx.href = 'project.html?p=' + w.next; nx.querySelector('small').innerHTML = NAMES[w.next].replace(/<[^>]+>/g, '');
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="common.js"></script>
 <script>
-if (location.hash) { const t = document.querySelector(location.hash); if (t) setTimeout(() => Site.scrollToEl(t, 1.4), 300); }
+(() => {
+  const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => Site.scrollToEl(t, 1.4), 300); }
+  /* 페이지 넘김: 펼친 화면처럼 살짝 밀리며 사라진다 */
+  const leave = to => { root.classList.add('out'); setTimeout(() => { location.href = to; }, 430); };
+  $('.pj-back').addEventListener('click', () => leave(history.length > 1 && document.referrer.includes('index.html') ? document.referrer : 'index.html#work'));
+  $$('.to-next,.pj-next').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave(a.href); }));
+  addEventListener('pageshow', () => root.classList.remove('out'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('.lbx').classList.contains('on')) $('.lbx').classList.remove('on'); else if (pen) setPen(null); } });
+
+  /* 슬라이드 · 사진 크게 보기 */
+  const lbx = $('.lbx');
+  document.addEventListener('click', e => { const im = e.target.closest('img.zoom'); if (!im || pen) return; lbx.querySelector('img').src = im.src; lbx.classList.add('on'); });
+  lbx.addEventListener('click', () => lbx.classList.remove('on'));
+
+  /* ---------- 펜: 페이지 전체 위에 낙서 (문서 좌표로 남아 스크롤해도 제자리) · 작업마다 저장 ---------- */
+  const cv = $('.ink'), g = cv.getContext('2d'), DPR = Math.min(2, devicePixelRatio || 1);
+  const KEY = 'kyw-ink-' + ID;
+  const css = getComputedStyle(root);
+  const COLORS = [css.getPropertyValue('--pg-k').trim(), css.getPropertyValue('--pg-acc').trim(), '#e5352b', '#2b38ee', '#22d98a'].filter((c, i, a) => c && a.indexOf(c) === i).slice(0, 4);
+  let strokes = []; try { strokes = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  let pen = null, cur = null, W0 = 0;
+  const tray = $('.pens');
+  tray.innerHTML = `<span class="lab">Pen</span>${COLORS.map((c, i) => `<button type="button" class="pen" data-i="${i}" style="--c:${c}" aria-label="Pen ${c}"></button>`).join('')}<i class="sep"></i><button type="button" class="t hand sel">Hand</button><button type="button" class="t undo">Undo</button><button type="button" class="t clear">Clear</button>`;
+  function size() {
+    const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const cw = Math.round(W * DPR), ch = Math.round(Math.min(H * DPR, 32000));
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    W0 = W; draw();
+  }
+  function draw() {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    strokes.forEach(s => {   // 좌표 = 폭 기준 비율 (x · y 모두 폭으로 나눔): 창 폭이 바뀌어도 따라간다
+      if (s.p.length < 2) return;
+      g.lineCap = g.lineJoin = 'round'; g.strokeStyle = s.c; g.lineWidth = s.w * W0; g.globalAlpha = .9;
+      g.beginPath(); g.moveTo(s.p[0][0] * W0, s.p[0][1] * W0);
+      for (let k = 1; k < s.p.length - 1; k++) { const a = s.p[k], b = s.p[k + 1]; g.quadraticCurveTo(a[0] * W0, a[1] * W0, (a[0] + b[0]) / 2 * W0, (a[1] + b[1]) / 2 * W0); }
+      const l = s.p[s.p.length - 1]; g.lineTo(l[0] * W0, l[1] * W0); g.stroke();
+    });
+  }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(strokes)); } catch (e) {} };
+  const dot = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='7' fill='${c}' stroke='#fff' stroke-width='2'/><circle cx='11' cy='11' r='8.5' fill='none' stroke='#000' stroke-opacity='.3'/></svg>`)}") 11 11, crosshair`;
+  function setPen(i) {
+    pen = i == null ? null : { c: COLORS[i], i };
+    root.classList.toggle('drawing', !!pen); cv.style.cursor = pen ? dot(pen.c) : '';
+    $$('.pens .pen').forEach(b => b.classList.toggle('sel', !!pen && +b.dataset.i === i));
+    tray.querySelector('.hand').classList.toggle('sel', !pen);
+  }
+  tray.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('pen')) return setPen(pen && pen.i === +b.dataset.i ? null : +b.dataset.i);
+    if (b.classList.contains('hand')) setPen(null);
+    if (b.classList.contains('undo')) { strokes.pop(); draw(); save(); }
+    if (b.classList.contains('clear')) { strokes = []; draw(); save(); }
+  });
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / W0, (e.clientY - r.top) / W0]; };
+  cv.addEventListener('pointerdown', e => { if (!pen) return; cur = { c: pen.c, w: .0032, p: [pt(e)] }; strokes.push(cur); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener('pointermove', e => { if (!cur) return; const evs = (e.getCoalescedEvents && e.getCoalescedEvents()) || []; (evs.length ? evs : [e]).forEach(v => cur.p.push(pt(v))); draw(); });
+  const end = () => { if (!cur) return; if (cur.p.length === 1) cur.p.push([cur.p[0][0] + .001, cur.p[0][1]]); cur = null; draw(); save(); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  addEventListener('resize', size); addEventListener('load', size);
+  new ResizeObserver(size).observe(document.body);
+  size();
+})();
 </script>
 </body>
 </html>

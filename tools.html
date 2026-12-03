@@ -4,64 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools — KIM YEWON</title>
-<meta name="theme-color" content="#eef0f3">
+<script src="theme.js"></script>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
 <style>
-:root{--k:#141416;--k2:#6d7078;--line:rgba(20,20,22,.12);--bg:#eef0f3;--ease:cubic-bezier(.22,1,.36,1);
-  --sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;--serif:"Nanum Myeongjo",serif;--ic:min(64px,8vw)}
+:root{--ease:cubic-bezier(.22,1,.36,1);--sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;--serif:"Nanum Myeongjo",serif;--ic:min(64px,8vw)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--k);font-family:var(--sans)}
-body{background:radial-gradient(90% 70% at 85% 0%,#fff 0%,rgba(255,255,255,0) 60%),radial-gradient(60% 60% at 0% 100%,#dfe3ea,rgba(223,227,234,0) 70%),var(--bg);background-attachment:fixed;
-  animation:in .8s var(--ease) both}
+html,body{margin:0;background:var(--pg-base);color:var(--pg-k);font-family:var(--sans)}
+body{background:var(--pg-bg);background-attachment:fixed;animation:in .8s var(--ease) both}
 @keyframes in{from{opacity:0;translate:3vw 0}}
 html.out body{opacity:0;translate:3vw 0;transition:opacity .45s,translate .5s var(--ease)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;z-index:9;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pg-grain);mix-blend-mode:var(--pg-blend);z-index:9;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .52 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 .mono{font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.back{position:fixed;left:48px;top:22px;z-index:10;padding:7px 12px 6px;border:1px solid var(--line);border-radius:3px;text-decoration:none;font-size:15px;line-height:1;background:rgba(255,255,255,.5);backdrop-filter:blur(6px)}
-.back:hover{background:#fff}
+.back{position:fixed;left:48px;top:22px;z-index:10;padding:7px 12px 6px;border:1px solid var(--pg-line);border-radius:3px;text-decoration:none;font-size:15px;line-height:1;background:var(--pg-chip);backdrop-filter:blur(6px)}
+.back:hover{background:var(--pg-k);color:var(--pg-base)}
 
-/* 흩어진 툴 → 스크롤하면 프로젝트끼리 모인다 */
-.scroll{height:320vh;position:relative}
+/* 흩어진 툴 → 스크롤하면 프로젝트끼리 모이고 → 더 내리면(줌 아웃) 진짜 도구 모양이 되어 공구판에 걸린다 */
+.scroll{height:600vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp(72px,13vw,210px);line-height:.8;letter-spacing:-.06em;
   opacity:calc(1 - var(--g) * 1.6);translate:0 calc(var(--g) * -6vh);pointer-events:none}
-.hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;color:var(--k2);opacity:calc(1 - var(--g) * 4);animation:bob 1.8s ease-in-out infinite}
+.hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;color:var(--pg-k2);opacity:calc(1 - var(--g) * 4);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{translate:-50% 5px}}
-.hull{position:absolute;border-radius:50%;border:1px dashed rgba(20,20,22,.28);background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));
-  opacity:var(--h,0);scale:calc(.9 + var(--h,0) * .1);pointer-events:none}
+.venn{position:absolute;inset:0;transform-origin:50% 50%;pointer-events:none}
+.hull{position:absolute;border-radius:50%;border:1px dashed color-mix(in srgb,var(--pg-k) 30%,transparent);background:radial-gradient(closest-side,color-mix(in srgb,var(--pg-tile) 40%,transparent),transparent);
+  opacity:var(--h,0);scale:calc(.9 + var(--h,0) * .1)}
 .lab{position:absolute;translate:-50% -100%;text-align:center;opacity:var(--h,0);white-space:nowrap;text-decoration:none}
 .lab b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em}
 .lab b.serif{font-family:var(--serif);font-weight:800}
-.lab span{display:block;margin-top:6px;color:var(--k2)}
+.lab span{display:block;margin-top:6px;color:var(--pg-k2)}
 .lab:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.also{position:absolute;translate:-50% 0;margin:0;color:var(--k2);opacity:var(--h,0)}
+.also{position:absolute;translate:-50% 0;margin:0;color:var(--pg-k2);opacity:var(--h,0)}
 .tl{position:absolute;left:0;top:0;width:var(--ic);display:flex;flex-direction:column;align-items:center;gap:7px;will-change:transform}
 .ic{position:relative;flex:none;width:var(--ic);height:var(--ic);border-radius:22%;display:grid;place-items:center;overflow:hidden;
-  background:var(--bgc,#1b1c20);color:#fff;font-weight:700;font-size:calc(var(--ic) * .22);letter-spacing:-.02em;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+  background:var(--bgc,#1b1c20);color:#fff;font-weight:700;font-size:calc(var(--ic) * .22);letter-spacing:-.02em;box-shadow:0 10px 22px -12px rgba(0,0,0,.5);
+  opacity:calc(1 - var(--z,0) * 1.6);scale:calc(1 - var(--z,0) * .7)}
 .ic.img{background:none;box-shadow:none}
 .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.tl b{font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.tl small{font-size:11px;color:var(--k2);white-space:nowrap;margin-top:-4px;opacity:var(--h,0)}
-.tl.dim{opacity:.55}
+.tl>b{font-size:12.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;opacity:calc(1 - var(--z,0) * 2)}
+.tl>small{font-size:11px;color:var(--pg-k2);white-space:nowrap;margin-top:-4px;opacity:calc(var(--h,0) - var(--z,0) * 2)}
+.tl.dim .ic{filter:saturate(.4);opacity:calc(.6 - var(--z,0))}
+/* 진짜 도구: 아이콘 자리에서 자라나 공구판에 걸린다 */
+.tool{position:absolute;left:50%;top:calc(var(--ic) / 2);width:var(--tw);height:var(--th);translate:-50% -12%;transform-origin:50% 12%;
+  opacity:clamp(0,calc(var(--z,0) * 2.4 - .6),1);scale:calc(.25 + var(--z,0) * .75);pointer-events:none;color:var(--pg-k);overflow:visible}
+.tool *{vector-effect:non-scaling-stroke}
+.tool .f{fill:color-mix(in srgb,var(--tc,var(--pg-k)) 85%,transparent);stroke:none}
+.tool .s{fill:color-mix(in srgb,var(--pg-k) 7%,transparent);stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool .l{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tn{position:absolute;left:50%;top:calc(var(--ic) / 2 + var(--th) * .9);translate:-50% 0;white-space:nowrap;text-align:center;opacity:clamp(0,calc(var(--z,0) * 3 - 2),1)}
+.tn b{display:block;font-size:12px;font-weight:600;letter-spacing:-.02em}
+.tn i{display:block;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--pg-k2);margin-top:3px}
+/* 공구판: 구멍 뚫린 판 (줌 아웃하며 화면 안으로 들어온다) */
+.board{position:absolute;left:50%;top:52%;width:min(1180px,90vw);height:min(78vh,720px);translate:-50% -50%;border-radius:14px;opacity:var(--z,0);scale:calc(1.9 - var(--z,0) * .9);pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--pg-k) 26%,transparent) 2.1px,transparent 2.6px) 0 0/28px 28px,color-mix(in srgb,var(--pg-tile) 22%,transparent);
+  box-shadow:inset 0 0 0 1px var(--pg-line),0 40px 80px -40px rgba(0,0,0,.4)}
+.board::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--pg-line)}
+.tb-h{position:absolute;left:50%;top:calc(52% - min(39vh,360px) - 4px);translate:-50% -100%;margin:0;text-align:center;opacity:clamp(0,calc(var(--z,0) * 2 - 1),1)}
+.tb-h b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(26px,3vw,44px);letter-spacing:-.03em}
+.tb-h span{color:var(--pg-k2)}
 
 /* 설명은 나중에 */
 .outro{min-height:70vh;padding:12vh 48px 10vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:end}
 .outro h2{margin:0;font-size:clamp(34px,4.4vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:600}
 .outro h2 em{font-family:var(--serif);font-style:normal;font-weight:400}
-.outro p{margin:0 0 1em;font-size:15px;line-height:1.8;color:#3a3c42;word-break:keep-all;max-width:460px}
-.outro .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+.outro p{margin:0 0 1em;font-size:15px;line-height:1.8;color:var(--pg-k2);word-break:keep-all;max-width:460px}
+.outro .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--pg-k)}
 .outro .links a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-@media (max-width:760px){.outro{grid-template-columns:1fr;padding:10vh 22px}.back{left:22px}h1{left:22px}.lab b{font-size:16px}.tl b{font-size:10.5px}.tl small{display:none}}
+@media (max-width:760px){.outro{grid-template-columns:1fr;padding:10vh 22px}.back{left:22px}h1{left:22px}.lab b{font-size:16px}.tl>b{font-size:10.5px}.tl>small{display:none}.tn i{display:none}}
 @media (prefers-reduced-motion:reduce){body,.hint{animation:none}}
 </style>
 </head>
 <body>
 <a class="back" href="index.html#work" aria-label="Back">←</a>
 <section class="scroll" aria-label="툴">
-  <div class="stage" style="--g:0">
+  <div class="stage" style="--g:0;--z:0">
+    <i class="board" aria-hidden="true"></i>
+    <p class="tb-h"><b>Toolbox</b><span class="mono">15 tools, hung up</span></p>
+    <div class="venn"></div>
     <h1>Tools</h1>
     <p class="hint mono" aria-hidden="true">↓</p>
   </div>
@@ -83,6 +105,27 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
     web: ['HTML · CSS · JS', '웹 구현', '</>', '#e8572a'], three: ['three.js', 'WebGL · 입자', '3js', '#111'], github: ['GitHub', '배포'],
     claude: ['Claude Code', '대화로 코딩'], chatgpt: ['ChatGPT', '아이디어 정리', 'GPT', '#0d0d0d'], higgsfield: ['Higgsfield', 'AI 이미지 · 영상', 'Hf', '#2b2b2b'],
   };
+  /* 진짜 도구 모양 (viewBox 0 0 40 120, 위쪽 = 공구판 고리) — [도구 이름, 그림, 강조색]
+     s = 몸통 (외곽선 + 옅은 면) · l = 선 · f = 색 칠한 부분 */
+  const TOOLS = {
+    figma: ['Compass', '<circle class="s" cx="20" cy="10" r="5"/><path class="s" d="M17 14 L7 108 L10 109 L19 22 Z"/><path class="s" d="M23 14 L33 108 L30 109 L21 22 Z"/><path class="l" d="M11 72 H29"/><path class="f" d="M30 104 L33 116 L34 104 Z"/>', '#a259ff'],
+    illustrator: ['Fountain pen', '<rect class="s" x="13" y="4" width="14" height="62" rx="5"/><path class="l" d="M27 12 V40"/><path class="s" d="M13 66 L20 116 L27 66 Z"/><path class="l" d="M20 84 V110"/><circle class="f" cx="20" cy="82" r="2.4"/><rect class="f" x="13" y="58" width="14" height="5"/>', '#ff9a00'],
+    photoshop: ['Paint brush', '<rect class="s" x="16" y="4" width="8" height="66" rx="4"/><circle class="l" cx="20" cy="11" r="2"/><rect class="s" x="14" y="70" width="12" height="14" rx="1.5"/><path class="f" d="M14 84 C13 98 17 110 20 117 C23 110 27 98 26 84 Z"/>', '#31a8ff'],
+    lightroom: ['Loupe', '<circle class="s" cx="20" cy="26" r="16"/><circle class="l" cx="20" cy="26" r="11"/><path class="l" d="M13 20 Q16 15 21 15"/><rect class="s" x="16" y="42" width="8" height="70" rx="4"/><rect class="f" x="16" y="42" width="8" height="9"/>', '#31a8ff'],
+    indesign: ['Ruler', '<rect class="s" x="11" y="4" width="18" height="112" rx="2"/>' + Array.from({ length: 21 }, (_, i) => `<path class="l" d="M11 ${10 + i * 5} H${i % 2 ? 16 : 21}"/>`).join('') + '<circle class="l" cx="23" cy="10" r="2.2"/>', '#ff3366'],
+    rhino: ['Set square', '<path class="s" d="M8 6 L8 114 L34 114 Z"/><path class="l" d="M13 40 L13 106 L26 106 Z"/>' + Array.from({ length: 10 }, (_, i) => `<path class="l" d="M8 ${16 + i * 10} H12"/>`).join(''), '#801010'],
+    keyshot: ['Lamp', '<path class="l" d="M20 4 V30"/><path class="s" d="M8 52 C8 34 32 34 32 52 L32 54 L8 54 Z"/><path class="s" d="M14 54 C10 72 14 84 16 92 H24 C26 84 30 72 26 54 Z"/><path class="f" d="M16 92 H24 V100 H16 Z"/><path class="l" d="M16 104 H24 M17 108 H23"/>', '#f9b233'],
+    bambu: ['Glue gun', '<rect class="s" x="13" y="6" width="14" height="60" rx="6"/><path class="s" d="M14 66 H26 L23 96 H17 Z"/><path class="f" d="M18 96 H22 L20.5 114 H19.5 Z"/><path class="l" d="M27 22 Q36 30 27 40"/>', '#00ae42'],
+    arduino: ['Screwdriver', '<rect class="s" x="12" y="4" width="16" height="46" rx="7"/><path class="l" d="M16 12 V42 M20 12 V42 M24 12 V42"/><rect class="s" x="18" y="50" width="4" height="56"/><path class="f" d="M18 106 H22 L21 116 H19 Z"/>', '#00979d'],
+    web: ['Wrench', '<path class="s" d="M12 6 C6 12 6 24 15 28 L16 104 C16 112 24 112 24 104 L25 28 C34 24 34 12 28 6 L26 16 C24 20 16 20 14 16 Z"/><circle class="l" cx="20" cy="102" r="3"/><rect class="f" x="17" y="46" width="6" height="30" rx="3"/>', '#e8572a'],
+    three: ['Hammer', '<rect class="s" x="4" y="8" width="32" height="15" rx="2.5"/><path class="l" d="M10 8 V23"/><rect class="s" x="17" y="23" width="6" height="92" rx="3"/><rect class="f" x="17" y="84" width="6" height="31" rx="3"/>', '#049ef4'],
+    github: ['Hand saw', '<path class="s" d="M10 4 H30 Q34 4 34 10 V30 H10 Q6 30 6 24 V10 Q6 4 10 4 Z"/><rect class="l" x="13" y="10" width="15" height="13" rx="4"/><path class="s" d="M10 30 H34 L28 116 H16 Z"/><path class="l" d="M10 30 ' + Array.from({ length: 17 }, (_, i) => `L${10 + i * .36 + (i % 2 ? -3 : 0)} ${34 + i * 5}`).join(' ') + '"/>', '#8b949e'],
+    claude: ['Craft knife', '<rect class="s" x="16" y="4" width="8" height="74" rx="4"/><path class="l" d="M16 20 H24 M16 26 H24 M16 32 H24"/><rect class="f" x="15" y="70" width="10" height="10" rx="2"/><path class="s" d="M17 80 H24 L24 92 L17 116 Z"/>', '#d97757'],
+    chatgpt: ['Pencil', '<rect class="f" x="14" y="4" width="12" height="12" rx="3"/><rect class="s" x="14" y="16" width="12" height="4"/><path class="s" d="M14 20 H26 V90 H14 Z"/><path class="l" d="M18 20 V90 M22 20 V90"/><path class="s" d="M14 90 L20 112 L26 90 Z"/><path class="f" d="M18.4 106 L20 112 L21.6 106 Z"/>', '#10a37f'],
+    higgsfield: ['Spray can', '<rect class="f" x="17" y="4" width="6" height="7" rx="1.5"/><path class="s" d="M14 11 H26 L28 20 H12 Z"/><rect class="s" x="11" y="20" width="18" height="94" rx="4"/><path class="l" d="M11 40 H29 M11 94 H29"/><rect class="f" x="11" y="52" width="18" height="30"/>', '#6b5cff'],
+  };
+  // 공구판에 걸리는 자리: 위 줄 8개 · 아래 줄 7개 (프로젝트 순서대로)
+  const BOARD = ['illustrator', 'photoshop', 'lightroom', 'figma', 'chatgpt', 'higgsfield', 'claude', 'web', 'three', 'github', 'indesign', 'rhino', 'keyshot', 'bambu', 'arduino'];
   // 모였을 때 자리 (무대 폭 · 높이 비율). 두 원이 겹치는 곳 = 두 프로젝트가 함께 쓴 툴
   const CY = .5, HOME = {
     illustrator: [.17, .3], photoshop: [.12, .5], lightroom: [.2, .66],
@@ -99,29 +142,35 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
   ];
   const OTHERS = ['indesign', 'rhino', 'keyshot', 'bambu', 'arduino'];
   const $ = (s, r = document) => r.querySelector(s);
-  const stage = $('.stage'), sec = $('.scroll');
+  const stage = $('.stage'), sec = $('.scroll'), venn = $('.venn');
 
   HULLS.forEach(h => {
-    h.el = document.createElement('i'); h.el.className = 'hull'; stage.appendChild(h.el);
+    h.el = document.createElement('i'); h.el.className = 'hull'; venn.appendChild(h.el);
     h.lab = document.createElement('a'); h.lab.className = 'lab'; h.lab.href = h.href;
-    h.lab.innerHTML = `<b class="${h.serif ? 'serif' : ''}">${h.name}</b><span class="mono">${h.n} tools</span>`; stage.appendChild(h.lab);
+    h.lab.innerHTML = `<b class="${h.serif ? 'serif' : ''}">${h.name}</b><span class="mono">${h.n} tools</span>`; venn.appendChild(h.lab);
   });
-  const also = document.createElement('p'); also.className = 'also mono'; also.textContent = 'Also'; stage.appendChild(also);
+  const also = document.createElement('p'); also.className = 'also mono'; also.textContent = 'Also'; venn.appendChild(also);
 
   // 흩어진 자리: 늘 같은 모양으로 (씨앗 고정 난수)
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const tiles = Object.keys(T).map(id => {
-    const [n, k, m, c] = T[id];
+    const [n, k, m, c] = T[id], [tn, svg, tc] = TOOLS[id];
     const el = document.createElement('div'); el.className = 'tl' + (OTHERS.includes(id) ? ' other' : '');
-    el.innerHTML = `<span class="ic img" style="${c ? `--bgc:${c}` : ''}"><img src="assets/tools/${id}.png" alt=""></span><b>${n}</b><small>${k}</small>`;
+    el.innerHTML = `<span class="ic img" style="${c ? `--bgc:${c}` : ''}"><img src="assets/tools/${id}.png" alt=""></span><b>${n}</b><small>${k}</small>`
+      + `<svg class="tool" viewBox="0 0 40 120" style="--tc:${tc}" aria-hidden="true">${svg}</svg><span class="tn"><b>${n}</b><i>${tn}</i></span>`;
     $('img', el).addEventListener('error', e => { const ic = e.target.parentNode; ic.classList.remove('img'); ic.textContent = m || n[0]; });
     stage.appendChild(el);
     let x, y; do { x = .06 + rnd() * .86; y = .1 + rnd() * .78; } while (x < .5 && y < .42);   // 제목 자리는 피해서
-    return { el, sx: x, sy: y, rot: (rnd() - .5) * 34, sc: .8 + rnd() * .5, lag: rnd() * .25, home: HOME[id], other: OTHERS.includes(id) };
+    return { el, sx: x, sy: y, rot: (rnd() - .5) * 34, sc: .8 + rnd() * .5, lag: rnd() * .25, zlag: rnd() * .22, swing: (rnd() - .5) * 7, home: HOME[id], other: OTHERS.includes(id), slot: BOARD.indexOf(id) };
   });
 
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  function slotXY(i, W, H) {   // 공구판 위 자리 (화면 px, 도구 고리 위치)
+    const bw = Math.min(1180, W * .9), bh = Math.min(H * .78, 720), top = i < 8, k = top ? i : i - 8, n = top ? 8 : 7;
+    return [W / 2 + (k - (n - 1) / 2) * (bw / 8.4), H * .52 + (top ? -bh * .43 : bh * .07)];
+  }
   let last = '';
   function frame() {
     const W = stage.clientWidth, H = stage.clientHeight;
@@ -129,21 +178,37 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
     const key = `${p}|${W}|${H}`;
     if (key !== last) {
       last = key;
-      const g = clamp((p - .05) / .7, 0, 1); stage.style.setProperty('--g', g.toFixed(3));
-      const ic = tiles[0].el.offsetWidth;
+      const g = clamp((p - .03) / .4, 0, 1);    // 흩어짐 → 프로젝트별 원
+      const z = clamp((p - .5) / .42, 0, 1);    // 원 → 공구판 (줌 아웃)
+      stage.style.setProperty('--g', g.toFixed(3)); stage.style.setProperty('--z', z.toFixed(3));
+      const ic = tiles[0].el.offsetWidth, th = Math.min(H * .28, 250), tw = th / 3;
+      stage.style.setProperty('--th', th + 'px'); stage.style.setProperty('--tw', tw + 'px');
+      // 원들은 멀어지듯 작아지며 사라진다
+      const ze = ease(z);
+      venn.style.transform = `scale(${(1 - .45 * ze).toFixed(4)})`; venn.style.opacity = (1 - clamp(z * 1.8, 0, 1)).toFixed(3);
+      venn.style.pointerEvents = z > .3 ? 'none' : '';
+      const vs = 1 - .45 * ze;
       tiles.forEach(t => {
         const q = ease(clamp((g - t.lag) / .75, 0, 1));
-        const x = (t.sx + (t.home[0] - t.sx) * q) * W - ic / 2, y = (t.sy + (t.home[1] - t.sy) * q) * H - ic / 2;
-        const sc = (t.sc + (1 - t.sc) * q) * (t.other ? 1 - .25 * q : 1);
-        t.el.style.transform = `translate(${x}px,${y}px) rotate(${t.rot * (1 - q)}deg) scale(${sc})`;
+        // 원 안의 자리 (원과 함께 작아진다)
+        let hx = (t.sx + (t.home[0] - t.sx) * q) * W, hy = (t.sy + (t.home[1] - t.sy) * q) * H;
+        hx = W / 2 + (hx - W / 2) * (z > 0 ? vs : 1); hy = H / 2 + (hy - H / 2) * (z > 0 ? vs : 1);
+        const tz = ease(clamp((z - t.zlag) / .7, 0, 1));
+        const [bx, by] = slotXY(t.slot, W, H);
+        const x = lerp(hx, bx, tz) - ic / 2, y = lerp(hy, by - ic / 2 * 0, tz) - ic / 2;
+        const sc = lerp((t.sc + (1 - t.sc) * q) * (t.other ? 1 - .25 * q : 1), 1, tz);
+        // 걸리는 순간 살짝 흔들린다
+        const rot = t.rot * (1 - q) * (1 - tz) + Math.sin(tz * Math.PI) * t.swing;
+        t.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         t.el.style.setProperty('--h', clamp((q - .7) / .3, 0, 1).toFixed(3));
-        t.el.classList.toggle('dim', t.other && q > .5);
+        t.el.style.setProperty('--z', tz.toFixed(3));
+        t.el.classList.toggle('dim', t.other && q > .5 && tz < .5);
       });
       const h = clamp((g - .55) / .4, 0, 1), rx = W * .17, ry = H * .27;
       HULLS.forEach(o => {
         Object.assign(o.el.style, { left: `${o.x * W - rx}px`, top: `${CY * H - ry}px`, width: `${rx * 2}px`, height: `${ry * 2}px` });
         o.el.style.setProperty('--h', h); o.lab.style.setProperty('--h', h);
-        Object.assign(o.lab.style, { left: `${o.x * W}px`, top: `${CY * H - ry - 12}px`, pointerEvents: h > .5 ? 'auto' : 'none' });
+        Object.assign(o.lab.style, { left: `${o.x * W}px`, top: `${CY * H - ry - 12}px`, pointerEvents: h > .5 && z < .3 ? 'auto' : 'none' });
       });
       also.style.setProperty('--h', h); Object.assign(also.style, { left: `${.5 * W}px`, top: `${.8 * H}px` });
     }
