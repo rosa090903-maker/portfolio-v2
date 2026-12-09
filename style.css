@@ -27,8 +27,8 @@
   --acc-2:#ff8a80;
   --orange:#ff3b30;         /* 버튼 테두리 빛 */
   --orange-soft:#ff6e63;
-  --serif:"Nanum Myeongjo","KY Bodoni","Pretendard Variable","Pretendard",serif;
-  --hanja:"KY Ddag","Pretendard Variable","Pretendard",sans-serif;
+  --serif:"Pretendard Variable","Pretendard",system-ui,sans-serif;   /* 명조체 쓰지 않기 */
+  --hanja:"Pretendard Variable","Pretendard",sans-serif;
   --mono:"Pretendard Variable","Pretendard",system-ui,sans-serif;
   --sans:"Pretendard Variable","Pretendard",system-ui,sans-serif;
   --kr:"Pretendard Variable","Pretendard",system-ui,sans-serif;
@@ -874,7 +874,7 @@ html.intro .snd-chip{top:22px;bottom:auto}
 /* 글자 쌓이는 장면: Pretendard 영어는 가볍게 · 명조는 Hahmlet (얇은 현대 명조) */
 :is(.pp,.wg) b{font-weight:300;letter-spacing:-.04em}
 :is(.pp,.wg) b.thin{font-weight:200}
-:is(.pp,.wg) b.serif:not(.ko){font-family:"Hahmlet","Nanum Myeongjo",serif;font-weight:300;letter-spacing:-.03em}
+:is(.pp,.wg) b.serif:not(.ko){font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:300;letter-spacing:-.03em}
 
 /* ═══ 02 Echo (다운로드 (6) · 소리 파형): 밝은 회색 → 검푸른 그라데이션, 가운데 가는 선 위로 번진 파형 덩어리 · 붉은/푸른 번짐 ═══ */
 [data-theme="colony"]{
@@ -893,7 +893,7 @@ html.intro .snd-chip{top:22px;bottom:auto}
 /* 글자 쌓이는 장면: Pretendard Regular · Bold · 나눔명조(얇은 400)만 · 이름만 다른 명조 (Hahmlet) */
 html :is(.pp,.wg) b,html :is(.pp,.wg) b.thin{font-family:var(--sans);font-weight:400;letter-spacing:-.04em}
 html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:var(--kr);font-weight:700;letter-spacing:-.05em;font-size:calc(var(--fs,40vh) * .9)}
-html :is(.pp,.wg) b.serif:not(.ko){font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.03em}
+html :is(.pp,.wg) b.serif:not(.ko){font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:400;letter-spacing:-.03em}
 html :is(.pp,.wg,.pv-w) b.name{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300;letter-spacing:-.02em}
 html .pv-w b.serif{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300}
 [data-theme="static"] :is(.pp,.pv) b:not(.serif):not(.ko){font-family:var(--sans);font-weight:400}
@@ -907,7 +907,7 @@ html .pv-w b.serif{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300}
 [data-theme="halftone"] :is(.pp,.pv) b{text-shadow:none}
 
 /* 첫 화면 for you to feel = 나눔명조 얇은 것 */
-.md-t .md-2 .en{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.04em}
+.md-t .md-2 .en{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:400;letter-spacing:-.04em}
 
 /* 테마 링: 회색 선 없이 · 빛은 진하게 (흰 바탕이라 흰빛은 안 보여서 검정) · 이름표 없이 */
 .rg-arc{border:0}
@@ -917,13 +917,13 @@ html .pv-w b.serif{font-family:"Hahmlet","KY Bodoni",serif;font-weight:300}
 /* 첫 화면: 두 줄 사이를 띄운다 */
 .md-t>.tx+.tx{margin-top:.14em}
 /* 글자 쌓이는 장면: 한글은 나눔명조 */
-html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.04em;font-size:calc(var(--fs,40vh) * .95)}
+html :is(.pp,.wg) b.ko,html :is(.pp,.wg) b.ko.serif{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:400;letter-spacing:-.04em;font-size:calc(var(--fs,40vh) * .95)}
 /* 이름: 자간을 좁혀 Yewon 이 덜 넓어 보이게 */
 html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko){font-family:"Hahmlet","KY Bodoni",serif;font-weight:300;letter-spacing:-.075em}
 html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .8);transform:scaleX(.9)}
 
 /* 이름: 나눔명조가 아닌 다른 명조 — Noto Serif KR Light */
-html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:300;letter-spacing:-.04em}
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:300;letter-spacing:-.04em}
 html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .86);transform:none}
 
 /* Echo: 짙은 회색 글자 + 더 짙은 외곽선 · 한글은 흰 글자 + 빨간 외곽선 */
@@ -931,7 +931,7 @@ html :is(.pp,.wg) b.serif.name:not(.ko){font-size:calc(var(--fs,40vh) * .86);tra
 [data-theme="colony"] :is(.pp,.pv) b.ko:not(#x){color:#fff;-webkit-text-stroke:.035em #c8321f;text-shadow:none}
 
 /* 카드(포스터) 안 명조는 모두 나눔명조 */
-.hp :is(.serif,.kw),.hp .st-t:is(.serif,.kw){font-family:"Nanum Myeongjo",serif}
+.hp :is(.serif,.kw),.hp .st-t:is(.serif,.kw){font-family:"Pretendard Variable",Pretendard,sans-serif}
 .hp .kw,.hp .st-t.kw{font-weight:800}
 
 /* 커서 색 고르기: 펜 대신 색 동그라미 */

@@ -23,7 +23,7 @@
       imgs: [{ img: 'assets/fanning/opening.jpg' }, { img: 'assets/fanning/action1.jpg' }, { img: 'assets/fanning/r/r07.jpg' }, { img: 'assets/fanning/action2.jpg' }, { img: 'assets/fanning/r/r04.jpg' }, { img: 'assets/fanning/r/r09.jpg' }, { img: 'assets/fanning/r/r17.jpg' }],
       box: { x: .55, y: .42, w: .44, h: .4 }, words: ['olympics', 'space design', 'product design', 'future', '2056', 'team project'] },
     { id: 'ongi', name: 'Ongijongi', job: 'product designer', bg: '#f4ecdc', img: 'assets/ongi-run.jpg', f: [.5, .6], z: 1,
-      imgs: [{ img: 'assets/ongi-run.jpg' }, { img: 'assets/ongi/hide.jpg' }, { img: 'assets/ongi/rock.jpg' }, { img: 'assets/ongi/bench.jpg' }, { img: 'assets/ongi/s1.jpg' }],
+      imgs: [{ img: 'assets/ongi-run.jpg' }, { img: 'assets/ongi2/o33.jpg' }, { img: 'assets/ongi2/o30.jpg' }, { img: 'assets/ongi2/o27.jpg' }, { img: 'assets/ongi2/o36.jpg' }],
       box: { x: .5, y: .44, w: .5, h: .4 }, words: ['joy', 'furniture design', 'product design', 'classic', 'reinterpretation'] },
   ];
   // 마지막 화면: 글자 없이 사진만 (누르면 그 작업으로)
@@ -33,7 +33,7 @@
     { id: 'imago', img: 'assets/imago/poster.jpg', pos: '50% 40%' },
     { id: 'fanning', img: 'assets/fanning/orb-blue.jpg' },
     { id: 'ongi', img: 'assets/ongi-run.jpg', pos: '50% 62%' },
-    { id: 'portfolio-v2', img: 'assets/site-first.jpg' },
+    { id: 'portfolio-v2', img: 'assets/site-now-1.jpg' },
   ];
   const TITLE = { 'portfolio-v2': 'This site' }; WORKS.forEach(w => { TITLE[w.id] = w.name; });
   const SITE = { id: 'portfolio-v2', name: 'This site', job: 'web designer', words: ['ui design', 'web design', 'portfolio'] };
@@ -53,7 +53,7 @@
   const FEEL = {
     'kelp-cmf': { ko: '말린 다시마가 빛을 받아 색이 바뀌는 걸 보고, 소재도 살아 있다는 걸 알았다', en: 'Watching dried kelp change colour in the light, I learned a material can be alive' },
     'morph-lab': { ko: '얼고 자라고 부식되는 순간을 화면 안에서 직접 일으켜 보는 게 즐거웠다', en: 'Making things freeze, grow and corrode on screen felt like a small experiment every time' },
-    imago: { ko: '한 장의 이미지가 색만 바꿔도 전혀 다른 얼굴이 된다는 게 신기했다', en: 'One image became a different face with every colour' },
+    imago: { ko: '아직 완성되지 않은 채, 변화가 이미 시작된 순간을 그리고 싶었다', en: 'I wanted to show the moment change has begun, before anything is finished' },
     fanning: { ko: '위도 아래도 없는 곳의 스포츠를 상상하는 일은 생각보다 훨씬 자유로웠다', en: 'Imagining a sport with no up or down was freer than I expected' },
     ongi: { ko: '아이들이 함께 웃는 장면을 떠올리며 만들어서, 만드는 내내 즐거웠다', en: 'We kept picturing children laughing together, so making it was a joy' },
     'portfolio-v2': { ko: '내 작업들을 한곳에 모아 보니, 내가 무엇을 좋아하는지 보였다', en: 'Gathering my work in one place showed me what I love' },
@@ -65,7 +65,7 @@
       ? `<video src="${g.video}" poster="${g.img}" muted loop playsinline preload="none" style="object-position:${g.pos || '50% 50%'}"></video>`
       : `<img src="${g.img}" alt="" loading="lazy" style="object-position:${g.pos || '50% 50%'}">`;
     const f = FEEL[g.id] ? FEEL[g.id][L()] : '';
-    return `<div class="tr-tile" role="link" tabindex="0" data-id="${g.id}" aria-label="${T(w.name)}">${med}<span class="tl"><span class="tl-top"><i>${no}</i><i>↘</i></span>${f ? `<span class="tl-q">“ ${f} ”</span>` : ''}<b class="tl-name">${T(w.name)}</b><span class="tl-job">${T(w.job)}</span><span class="tl-me"><a href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a href="mailto:${MAIL}">${MAIL}</a></span></span></div>`;
+    return `<div class="tr-tile" role="link" tabindex="0" data-id="${g.id}" aria-label="${T(w.name)}">${med}<span class="tl"><span class="tl-top"><i>${no}</i><i>↘</i></span>${f ? `<span class="tl-q">“ ${f} ”</span>` : ''}<b class="tl-name">${T(w.name)}</b><span class="tl-job">${T(w.job)}</span></span></div>`;
   };
   const BG = { 'portfolio-v2': '#ececec' }; WORKS.forEach(w => { BG[w.id] = w.bg; });
   const NAME = 'KIM YEWON.', SUB = 'Portfolio';
@@ -100,10 +100,10 @@
 .tr-top,.tr-bot{position:absolute;left:50%;translate:-50% 0;margin:0;pointer-events:none;z-index:3;transition:opacity .7s ease}
 .tr-top{width:max-content;top:clamp(22px,4vh,40px);transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .7s ease}
 .tear.at-intro .tr-top{transform:translateY(var(--name-y,45vh))}
-.tr-top b{display:block;font:600 clamp(15px,1.25vw,20px)/1 ${F};letter-spacing:-.015em;text-shadow:0 0 24px rgba(0,0,0,.18)}
+.tr-top b{display:block;font:300 clamp(15px,1.25vw,20px)/1 ${F};letter-spacing:-.015em;text-shadow:0 0 24px rgba(0,0,0,.18)}
 .tr-top span{display:block;margin-top:.6em;font:200 clamp(9px,.7vw,11px)/1.4 ${F};letter-spacing:.05em;text-indent:.05em;white-space:nowrap}
-.tr-bot{bottom:clamp(20px,4vh,40px);font:400 clamp(11px,.95vw,14px)/1.5 ${F};letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.tr-bot b{display:block;font:500 clamp(15px,1.4vw,21px)/1.2 ${F};letter-spacing:.04em}
+.tr-bot{bottom:clamp(20px,4vh,40px);font:200 clamp(11px,.95vw,14px)/1.5 ${F};letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tr-bot b{display:block;font:300 clamp(15px,1.4vw,21px)/1.2 ${F};letter-spacing:.04em}
 .tear.at-intro .tr-bot,.tear.at-intro .tr-s.on .tr-t,.tear.at-intro .tr-s.on .tr-w,.tear.at-intro .tr-s.on .tr-n{opacity:0}
 .tr-t,.tr-n{transition:opacity .7s ease}
 .tr-rec{position:absolute;right:clamp(18px,3.4vw,52px);bottom:clamp(20px,4vh,40px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:0;border:0;background:none;color:#fff;font-family:${F};text-align:right;cursor:pointer;opacity:0;pointer-events:none;translate:0 8px;transition:opacity .6s ease,translate .6s ease;text-shadow:0 0 14px rgba(0,0,0,.3)}
@@ -122,15 +122,22 @@
 .tr-lang button,.tr-lg button{padding:4px 0;border:0;background:none;color:#fff;font:200 clamp(14px,1.15vw,18px)/1 ${F};letter-spacing:.02em;cursor:pointer;opacity:.55;transition:opacity .4s;text-shadow:0 0 16px rgba(0,0,0,.3)}
 .tr-lang button:hover,.tr-lang button:focus-visible,.tr-lg button.on,.tr-lg button:hover{opacity:1}
 .tr-lang button:focus-visible{outline:none}
-.tr-lg{position:absolute;right:clamp(18px,3.4vw,52px);top:clamp(22px,4vh,40px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
+.tr-lg{position:absolute;right:calc(clamp(16px,3.4vw,52px) + 86px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
 .tr-lg button{font-size:12px}
 .tear.gate .tr-lg{opacity:0;pointer-events:none}
 .tr-top{pointer-events:auto;cursor:pointer}
 .tr-top b{transition:opacity .3s}.tr-top:hover b{opacity:.7}
 .tr-bot a{color:inherit;text-decoration:none;pointer-events:auto}
 .tr-bot i{display:inline-block;width:2.2em}
+html[data-lang="ko"] .tr-w,html[data-lang="ko"] .tr-n{letter-spacing:-.06em}
+html[data-lang="ko"] .tr-bot,html[data-lang="ko"] .tr-bot b{letter-spacing:-.03em}
+html[data-lang="ko"] .tl-q{letter-spacing:-.07em}
+html[data-lang="ko"] .tl-job,html[data-lang="ko"] .tl-top,html[data-lang="ko"] .tr-works,html[data-lang="ko"] .tr-rec b{letter-spacing:-.06em}
+html[data-lang="ko"] .tl-name{letter-spacing:-.09em}
 .tear.at-intro .tr-lk,.tear.at-gal .tr-lk{display:none}
-@media (max-width:760px){.tr-lk{display:none}}
+@media (max-width:760px){.tr-lk .lk-box{width:var(--bw);height:var(--bh)}}
+.tr-w.caught{text-shadow:0 0 14px rgba(255,255,255,.55)}
+@media (max-width:760px){.tr-gal{padding-top:76px!important}}
 .tr-rec.on{opacity:1;pointer-events:auto;translate:0 0}
 .tr-rec small{font:200 11px/1 ${F};letter-spacing:.02em;opacity:.75}
 .tr-rec b{font:200 clamp(18px,1.6vw,26px)/1 ${F};letter-spacing:-.05em}
@@ -161,6 +168,13 @@
 .tr-tile:hover .tl-name,.tr-tile:hover .tl-job,.tr-tile:focus-visible .tl-name,.tr-tile:focus-visible .tl-job{opacity:0}
 .tl-name{margin-top:auto;font:200 clamp(22px,2.6vw,40px)/.95 ${F};letter-spacing:-.06em;text-transform:uppercase}
 .tl-job{margin-top:.7em;font:200 clamp(10px,.8vw,13px)/1.3 ${F};letter-spacing:-.01em}
+/* 연락처: 작업 페이지 글과 같은 배치 (작은 라벨 줄 + 큰 글씨) */
+.tr-ct{grid-column:1/-1;display:flex;flex-direction:column;align-items:flex-start;gap:.15em;margin-top:clamp(18px,5vh,56px);text-align:left}
+.tr-ct-top{align-self:stretch;display:flex;justify-content:space-between;margin:0 0 clamp(10px,2.4vh,24px);font:200 12px/1.3 ${F};color:#8d929b}
+.tr-ct-b{color:#f2f2f0;text-decoration:none;font:200 clamp(24px,3.4vw,52px)/1.08 ${F};letter-spacing:-.06em;transition:opacity .3s}
+.tr-ct-b:hover{opacity:.55}
+html[data-lang="ko"] .tr-ct-top{letter-spacing:-.05em}
+html[data-lang="ko"] .tl-q{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.075em}
 .tl-me{display:flex;justify-content:space-between;gap:8px;margin-top:1.3em;font:200 clamp(8px,.66vw,11px)/1 ${F};letter-spacing:0;white-space:nowrap}
 .tl-me a{color:inherit;text-decoration:none;pointer-events:auto;transition:opacity .3s}
 .tl-me a:hover{opacity:.6}
@@ -171,7 +185,7 @@
 .tr-x i{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .tr-x.done i{opacity:1}
 html.tear-on .snd-chip{opacity:0;pointer-events:none}
-@media (max-width:760px){.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
+@media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 70px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
 `;
   document.head.appendChild(css);
 
@@ -198,7 +212,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
     <button class="tr-rec" type="button"></button>
     <div class="tr-lk"></div>
     <p class="tr-bot"><b class="tr-job"></b><span class="tr-info"></span></p>
-    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><p>${NAME}</p><p class="r">${SUB}</p><div class="tr-feed"></div><p class="tr-works"></p><p class="r"><a href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a></p></div></div>`;
+    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><p>${NAME}</p><p class="r">${SUB}</p><div class="tr-feed"></div><div class="tr-ct"><p class="tr-ct-top"><span class="tr-works"></span><span class="tr-school"></span></p><a class="tr-ct-b" href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a class="tr-ct-b" href="mailto:${MAIL}">${MAIL}</a></div></div></div>`;
   document.body.appendChild(el);
   root.classList.add('tear-on');
   const rec = el.querySelector('.tr-rec'), lk = el.querySelector('.tr-lk'), slides = [...el.querySelectorAll('.tr-s')], job = el.querySelector('.tr-job'), top = el.querySelector('.tr-top'), gal = el.querySelector('.tr-gal'), feed = el.querySelector('.tr-feed');
@@ -211,7 +225,8 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
       s.querySelectorAll('.tr-w').forEach(p => { p.textContent = T(p.dataset.k); });
     });
     el.querySelector('.tr-info').innerHTML = INFO[l];
-    el.querySelector('.tr-works').textContent = l === 'ko' ? '작업' : 'Works';
+    el.querySelector('.tr-works').textContent = l === 'ko' ? '연락처' : 'Contact';
+    el.querySelector('.tr-school').textContent = l === 'ko' ? '국민대학교 공업디자인학과' : 'Kookmin Univ. Industrial Design';
     feed.innerHTML = GALLERY.map(tile).join('');
     if (cur === GAL) feed.querySelectorAll('img').forEach(g => g.loading = 'eager');
     if (cur && cur < GAL) job.textContent = T(SL[cur].job);
@@ -357,7 +372,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
     const ls = links(word); if (!ls.length) return;
     lkWord = word; clearTimeout(lkHide);
     // 단어 옆으로 작은 네모들이 나란히 (화면 가운데 쪽으로), 칸이 모자라면 아래로 접힌다
-    const b = p._b, W = innerWidth, H = innerHeight, cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2, right = cx < W / 2;
+    const rr = p.getBoundingClientRect(), b = [rr.left, rr.top, rr.width, rr.height], W = innerWidth, H = innerHeight, cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2, right = cx < W / 2;
     const bw = Math.round(Math.min(170, Math.max(110, W * .1))), bh = Math.round(bw * .7), gap = 14, step = bw + gap, n = ls.length;
     const x0 = right ? b[0] + b[2] + 28 : b[0] - 28 - step * n + gap;
     const fits = right ? x0 + step * n < W - 16 : x0 > 16;
@@ -370,20 +385,35 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   }
   function closeLinks() { clearTimeout(lkHide); lkHide = setTimeout(() => { lk.classList.remove('on'); lkWord = null; }, 900); }
   // 커서 둘레의 단어들은 비켜난다
+  let caught = null;   // 잡힌 단어
+  const onWord = (p, pad) => { const r = p.getBoundingClientRect(); return mx >= r.left - pad && mx <= r.right + pad && my >= r.top - pad && my <= r.bottom + pad; };
+  function catchWord(p) {
+    caught = p; p.classList.add('caught');
+    const t = getComputedStyle(p).translate; p.style.transition = 'opacity .7s ease'; p.style.translate = t === 'none' ? '' : t;   // 그 자리에 멈춘다
+    touch(p.dataset.k); openLinks(p);
+  }
+  function release() { if (!caught) return; caught.classList.remove('caught'); caught.style.transition = ''; caught = null; closeLinks(); }
   function repel() {
     if (cur < 1 || cur >= GAL) return;
-    let near = false;
     if (mx != null && lk.matches(':hover')) { clearTimeout(lkHide); return; }
+    if (caught) { if (mx != null && onWord(caught, 34)) return; release(); }
     slides[cur].querySelectorAll('.tr-w').forEach(p => {
       const b = p._b; if (!b) return;
-      const dx = b[0] + b[2] / 2 - mx, dy = b[1] + b[3] / 2 - my, d = Math.hypot(dx, dy) || 1, R = 190;
+      if (mx != null && onWord(p, 2)) { catchWord(p); return; }
+      const dx = b[0] + b[2] / 2 - mx, dy = b[1] + b[3] / 2 - my, d = Math.hypot(dx, dy) || 1, R = 170;
       if (mx == null || d > R) { p.style.translate = ''; return; }
-      if (d < R * .6) { touch(p.dataset.k); openLinks(p); near = true; }
-      const k = (1 - d / R) * 90; p.style.translate = `${dx / d * k}px ${dy / d * k}px`;
+      const k = (1 - d / R) * 60; p.style.translate = `${dx / d * k}px ${dy / d * k}px`;   // 도망간다
     });
-    if (!near && lkWord) closeLinks();
+  }
+  // 손가락으로 단어를 누르면 (휴대폰)
+  function tapWord(x, y) {
+    if (cur < 1 || cur >= GAL) return false;
+    const p = [...slides[cur].querySelectorAll('.tr-w')].find(q => { const r = q.getBoundingClientRect(); return x >= r.left - 14 && x <= r.right + 14 && y >= r.top - 14 && y <= r.bottom + 14; });
+    if (!p) { if (lkWord) { lk.classList.remove('on'); lkWord = null; } return false; }
+    lkWord = null; touch(p.dataset.k); openLinks(p); return true;
   }
   function loop(now) {
+    if (!caught && mx != null && cur > 0 && cur < GAL) { const p = [...slides[cur].querySelectorAll('.tr-w')].find(q => q._b && onWord(q, 0)); if (p) catchWord(p); }
     const l = lay[cur];
     if (l && cur < GAL) {
       const follow = cur && mx != null && !l.big && now - shownAt > 700;
@@ -399,12 +429,13 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   let cur = 0, lock = 0, going = false;
   function show(i) {
     const prev = cur; cur = i; shownAt = performance.now();
+    if (i > 0 && i < GAL && window.KYSeen) KYSeen.add(SL[i].id, 1500, 0, 0);   // 나가기 명함: 넘겨 본 작업도 조금씩
     // 첫 장 ↔ KELP CMF: 같은 사진이라 바꾸지 않고, 네모만 그 자리에서 옮겨 간다
     const same = (prev === 0 && i === 1) || (prev === 1 && i === 0);
     slides.forEach((s, k) => { s.classList.toggle('same', same); s.classList.toggle('on', k === i); });
     if (same) { const a = lay[prev], b = lay[i]; if (a && b) ['x', 'y', 'w', 'h'].forEach(k => { b[k] = a[k]; }); }
     else if (lay[i]) { const l = lay[i]; l.x = l.cx; l.y = l.cy; l.w = l.bw; l.h = l.bh; frame(i); }
-    seen.clear(); rec.classList.remove('on'); lk.classList.remove('on'); lkWord = null;   // 장이 바뀌면 추천을 새로
+    seen.clear(); rec.classList.remove('on'); lk.classList.remove('on'); lkWord = null; if (caught) { caught.classList.remove('caught'); caught.style.transition = ''; caught = null; }   // 장이 바뀌면 추천을 새로
     el.classList.toggle('at-intro', i === 0);
     el.classList.toggle('at-gal', i === GAL);
     if (i && i < GAL) job.textContent = T(SL[i].job);
@@ -423,6 +454,9 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   }
 
   /* ---------- 열기: 네모가 화면 가득 커지고, 작업 색으로 덮이며 넘어간다 ---------- */
+  const OUT = { 'morph-lab': 'https://morphlab.kimyewonworks.com/' };   // 웹사이트로 바로 가는 작업
+  const out = id => { if (!OUT[id]) return false; window.open(OUT[id], '_blank', 'noopener'); return true; };
+  window.KYOut = out;
   function go(id, delay) {
     going = true;
     setTimeout(() => { location.href = `project.html?p=${id}`; }, delay + 60);   // 색 덮개 없이 사진 그대로 넘어간다
@@ -494,6 +528,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   el.addEventListener('touchmove', e => { if (cur !== GAL) e.preventDefault(); }, { passive: false });
   el.addEventListener('touchend', e => {
     if (tY == null) return; const dy = tY - e.changedTouches[0].clientY; tY = null;
+    if (Math.abs(dy) < 10 && !e.target.closest('.tr-lk button, .tr-lg, .ky-mark, .tr-tile')) { if (tapWord(e.changedTouches[0].clientX, e.changedTouches[0].clientY)) { e.preventDefault(); return; } }
     if (cur === GAL && !(tTop <= 0 && dy < 0)) return;
     if (Math.abs(dy) > 40) step(Math.sign(dy));
   });
@@ -512,7 +547,9 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   addEventListener('resize', placeAll);
   applyLang();
   placeAll();
-  const startAt = Math.min(GAL, Math.max(0, +new URLSearchParams(location.search).get('w') || 0));
+  const qw = new URLSearchParams(location.search).get('w');
+  const startAt = qw === 'cards' ? GAL : Math.min(GAL, Math.max(0, +qw || 0));
+  window.KYToCards = toCards;   // 오른쪽 위 심볼 (mark.js)
   show(startAt);   // ?w=3 → 세 번째 작업부터 (?w=6 → 사진 화면)
   requestAnimationFrame(loop);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('init')));
