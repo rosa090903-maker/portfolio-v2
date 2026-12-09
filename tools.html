@@ -76,6 +76,11 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
 .outro .links a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 @media (max-width:760px){.outro{grid-template-columns:1fr;padding:10vh 22px}.back{left:22px}h1{left:22px}.lab b{font-size:16px}.tl>b{font-size:10.5px}.tl>small{display:none}.tn i{display:none}.tn b{font-size:9.5px}.board{background-size:20px 20px,auto}.board::before{display:none}.tb-h b{font-size:24px}}
 @media (prefers-reduced-motion:reduce){body,.hint{animation:none}}
+/* 밑줄 · 화살표 상자 없애기 */
+a,a:hover,.lab:hover b{text-decoration:none!important}
+.outro .links a{border-bottom:0!important;padding-bottom:0}
+.back,.back:hover{border:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:inherit!important;padding:6px 0!important}
+.back{transition:translate .4s}.back:hover{translate:-4px 0}
 </style>
 </head>
 <body>
@@ -93,9 +98,9 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
 <section class="outro">
   <h2>손에 익은 툴과<br><em>새로 배운 툴로</em><br>자연을 옮깁니다</h2>
   <div>
-    <p>그래픽 툴로 형태를 다듬고, 3D 와 프린터로 손에 쥘 수 있게 만들고, 코드와 AI 로 움직이게 합니다. 위에서 원이 겹친 자리는 두 프로젝트가 함께 쓴 툴입니다 — Figma 는 Kelp · CMF 와 morph lab. 에, Claude Code 는 morph lab. 과 이 사이트에 함께 쓰였습니다.</p>
+    <p>그래픽 툴로 형태를 다듬고, 3D 와 프린터로 손에 쥘 수 있게 만들고, 코드와 AI 로 움직이게 합니다. 위에서 원이 겹친 자리는 두 프로젝트가 함께 쓴 툴입니다 — Figma 는 Kelp · CMF 와 morph lab. 에, Claude Code 는 morph lab. 과 이 사이트에 함께 쓰였습니다. 아래의 작은 원은 FANNING — 오브와 팬을 Rhino 로 모델링하고 KeyShot 으로 렌더링했습니다.</p>
     <p>morph lab. 은 Figma 로 화면을 잡고 ChatGPT 와 아이디어를 정리한 뒤, Claude Code 로 터미널에서 대화하며 코드를 짰고, Higgsfield 로 이미지와 영상을 만들었습니다. Kelp · CMF 는 Illustrator · Photoshop · Lightroom · Figma 로 보드와 사진을 정리했습니다.</p>
-    <p class="links mono"><a href="project.html?p=morph-lab">morph lab. →</a><a href="project.html?p=kelp-cmf">Kelp · CMF →</a><a href="project.html?p=portfolio-v2">This site →</a></p>
+    <p class="links mono"><a href="project.html?p=morph-lab">morph lab. →</a><a href="project.html?p=kelp-cmf">Kelp · CMF →</a><a href="project.html?p=portfolio-v2">This site →</a><a href="project.html?p=fanning">FANNING →</a></p>
   </div>
 </section>
 <script>
@@ -135,14 +140,16 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
     chatgpt: [.47, .34], higgsfield: [.53, .62],
     claude: [.645, .48],
     web: [.8, .3], three: [.86, .5], github: [.78, .66],
-    indesign: [.32, .9], rhino: [.41, .9], keyshot: [.5, .9], bambu: [.59, .9], arduino: [.68, .9],
+    rhino: [.455, .885], keyshot: [.545, .885],
+    indesign: [.71, .9], bambu: [.79, .9], arduino: [.87, .9],
   };
   const HULLS = [
     { x: .21, name: 'Kelp · CMF', href: 'project.html?p=kelp-cmf', n: 4 },
     { x: .5, name: 'morph lab.', serif: true, href: 'project.html?p=morph-lab', n: 4 },
     { x: .79, name: 'This Site', href: 'project.html?p=portfolio-v2', n: 4 },
+    { x: .5, y: .885, sx: .1, sy: .085, side: true, name: 'FANNING', href: 'project.html?p=fanning', n: 2 },
   ];
-  const OTHERS = ['indesign', 'rhino', 'keyshot', 'bambu', 'arduino'];
+  const OTHERS = ['indesign', 'bambu', 'arduino'];
   const $ = (s, r = document) => r.querySelector(s);
   const stage = $('.stage'), sec = $('.scroll'), venn = $('.venn');
 
@@ -213,11 +220,12 @@ h1{position:absolute;left:48px;top:13vh;margin:0;font-weight:700;font-size:clamp
       });
       const h = clamp((g - .55) / .4, 0, 1), rx = W * .17, ry = H * .27;
       HULLS.forEach(o => {
-        Object.assign(o.el.style, { left: `${o.x * W - rx}px`, top: `${CY * H - ry}px`, width: `${rx * 2}px`, height: `${ry * 2}px` });
+        const ox = o.sx ? W * o.sx : rx, oy = o.sy ? H * o.sy : ry, cy = (o.y || CY) * H;
+        Object.assign(o.el.style, { left: `${o.x * W - ox}px`, top: `${cy - oy}px`, width: `${ox * 2}px`, height: `${oy * 2}px` });
         o.el.style.setProperty('--h', h); o.lab.style.setProperty('--h', h);
-        Object.assign(o.lab.style, { left: `${o.x * W}px`, top: `${CY * H - ry - 12}px`, pointerEvents: h > .5 && z < .3 ? 'auto' : 'none' });
+        Object.assign(o.lab.style, o.side ? { left: `${o.x * W - ox - 14}px`, top: `${cy}px`, translate: '-100% -50%', textAlign: 'right' } : { left: `${o.x * W}px`, top: `${cy - oy - 12}px` }, { pointerEvents: h > .5 && z < .3 ? 'auto' : 'none' });
       });
-      also.style.setProperty('--h', h); Object.assign(also.style, { left: `${.5 * W}px`, top: `${.8 * H}px` });
+      also.style.setProperty('--h', h); Object.assign(also.style, { left: `${.79 * W}px`, top: `${.8 * H}px` });
     }
     requestAnimationFrame(frame);
   }

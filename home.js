@@ -14,10 +14,6 @@
             { k: '몰입' } = 키워드 (명조 · 외곽선), { s: 'morph lab.' } = 이름 글꼴 (Instrument Serif), { img: '그림', alt } = 단어 사이 사진
      bg: 이야기가 끝나면 배경이 되는 사진 · links: 끝에 나오는 링크 */
   const POSTERS = [
-    { id: 'about', label: '나',
-      cover: { a: ['몰입', '감각', '경험', '변화'], b: 'Observe nature', c: '자연이 형태를 바꾸는 방식을 관찰하고, 그것을 그래픽과 인터랙션의 언어로 옮깁니다', d: 'Designer — graphic, UI, web and CMF. I observe how nature changes its form and turn it into rules, tools and materials.', e: ['Kim Yewon', 'Portfolio'] },
-      story: ['나는', '자연이', '형태를', '바꾸는', '순간에', { k: '몰입' }, '하고,', { img: 'assets/frost.jpg', alt: '얼음 결정이 번지는 이미지' }, '그', '변화를', { k: '감각' }, '으로', '읽고,', '손으로', { k: '경험' }, '한', '것을', '그래픽과', 'Interaction', '으로', '옮기는', 'Designer,', { s: 'Kim Yewon.' }],
-      bg: ['assets/moss.jpg', '이끼가 자란 이미지'], links: [['Contact on Instagram ↗', 'Instagram 으로 연락하기 ↗', 'https://www.instagram.com/aeong_99/']] },
     { id: 'cmf', label: 'CMF',
       cover: { a: ['Kelp', 'CMF'], b: '물성', c: '다시마의 색과 표면 변화로 식물의 상태를 알려주는 화분 커버', d: 'Color, material, finish. Kelp and glycerin — no screen, no sensor. A natural material that tells the state of another.', e: ['Material', 'Team of 5', '2026'] },
       story: ['Nature', 'reads', 'nature.', { img: 'assets/kelp.jpg', alt: '다시마로 만든 화분 커버' }, '다시마로', '만든', '화분', '커버는', '색과', '표면이', '변하며', '식물의', '상태를', '말해', '줍니다.', '화면도', '센서도', '없이,', '글리세린으로', '가죽처럼', '만든', { k: '물성' }, '이', 'Interaction', '이', '됩니다.', 'KELP', 'CMF', '—', 'Team', 'of', '5.'],
@@ -30,6 +26,18 @@
       cover: { a: ['This', 'Site'], b: '감각', t: 'Light · Sound · AI', c: '빛 비친 종이 위로 단어가 쌓이고, 테마를 고르면 화면의 결이 바뀌는 이 포트폴리오 웹', d: 'This portfolio itself. Paper on a lightbox, a parade of 25 words, seven themes, melting type and sound — directed by me, coded in conversation with Claude Code.', e: ['Web', 'Solo', '2026'] },
       story: ['이', '포트폴리오도', '하나의', '작업입니다.', { img: 'assets/site-intro.png', alt: '첫 화면 — My immersion, for you to feel 과 테마 링' }, '빛', '비친', '종이', '위로', '스물다섯', '개의', '단어가', '쌓이고,', '일곱', '가지', '테마가', '화면의', '결을', '바꿉니다.', { img: 'assets/site-echo.png', alt: 'Echo 테마의 이름 화면' }, '슬로건은', '커서에', '녹아', '한글이', '드러나고,', '고를', '때마다', '낮은', '소리가', '울립니다.', { img: 'assets/site-melt.png', alt: '녹아서 드러난 한글 슬로건' }, '레퍼런스를', '모으고', '무엇을', '바꿀지', '정하는', '것은', '나,', '그', '말을', '코드로', '옮긴', '것은', 'AI', '—', 'Claude', 'Code', '와', '대화하며', '수십', '번', { k: '실험' }, '했습니다.'],
       bg: ['assets/site-posters.png', '펼친 포스터 화면'], links: [['Open this site ↗', '사이트 열기 ↗', 'https://rosa090903-maker.github.io/portfolio-v2/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=portfolio-v2']] },
+    { id: 'fanning', lay: 'web', label: 'FANNING',
+      cover: { a: ['FANNING'], b: ['Orb', 'Fan', 'House', 'Lead', 'Steerer', 'Rule'], c: '2056년 우주 올림픽 — 바람으로 공을 옮기는 무중력 스포츠와 그 도구', d: 'A sport for zero gravity. Throw the orb, steer it only with wind, and set it in the house. Orb and fan modelled in Rhino, rendered in KeyShot.', e: ['Product', 'Team of 3', '2026'] },
+      story: ['위도', '아래도', '없는', '곳에서,', '공은', '떨어지지', '않습니다.', { img: 'assets/fanning/orb-red.jpg', alt: '빨강으로 빛나는 오브' }, '두', '팀이', '동시에', '던진', { s: 'Orb' }, '를', '손이', '아닌', '바람으로', '움직여', '하우스에', '놓는', '경기,', { k: '패닝' }, '.', { img: 'assets/fanning/fan-dark.jpg', alt: '어둠 속의 팬' }, 'Ø', '300', 'mm,', '10', 'g', '의', '오브와', '1,340', 'mm', '의', '팬을', 'Rhino', '로', '빚고', 'KeyShot', '으로', '비췄습니다.'],
+      bg: ['assets/fanning/orb-blue.jpg', '파랑으로 빛나는 오브'], links: [['View project →', '작업 자세히 보기 →', 'project.html?p=fanning']] },
+    { id: 'ongi', lay: 'cmf', label: 'Ongijongi',
+      cover: { a: ['Ongi', 'jongi'], b: '옹기종기', t: 'Product Design IV', c: '구전동화 속 기쁨을 가구로 재해석하다 — 크고 작은 사람들이 정답게 모이는 세 가지 시리즈', d: 'Furniture from Korean folk tales. A jar to hide in, a gourd to ride together, a bench that brings two children closer.', e: ['Furniture', 'Team of 3', '2026'] },
+      story: ['두꺼비가', '막아', '준', '독,', { img: 'assets/ppt/ongi-08.jpg', alt: '독 세 개가 모인 의자' }, '함께', '타는', '박,', { img: 'assets/ppt/ongi-11.jpg', alt: '둘로 갈라진 박 흔들의자' }, '서로를', '향해', '놓인', '다리.', { img: 'assets/ppt/ongi-14.jpg', alt: '두 아이가 가까워지는 벤치' }, '그', '안에', '크고', '작은', '사람들이', { k: '옹기종기' }, '모여', '이야기', '속', '인물이', '됩니다.'],
+      bg: ['assets/ppt/ongi-01.jpg', '옹기종기 — 아이들이 박 흔들의자를 타는 모습'], links: [['View project →', '작업 자세히 보기 →', 'project.html?p=ongi']] },
+    { id: 'imago', lay: 'web', label: 'IMAGO',
+      cover: { a: ['IMAGO'], b: ['Feed', 'Poster', 'Colour', 'Type', 'Mirror', 'Instagram'], c: '국민대학교 공업디자인학과 전시 IMAGO — 인스타그램 피드', d: 'Industrial Design Exhibition IMAGO, 12.17 – 12.22. One mirrored image, eleven colourways, for the department feed.', e: ['Graphic', 'Feed', '2026'] },
+      story: ['INDUSTRIAL', 'DESIGN', 'EXHIBITION', { img: 'assets/imago/feed-02.jpg', alt: 'IMAGO 피드 — 보라' }, { s: 'IMAGO' }, '.', '하나의', '이미지를', '거울처럼', '펼치고,', '색을', '바꿔', '열한', '장의', { k: '피드' }, '를', '만들었습니다.', { img: 'assets/imago/feed-09.jpg', alt: 'IMAGO 피드 — 빨강' }, '12.17', '—', '12.22,', '@kmuidofficial', '에서', '볼', '수', '있습니다.'],
+      bg: ['assets/imago/feed-05.jpg', 'IMAGO 피드 — 분홍'], links: [['See on Instagram ↗', '인스타그램에서 보기 ↗', 'https://www.instagram.com/kmuidofficial/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=imago']] },
   ];
   /* 펜: 펼친 카드를 휠로 가까이 당기면 그 카드의 펜이 아래에서 올라온다 (카드마다 팔레트가 다르다)
      hl = 형광펜 (반투명, 겹치면 곱해짐) · mk = 마커 (불투명) · glow = 빛 번지는 펜 (바깥 색 + 밝은 심)
@@ -38,6 +46,9 @@
     about: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#146466'], ['#c92f1c'], ['#5aaba9'], ['#e2e2c4']] },
     cmf: { kind: 'mk', name: 'Marker', w: .026, colors: [['#000000', 'Black'], ['#7d39eb', 'Violet'], ['#c6ff33', 'Lime'], ['#ffffff', 'White']] },
     site: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#d9d9de'], ['#c23a1c'], ['#22e2f0'], ['#ffd400']] },
+    fanning: { kind: 'glow', name: 'Glow pen', w: .034, colors: [['#2f6bff', 'Team A', '#cfe0ff'], ['#e8322b', 'Team B', '#ffd0cc'], ['#f5c400', 'Foul', '#fff3b0']] },
+    ongi: { kind: 'hl', name: 'Highlighter', w: .062, colors: [['#f5b21b'], ['#ffd76a'], ['#e8541e'], ['#9aa0a6']] },
+    imago: { kind: 'mk', name: 'Marker', w: .026, colors: [['#5a12d6', 'Violet'], ['#00f07a', 'Green'], ['#ff2bd6', 'Pink'], ['#e8f000', 'Yellow']] },
     web: { kind: 'glow', name: 'Glow pen', w: .034, colors: [['#d8312c', 'Parsing', '#ff8fa0'], ['#46661c', 'Planning', '#eaff6e'], ['#5b5ff0', 'Reasoning', '#d2dcff']] },
   };
   const ZOOM_AT = .45;          // 최대 확대의 몇 % 부터 펜이 나오나
@@ -127,8 +138,8 @@
   const get = document.createElement('button'); get.type = 'button'; get.className = 'bc-get mono'; get.innerHTML = sw('Get my card', '명함 받기'); document.body.appendChild(get);
 
   /* ---------- 자리: 겹침 · 펼침 · 꽉 참 ---------- */
-  const STACK = [{ x: 0, y: 0, r: 1.5 }, { x: 2.6, y: -1.4, r: -3.5 }, { x: -2.8, y: 1.6, r: 4.5 }, { x: 1.8, y: 2.2, r: -5 }, { x: -1.6, y: -2.2, r: 6 }, { x: 1.2, y: 2.4, r: -6.5 }];
-  const SPREAD_R = [-2, 1.5, -1, 2.2, -1.6, 1.2];
+  const STACK = [{ x: 0, y: 0, r: 1.5 }, { x: 2.6, y: -1.4, r: -3.5 }, { x: -2.8, y: 1.6, r: 4.5 }, { x: 1.8, y: 2.2, r: -5 }, { x: -1.6, y: -2.2, r: 6 }, { x: 1.2, y: 2.4, r: -6.5 }, { x: -2.2, y: -1, r: 5.2 }, { x: 2.4, y: 1, r: -4.2 }, { x: -1, y: 2, r: 3 }, { x: 1.4, y: -2, r: -2.5 }];
+  const SPREAD_R = [-2, 1.5, -1, 2.2, -1.6, 1.2, -1.3, 1.8, -.8, 1.4];
   let state = 'stack', cur = -1, peek = false, hov = -1;
   const view = { z: 1, x: 0, y: 0, max: 2.4, bw: 0, bh: 0 };   // 펼친 상태 확대: 화면 자리 = 중심 + 자리 × z + (x, y)
   const spots = [];                                              // 마지막으로 정한 카드 자리 (화면 중심 기준)
@@ -144,7 +155,7 @@
         const s = STACK[i]; x = s.x * W / 100; y = s.y * H / 100; r = s.r; z = 10 - i;
         if (peek && state === 'stack') { x += (i - (posters.length - 1) / 2) * -14; r += (i - (posters.length - 1) / 2) * -1.2; }
       } else {
-        const n = posters.length, cols = phone ? 2 : n > 4 ? 3 : 4, rows = Math.ceil(n / cols), gap = phone ? 14 : Math.max(18, W * .022);
+        const n = posters.length, cols = phone ? 2 : n > 6 ? 4 : n > 4 ? 3 : 4, rows = Math.ceil(n / cols), gap = phone ? 14 : Math.max(18, W * .022);
         w = Math.min((W - 2 * (phone ? 18 : W * .05) - (cols - 1) * gap) / cols, (H * (phone ? .4 : rows > 1 ? .4 : .68)) / RATIO); h = w * RATIO;
         const c = i % cols, rw = Math.floor(i / cols);
         x = (c - (cols - 1) / 2) * (w + gap); y = (rw - (rows - 1) / 2) * (h + gap) + (phone ? 0 : H * .02); r = SPREAD_R[i]; z = 10 + i;

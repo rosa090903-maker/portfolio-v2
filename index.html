@@ -7,8 +7,6 @@
 <meta name="description" content="자연현상이 형태를 바꾸는 방식을 그래픽과 인터랙션으로 옮기는 디자이너 김예원의 포트폴리오.">
 <meta name="theme-color" content="#050403">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&text=KIMYEWONKimYewon%20" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Hahmlet:wght@200;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="status.js"></script>
 </head>
@@ -40,10 +38,10 @@
 </div>
 
 <!-- 오프닝: 완전히 겹친 종이만 보이다가 Enter 로 본화면 -->
-<script>document.documentElement.classList.add(!location.hash || location.hash === '#top' ? 'intro' : 'entered');</script>
+<script>document.documentElement.classList.add('entered');   /* 오프닝 없이 바로 라이트박스 */</script>
 <div class="grain" id="grain" aria-hidden="true"></div>
 <div class="op" id="op">
-  <button class="op-go" id="opgo" type="button">Enter</button>
+  <button class="op-go" id="opgo" type="button" aria-label="Enter"><i></i></button>
 </div>
 
 <main id="main">
@@ -205,18 +203,7 @@
 
 <button class="orb" id="orb" type="button" hidden aria-label="맨 위로"></button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="common.js"></script>
-<script src="home.js"></script>
-<script src="sounds/sounds.js"></script>
-<script src="lightbox.js"></script>
-<script src="main.js"></script>
+<script src="lang.js"></script>
+<script src="tear.js"></script>
 </body>
 </html>

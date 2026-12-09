@@ -183,7 +183,7 @@
     items.forEach((el, k) => el.classList.toggle('cur', k === i));
     try { localStorage.setItem('kyw-theme', T.id); } catch (e) {}
   }
-  { let saved = 'light'; try { saved = localStorage.getItem('kyw-theme') || 'light'; } catch (e) {}
+  { const saved = 'light';   // 테마는 Lightbox 하나만
     if (root.classList.contains('intro')) root.dataset.theme = 'plain';   // 첫 화면은 플레인한 흰 바탕 (색은 고른 뒤에)
     else setTheme(Math.max(0, THEMES.findIndex(T => T.id === saved)));    // 바로 들어오면 마지막으로 고른 색
     sel = themeI; render(); }
@@ -530,6 +530,7 @@
         const hold = clamp((t - P_END + .4) / .8, 0, 1);   // 멈추면 글자가 또렷해진다
         if (hold > 0) { const tgt = g.red ? 0 : HOLD_INK[top - i] ?? 0; ink += (tgt - ink) * hold * hold * (3 - 2 * hold); }   // 멈추면 이름 뒤의 빨강 단어는 걷힌다
         g.b.style.opacity = ink.toFixed(3);
+        g.b.classList.toggle('under', !last && top === PARADE.length - 1);   // 이름이 나오면 뒤 단어는 얇고 작게
       });
     } else if (pBox.style.display !== 'none') pBox.style.display = 'none';
 

@@ -38,7 +38,7 @@
     const words = g.words.map((w, j) => {
       const it = byW[w] || { w };
       const b = document.createElement('b'); b.innerHTML = w.replace('|', '<br>');
-      ['serif', 'ko', 'red', 'thin'].forEach(k => it[k] && b.classList.add(k)); if (it.name) b.classList.add('serif');
+      ['serif', 'ko', 'red', 'thin'].forEach(k => it[k] && b.classList.add(k)); if (it.name || w === g.name && /yewon/i.test(w)) b.classList.add('serif', 'name');
       b.style.setProperty('--fs', P_SIZE); b.style.left = b.style.top = '50%';
       el.appendChild(b);
       return { b, it, start: at + j * STEP };
@@ -114,6 +114,7 @@
         const bl = (1 - a[j]) * 8 + Math.min(dep * 1.8, 8);
         w.b.style.filter = bl > .05 ? `blur(${bl.toFixed(1)}px)` : '';
         w.b.style.transform = `translate(-50%,-52%) scale(${(1 + (1 - a[j]) * .025).toFixed(4)})`;
+        w.b.classList.toggle('under', j < n - 1 && g.words[n - 1].b.classList.contains('name') && a[n - 1] > 0);   // 이름 뒤 단어는 얇고 작게
       });
       g.band.classList.toggle('in', s > g.full - .05 && s < g.out + GAP * .4);
     });

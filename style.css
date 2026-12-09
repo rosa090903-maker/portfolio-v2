@@ -1033,3 +1033,34 @@ html :is(.pp,.wg) b.serif.name:not(.ko){font-size:min(calc(var(--fs,40vh) * 1.05
 [data-theme="halftone"]{--k:#f1efff;--t-glow:#f1efff}
 [data-theme="aura"]{--k:#ffffff;--t-glow:#ffffff}
 [data-theme="static"]{--t-kwfill:#17b8c8}
+/* 이름: Pretendard 로, 더 작게 */
+html :is(.pp,.wg,.pv-w) b.serif.name:not(.ko),html .pv-w b.serif{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:500;letter-spacing:-.02em}
+html :is(.pp,.wg) b.serif.name:not(.ko){font-size:min(calc(var(--fs,40vh) * .62),8.6vw)}
+@media (prefers-reduced-motion:reduce){.hp-hint i{animation:none}}
+
+/* 이름 뒤에 남는 단어: 아주 얇은 Pretendard, 이름보다 훨씬 작게 */
+html :is(.pp,.wg) b.under,html :is(.pp,.wg) b.under:is(.ko,.serif,.red,.thin){font-family:"Pretendard Variable","Pretendard",sans-serif!important;font-weight:100!important;letter-spacing:0!important;
+  font-size:min(calc(var(--fs,40vh) * .2),2.8vw)!important;-webkit-text-stroke:0!important;text-shadow:none!important;color:var(--k)!important}
+html :is(.pp,.wg) b{transition:font-size .9s var(--ease)}
+/* 소리 표시: 동그라미 · 테두리 · 깜빡임 모두 없이, 아이콘만 그대로 */
+.snd-chip,.snd-chip:hover,.snd-chip:focus,.snd-chip:focus-visible,html.snd-off .snd-chip,html.bc-on .snd-chip{outline:none!important;animation:none!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-tap-highlight-color:transparent}
+/* 펼친 카드 화면의 빛: 위로 오르지 않고 왼쪽에서 오른쪽으로 흐른다 */
+.hp-hint i{transform-origin:0 50%;animation-name:hh-run}
+@keyframes hh-run{0%{opacity:0;transform:translateX(-70%) scaleX(.35)}20%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translateX(0) scaleX(1)}}
+/* 밑줄 없애기 */
+.st-links a,.st-links .hp-up,.bc-acts a,.bc-acts button,.pens-act button,.bc-side span,.tl,.tl:hover,.tl:focus-visible{border-bottom:0!important;text-decoration:none!important}
+.st-links a,.st-links .hp-up{padding-bottom:0}
+/* 화살표: 네모 상자 없이 */
+.hp-back,.bc-get{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:6px 0!important}
+.hp-back{left:var(--gut)!important}
+/* Enter: 글자 없이 화면 아래의 빛으로 */
+.op .op-go{width:min(420px,50vw);height:40px;padding:0;font-size:0;color:transparent;background:none!important;animation:none;display:block}
+.op .op-go i{position:absolute;left:0;right:0;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--k) 35%,transparent) 30%,color-mix(in srgb,var(--k) 35%,transparent) 70%,transparent)}
+.op .op-go i::before{content:"";position:absolute;top:-7px;left:0;width:30%;height:15px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--k) 75%,transparent),transparent 70%);filter:blur(4px);animation:op-glow 2.6s cubic-bezier(.45,0,.25,1) infinite}
+.op .op-go i::after{content:"";position:absolute;left:0;right:0;top:-18px;height:37px;background:radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--k) 16%,transparent),transparent 70%);animation:op-breath 2.6s ease-in-out infinite}
+.op .op-go:hover i::before{animation-duration:1.2s}
+@keyframes op-glow{0%{left:-15%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:85%;opacity:0}}
+@keyframes op-breath{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.hp-hint i,.op .op-go i::before,.op .op-go i::after{animation:none}}

@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — KIM YEWON</title>
 <script src="theme.js"></script>
+<script src="lang.js"></script>
+<script src="pj-data.js"></script>
 <script src="status.js"></script>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
@@ -59,6 +61,7 @@ main{position:relative;z-index:2}
 .modes li:hover img{transform:scale(1.08)}
 .modes span{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
+.pair.g3{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){.pair.g3{grid-template-columns:1fr 1fr}}
 .pair figure,.pj-sec figure{margin:0}
 .pair img,.pj-sec figure img{border-radius:8px;width:100%}
 figcaption,.cap{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--pg-k2);text-transform:uppercase;letter-spacing:.1em}
@@ -125,6 +128,73 @@ html.drawing .ink{pointer-events:auto;touch-action:none}
   .to-next{width:40vw}.to-next small{display:none}
   .pjpens .lab{display:none}
 }
+/* 밑줄 · 화살표 상자 없애기 */
+a,a:hover,.pjpens button.t:hover,.pjpens button.t.sel{text-decoration:none!important}
+.pj-back,.pj-back:hover{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:var(--pg-k)!important;padding:6px 0!important;left:var(--gut)!important}
+.pj-back{transition:translate .4s}.pj-back:hover{translate:-4px 0}
+/* 의미 없는 얇은 선 없애기 */
+.pj-meta,.card,.steps li,.pj-next{border-top:0!important}
+.to-next .tt-line{display:none}
+.deck img{box-shadow:none}
+/* 비핸스식: 슬라이드를 틈 없이 세로로 */
+.bh{max-width:1400px;margin:0 auto}
+.bh img,.bh video{display:block;width:100%;height:auto;margin:0;border-radius:0}
+.pj-sec.bh-sec{padding-left:0;padding-right:0}
+.pj-sec.bh-sec>.mono{display:none}
+.pj-wide video{display:block;width:100%}
+/* 처음 화면: 제목 없이 사진만 화면 가득 */
+/* 첫 화면: 사진만 → 스크롤하면 사진 위로 제목 */
+.pj-hero{position:relative;height:170vh;margin:0}
+.pj-hero-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.pj-hero img,.pj-hero video{width:100%;height:100%;object-fit:cover;display:block}
+.pj-hero-t{position:absolute;left:var(--gut);bottom:clamp(28px,7vh,72px);margin:0;font:200 clamp(56px,10vw,190px)/.9 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.07em;color:#fff;mix-blend-mode:difference;opacity:var(--ht,0);transform:translateY(calc((1 - var(--ht,0)) * 40px))}
+.pj-sub:empty{display:none}
+/* 직접 채울 글 자리 (WRITE) */
+.pj-write{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:2vw 4vw;padding:14vh var(--gut) 4vh;color:var(--pg-k)}
+.pj-write-n{grid-column:1/-1;margin:0;font:200 12px/1 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k2)}
+.pj-write h2{margin:0;font:300 clamp(26px,2.6vw,44px)/1.1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.04em}
+.pj-write-b{min-height:24vh}
+.pj-write-b p{margin:0 0 1em;font:300 clamp(15px,1.1vw,18px)/1.75 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k2);word-break:keep-all}
+@media (max-width:760px){.pj-write{grid-template-columns:1fr}}
+.pj-head{padding:16vh var(--gut) 6vh}
+.pj-text:empty,.pj-text .lead:empty,.pj-text .body:empty{min-height:0}
+/* 펜은 쓰지 않는다 */
+.pjpens,.ink{display:none!important}
+.rg{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:6px;max-width:1400px;margin:0 auto}
+.rg img,.rg video{display:block;width:100%;height:100%;object-fit:cover}
+.rg .l{grid-column:span 2}
+/* 작업 사진: 큰 사진 하나 + 아래 번호 붙은 작은 사진 줄. 작은 사진에 커서를 대면 커지고, 옆 칸에 설명 */
+.vw{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.vw-big{position:absolute;left:0;right:0;top:8vh;height:56vh;display:grid;grid-template-rows:100%;place-items:center;cursor:pointer}
+.vw-big>*{grid-area:1/1;max-width:min(80vw,1400px);max-height:100%;width:auto;height:auto;object-fit:contain;display:block;opacity:0;scale:.94;transition:opacity .55s ease,scale .8s cubic-bezier(.2,.8,.2,1)}
+.vw-big>.on{opacity:1;scale:1}
+.vw-strip{position:absolute;left:var(--gut);right:var(--gut);top:calc(8vh + 56vh + 5vh);height:13vh;display:flex;gap:4px}
+.vw-th{position:relative;flex:1 1 0;min-width:0;max-width:26vh;height:100%;padding:0;border:0;background:none;cursor:pointer;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1),max-width .6s cubic-bezier(.2,.8,.2,1)}
+.vw-th.on{flex-grow:2.6;max-width:46vh}
+.vw-th img,.vw-th video{width:100%;height:100%;object-fit:cover;display:block;opacity:.45;transition:opacity .4s ease;pointer-events:none}
+.vw-th.on img,.vw-th.on video,.vw-th:hover img{opacity:1}
+.vw-th i,.vw-tot{position:absolute;top:-1.6em;font:200 11px/1 "Pretendard Variable",Pretendard,sans-serif;font-style:normal;color:var(--pg-k);letter-spacing:.02em}
+.vw-th i{left:0}.vw-tot{right:var(--gut);top:calc(8vh + 56vh + 5vh - 1.6em)}
+.vw-th:focus-visible{outline:1px solid var(--pg-k);outline-offset:3px}
+.vw-cap{position:absolute;top:calc(8vh + 56vh + 5vh + 13vh + 14px);left:var(--cx,var(--gut));width:min(400px,38vw);color:var(--pg-k);transition:left .55s cubic-bezier(.2,.8,.2,1)}
+.vw-cap b{display:block;font:300 13px/1.3 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em}
+.vw-cap p{margin:.55em 0 0;font:200 14px/1.6 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k);word-break:keep-all;opacity:.85}
+/* 발표 자료에서 읽어 온 글 */
+.tx{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:3vw;padding:18vh var(--gut)}
+.tx-k{margin:0;padding-top:.6em;font:200 12px/1.5 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k2);letter-spacing:.02em}
+.tx h2{margin:0;font:300 clamp(28px,3.3vw,56px)/1.15 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.045em;max-width:17em;word-break:keep-all}
+.tx p{margin:1.5em 0 0;max-width:46em;font:300 clamp(15px,1.1vw,18px)/1.8 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k2);word-break:keep-all}
+.tx ul{list-style:none;margin:6vh 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:5vh 3vw}
+.tx li b{display:block;font:300 clamp(17px,1.35vw,22px)/1.3 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em}
+.tx li span{display:block;margin-top:.7em;font:300 14.5px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k2);word-break:keep-all}
+html[data-lang="en"] .l-ko,html:not([data-lang="en"]) .l-en{display:none!important}
+@media (max-width:760px){.tx{grid-template-columns:1fr;padding:12vh var(--gut)}.vw-strip{overflow-x:auto}.vw-th{flex:none;width:18vw;max-width:none}.vw-th.on{width:34vw}.vw-cap{left:var(--gut)!important;width:auto;right:var(--gut)}}
+.pj-lg{position:fixed;right:var(--gut);top:24px;z-index:60;display:flex;gap:14px}
+.pj-lg button{padding:4px 0;border:0;background:none;color:var(--pg-k);font:200 12px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.02em;cursor:pointer;opacity:.5}
+.pj-lg button.on,.pj-lg button:hover{opacity:1}
+.pj-cta{padding:12vh var(--gut) 0}
+@media (max-width:760px){.pr{height:72svh}.pr-a{display:none}}
+@media (max-width:760px){.rg{grid-template-columns:1fr}.rg .l{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -132,6 +202,7 @@ html.drawing .ink{pointer-events:auto;touch-action:none}
 <button class="pj-back" type="button" aria-label="Back">←</button>
 <a class="to-next" href="#" aria-label="Next work"><i class="tt-line" aria-hidden="true"><i class="tt-glint"></i></i><small></small><span>→</span></a>
 
+<div class="pj-lg" role="group" aria-label="Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
 <main id="main" class="pj"></main>
 <canvas class="ink" aria-hidden="true"></canvas>
 <div class="pjpens" role="toolbar" aria-label="Pen"></div>
@@ -180,7 +251,7 @@ const WORKS = {
     tag: 'CMF · 02', title: 'KELP <i>CMF</i>',
     sub: '다시마의 색 · 질감 · 투과성으로 자연의 상태를 읽는 제품들',
     meta: [['Role', '글리세린 가죽화 실험 책임 · 제품 제작 총괄 · 사진 촬영 · PPT 제작'], ['Team', 'Materials & Manufacturing · 5인'], ['Material', '다시마 · 글리세린 · 아세톤'], ['Year', '2026']],
-    hero: ['assets/kelp.jpg', '다시마로 만든 화분 커버 두 개'],
+    hero: ['assets/kelp-photo/k06.jpg', '다시마로 만든 화분 커버'],
     lead: 'Nature reads <i>nature.</i>',
     body: ['자연물이 자연물의 상태를 알려준다.',
       '다시마를 글리세린으로 염색하고, 가죽처럼 만들고, 아세톤으로 얇은 시트로 펴 보며 소재의 성질을 실험했다. 그렇게 얻은 물성으로 빛을 보여 주는 화분 커버, 보관 상태를 드러내는 와인 패키징, 결이 비치는 조명 갓을 만들었다. 화면도 센서도 없이, 소재 스스로 반응한다.'],
@@ -207,7 +278,7 @@ const WORKS = {
     tag: 'Web · 03', title: 'Portfolio <i>Web</i>',
     sub: '빛 비친 종이 위로 단어가 쌓이는 포트폴리오 — 이 사이트',
     meta: [['Role', '기획 · 디자인 · 사운드 · 웹 구현 (1인)'], ['Tools', 'Claude Code · Figma · Pretendard · 나눔명조'], ['Output', '25단어 오프닝 · 8가지 테마 · 포스터 · 명함 · Toolbox'], ['Year', '2026']],
-    hero: ['assets/site-intro.png', '첫 화면 — 슬로건과 테마 링'],
+    hero: ['assets/site-first.jpg', '이 웹사이트의 첫 화면'],
     lead: 'My immersion, <i>for you to feel.</i>',
     body: ['포트폴리오 자체를 하나의 작업으로 만들었다.',
       '빛 비친 종이 위로 스물다섯 개의 단어가 한 장씩 쌓이고, 링을 돌려 고른 테마에 따라 화면의 색과 결이 바뀐다. 슬로건은 커서가 지나간 자리가 녹아 한글이 드러나고, 고를 때마다 낮은 소리가 울린다.'],
@@ -225,16 +296,138 @@ const WORKS = {
       { id: 'deck', label: '05 — From the plan', deck: [['assets/ppt/site-02.jpg', '닮고 싶은 방향의 스튜디오 3곳'], ['assets/ppt/site-03.jpg', '나를 설명하는 키워드 3개']] },
     ],
     cta: ['Open this site', 'https://rosa090903-maker.github.io/portfolio-v2/'],
+    next: 'fanning',
+  },
+  'fanning': {
+    tag: 'Product · 04', title: '<i>FANNING</i>',
+    sub: '2056년 우주 올림픽의 새 종목 — 바람으로 공을 옮기는 무중력 스포츠와 그 도구',
+    meta: [['Tools', 'Rhino (모델링) · KeyShot (렌더링)'], ['Team', '3인'], ['Output', 'Orb · Fan · 경기 규칙'], ['Year', '2026']],
+    hero: ['assets/fanning/orb-red.jpg', '빨강 팀 색으로 빛나는 오브 렌더'],
+    lead: 'Every direction, <i>every possibility.</i>',
+    body: ['위도 아래도 없는 곳에서, 공은 떨어지지 않는다.',
+      '패닝(Fanning)은 ‘부채질하다’라는 뜻의 fan 에서 따온, 2056년 IOA 우주 올림픽의 종목이다. 두 팀의 리드가 동시에 공 ‘오브’를 던지면, 스티어러가 팬으로 바람을 일으켜 무중력 경기장 한가운데의 ‘하우스’로 오브를 보낸다. 손으로는 만질 수 없고, 오직 바람으로만 움직인다. 경기에 쓰는 오브와 팬을 Rhino 로 모델링하고 KeyShot 으로 렌더링했다.'],
+    sections: [
+      { id: 'rule', label: '01 — Rule', ppt: { t: 'steps', h: '던지고, 바람으로 조절하고, 하우스에 놓는다', items: ['양 팀 리드가 같은 순간 오브를 던진다', '스티어러 둘이 자기 패닝존 안에서 팬으로 바람을 보낸다', '하우스 중심에 먼저 닿으면 도착 점수 1점', '팀당 오브 네 개 — 하우스 안 오브로 컬링처럼 점수, 8엔드'] } },
+      { id: 'orb', label: '02 — Orb', ppt: { t: 'cards', h: '농구공보다 크고, A4 두 장만큼 가벼운 공 — Ø 300 mm · 10 g', items: [
+        ['1.1 g', 'Rib Frame', '초경량 니켈 마이크로래티스로 내부 골격을 만든다. 겉면의 물결 리브가 작은 바람에도 반응하고, 공 주변의 공기 흐름을 보이게 한다.'],
+        ['0.5 g', 'Structure', '같은 형태의 세 구조물을 실리콘 연결부로 묶는다. 충격에 휘었다가 다시 돌아온다.'],
+        ['2.5 g', 'Lighting', '리브 안쪽과 연결부에 LED 를 넣어, 어느 방향에서든 오브의 위치와 팀 색이 보인다.'],
+      ] } },
+      { id: 'orb-r', label: '03 — Orb renders', pair: [['assets/fanning/orb-white.jpg', '파랑 팀 오브 — 흰 배경'], ['assets/fanning/orb-yellow.jpg', '노랑(반칙) 표시로 빛나는 오브']] },
+      { id: 'fan', label: '04 — Fan', ppt: { t: 'cards', h: '바람을 조절하는 도구 — 1,340 mm · Titanium & Carbon', items: [
+        ['Blade', '타공 날개', '구멍이 휘두를 때의 공기 저항은 줄이고, 바람은 오브 쪽으로 모은다.'],
+        ['Body', '티타늄 · 카본', '성인 키의 4분의 3 길이지만 가볍게 휘두를 수 있고, 빠르게 움직여도 형태를 유지한다.'],
+        ['Shoulder Pad · Foot Plate', '쿠션 · 발판', '어깨에 받쳐 쓸 때의 부담을 줄이고, 발판으로 밀고 버틴다. 팀 색 LED 링으로 멀리서도 팀이 보인다.'],
+      ] } },
+      { id: 'fan-r', label: '05 — Fan renders', pair: [['assets/fanning/fan-white.jpg', '팬 전체 렌더'], ['assets/fanning/blade.jpg', '타공 날개 클로즈업']] },
+      { id: 'grip', label: '06 — Team colors', pair: [['assets/fanning/grip-blue.jpg', '파랑 팀 어깨 패드'], ['assets/fanning/grip-red.jpg', '빨강 팀 어깨 패드']] },
+      { id: 'deck', label: '07 — From the deck', deck: [['assets/ppt/fanning-01.jpg', 'Every Direction, Every Possibility — 2056 올림픽의 모토'], ['assets/ppt/fanning-02.jpg', 'IOA — 우주에 지은 첫 올림픽 경기장'], ['assets/ppt/fanning-03.jpg', '하우스 — 투명 구체 안의 목표 지점'], ['assets/ppt/fanning-04.jpg', '리드 1 · 스티어러 2 — 스타트 존과 패닝 존'], ['assets/ppt/fanning-05.jpg', '하우스 점수 — 컬링처럼 가장 가까운 오브'], ['assets/ppt/fanning-06.jpg', 'Orb — Ø 300 mm · 10 g'], ['assets/ppt/fanning-07.jpg', 'Rib Frame — 니켈 마이크로래티스'], ['assets/ppt/fanning-08.jpg', 'Structure — 실리콘 연결부'], ['assets/ppt/fanning-09.jpg', 'Lighting — 내장 LED'], ['assets/ppt/fanning-10.jpg', 'Colors — 팀 색으로 빛나는 오브'], ['assets/ppt/fanning-11.jpg', 'Fan — 1,340 mm'], ['assets/ppt/fanning-12.jpg', 'Titanium & Carbon'], ['assets/ppt/fanning-13.jpg', 'Blade — 타공 날개'], ['assets/ppt/fanning-14.jpg', 'Body — 가볍고 견고한 몸체'], ['assets/ppt/fanning-15.jpg', 'Shoulder Pad — 어깨 쿠션'], ['assets/ppt/fanning-16.jpg', 'Foot Plate — 밀고 버티는 발판'], ['assets/ppt/fanning-17.jpg', '정해진 방향이 없는 공간에서 모든 방향은 새로운 가능성이 됩니다']] },
+    ],
+    next: 'ongi',
+  },
+  'ongi': {
+    tag: 'Product · 05', title: 'Ongi<i>jongi</i>',
+    sub: '옹기종기 — 구전동화 속 기쁨을 가구로 재해석하다',
+    meta: [['Course', 'PRODUCT DESIGN IV'], ['Team', '3인'], ['Output', '가구 세 시리즈 — 옹기종기 · 주렁주렁 · 오순도순'], ['Year', '2026']],
+    hero: ['assets/ongi-run.jpg', '꽃을 든 아이가 벤치에 앉은 친구에게 달려가는 모습'],
+    lead: '함께하는 과정에서 <i>생겨나는 감정</i>',
+    body: ['크고 작은 것들이 정답게 모여 있는 모양, 옹기종기.',
+      '콩쥐팥쥐의 두꺼비가 막아 준 독, 흥부와 놀부의 함께 타는 박, 견우와 직녀의 서로를 향해 놓인 다리. 그 안에 크고 작은 사람들이 옹기종기 모여 이야기 속 인물이 되고, 서로의 존재와 움직임에 반응하며 저마다의 기쁨을 발견한다.'],
+    sections: [
+      { id: 'series', label: '01 — Series', ppt: { t: 'cards', h: '세 편의 구전동화, 세 개의 가구', items: [
+        ['01 · 콩쥐팥쥐', 'OngiJongi 옹기종기', '크기가 다른 독 세 개가 모인 의자. 가장 큰 독에는 아이가 쏙 들어갈 수 있고, 어른은 기대어 앉는다. 아이는 숨고 어른은 찾는다 — 틈 사이로 얼굴을 내밀면 웃음이 터진다.'],
+        ['02 · 흥부와 놀부', 'JurungJurung 주렁주렁', '둘로 갈라진 박은 각각 한 아이의 자리가 된다. 마주 앉은 두 아이가 서로의 움직임에 반응하며 슬근슬근 흔들고 빙글빙글 돈다.'],
+        ['03 · 견우와 직녀', 'OsunDosun 오순도순', '양 끝에 앉은 두 아이가 몸을 움직이면 원기둥이 굴러가며 한 칸씩 가까워진다. 오작교를 건너듯, 벤치 한가운데에서 만난다.'],
+      ] } },
+      { id: 's1', label: '02 — OngiJongi', pair: [['assets/ppt/ongi-07.jpg', '독 의자 — 디테일'], ['assets/ppt/ongi-08.jpg', '아이는 숨고 어른은 찾는다']] },
+      { id: 's2', label: '03 — JurungJurung', pair: [['assets/ppt/ongi-10.jpg', '박 흔들의자 — 디테일'], ['assets/ppt/ongi-11.jpg', '함께하면 더 즐겁다']] },
+      { id: 's3', label: '04 — OsunDosun', pair: [['assets/ppt/ongi-13.jpg', '굴러가는 원기둥 벤치'], ['assets/ppt/ongi-14.jpg', '가까워지는 순간의 설렘']] },
+      { id: 'deck', label: '05 — From the deck', deck: [['assets/ppt/ongi-01.jpg', 'Ongi jongi'], ['assets/ppt/ongi-02.jpg', '함께하는 과정에서 생겨나는 감정'], ['assets/ppt/ongi-03.jpg', '구전동화 — 콩쥐팥쥐 · 흥부놀부 · 견우와 직녀'], ['assets/ppt/ongi-04.jpg', '옹기종기 — 크고 작은 것들이 정답게 모여 있는 모양'], ['assets/ppt/ongi-05.jpg', 'Series 01 · 02 · 03'], ['assets/ppt/ongi-06.jpg', 'Series 01 OngiJongi — 아이디어 전개'], ['assets/ppt/ongi-07.jpg', 'OngiJongi — 디테일'], ['assets/ppt/ongi-08.jpg', 'OngiJongi — 숨고 찾기'], ['assets/ppt/ongi-09.jpg', 'Series 02 JurungJurung — 아이디어 전개'], ['assets/ppt/ongi-10.jpg', 'JurungJurung — 디테일'], ['assets/ppt/ongi-11.jpg', 'JurungJurung — 함께 타는 박'], ['assets/ppt/ongi-12.jpg', 'Series 03 OsunDosun — 아이디어 전개'], ['assets/ppt/ongi-13.jpg', 'OsunDosun — 원기둥 롤'], ['assets/ppt/ongi-14.jpg', 'OsunDosun — 가까워지는 벤치']] },
+    ],
+    next: 'imago',
+  },
+  'imago': {
+    tag: 'Graphic · 06', title: '<i>IMAGO</i>',
+    sub: '국민대학교 공업디자인학과 전시 IMAGO — 인스타그램 피드',
+    meta: [['For', '국민대학교 공업디자인학과 · @kmuidofficial'], ['Exhibition', 'INDUSTRIAL DESIGN EXHIBITION IMAGO · 12.17 – 12.22'], ['Output', '인스타그램 피드 11장'], ['Year', '2026']],
+    hero: ['assets/imago/poster.jpg', 'IMAGO 전시 포스터'],
+    lead: 'One image, <i>eleven colours.</i>',
+    body: ['하나의 이미지를 거울처럼 펼치고, 색을 바꿔 열한 장의 피드를 만들었다.',
+      'INDUSTRIAL DESIGN EXHIBITION · IMAGO. 같은 구성 위에 노랑, 보라, 라임, 남색, 분홍, 먹색, 초록, 빨강을 입혀 피드가 이어질 때마다 다른 얼굴이 보이게 했다. 실제 피드는 학과 인스타그램 @kmuidofficial 에서 볼 수 있다.'],
+    sections: [
+      { id: 'feed', label: '01 — Feed', grid: [['assets/imago/feed-01.jpg', 'IMAGO 피드 01'], ['assets/imago/feed-02.jpg', 'IMAGO 피드 02'], ['assets/imago/feed-03.jpg', 'IMAGO 피드 03'], ['assets/imago/feed-04.jpg', 'IMAGO 피드 04'], ['assets/imago/feed-05.jpg', 'IMAGO 피드 05'], ['assets/imago/feed-06.jpg', 'IMAGO 피드 06'], ['assets/imago/feed-07.jpg', 'IMAGO 피드 07'], ['assets/imago/feed-08.jpg', 'IMAGO 피드 08'], ['assets/imago/feed-09.jpg', 'IMAGO 피드 09'], ['assets/imago/feed-10.jpg', 'IMAGO 피드 10'], ['assets/imago/feed-11.jpg', 'IMAGO 피드 11']] },
+    ],
+    cta: ['See on Instagram', 'https://www.instagram.com/kmuidofficial/'],
     next: 'morph-lab',
   },
 };
-const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>' };
+/* 직접 채우는 글: 각 칸의 p 에 문단을 넣으면 그대로 나온다 (비어 있으면 자리만) */
+const WRITE = {
+  'kelp-cmf': [
+    { h: '의의', p: [] },
+    { h: '만드는 방법', p: [] },
+    { h: '재료와 색', p: [] },
+    { h: '실험과 결과', p: [] },
+  ],
+};
+const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>', 'fanning': '<i>FANNING</i>', 'ongi': 'Ongi<i>jongi</i>', 'imago': '<i>IMAGO</i>' };
 const ASK = new URLSearchParams(location.search).get('p');
 const ID = WORKS[ASK] ? ASK : 'morph-lab';
 if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없어서 morph lab. 을 먼저 보여 드려요.', [{ t: '전체 작업', href: 'index.html#work' }], 7000);
 
 (() => {
   const w = WORKS[ID];
+  /* 프로젝트 색: 배경 · 글자 */
+  const COL = {
+    'kelp-cmf': ['#f6f6f4', '#161616', '#6d6d6d'],   // 흰 배경 사진에 맞춰
+    'morph-lab': ['#0b0b0b', '#ece9e2', 'rgba(236,233,226,.6)'],
+    'fanning': ['#05070b', '#dfe8f2', 'rgba(223,232,242,.6)'],
+    'ongi': ['#f0efec', '#2a2620', '#77706a'],
+    'imago': ['#eef2f6', '#8f1119', '#5c6b7a'],
+    'portfolio-v2': ['#9c9d9a', '#121212', '#3c3c3c'],
+  }[ID];
+  if (COL) {
+    const st = document.documentElement.style, [bg, k, k2] = COL;
+    [['--pg-base', bg], ['--pg-bg', bg], ['--pg-k', k], ['--pg-k2', k2], ['--pg-acc', k], ['--pg-line', 'transparent'], ['--pg-chip', 'transparent']].forEach(([n, v]) => st.setProperty(n, v, 'important'));
+    st.setProperty('background', bg, 'important');
+  }
+  /* 알고리즘 3 · 사진에서 색을 뽑아 페이지 색으로 (k-means 색 군집)
+     첫 사진을 48px 로 줄여 픽셀 색을 5 무리로 나누고, 가장 큰 무리를 배경으로 삼는다.
+     글자는 배경 밝기에 따라 검정 / 흰색 쪽, 보조 글자는 그 둘을 섞은 색. */
+  (() => {
+    const im = new Image(); im.src = w.hero[0];
+    im.onload = () => { try {
+      const gw = 48, gh = Math.max(8, Math.round(48 * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = gw; c.height = gh;
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, gw, gh);
+      const d = g.getImageData(0, 0, gw, gh).data, P = [];
+      for (let i = 0; i < d.length; i += 4) P.push([d[i], d[i + 1], d[i + 2]]);
+      const lum = q => .299 * q[0] + .587 * q[1] + .114 * q[2], K = 5;
+      const sorted = [...P].sort((a, b) => lum(a) - lum(b));
+      let C = Array.from({ length: K }, (_, k) => [...sorted[Math.floor((k + .5) / K * sorted.length)]]), A = new Array(P.length).fill(0);
+      for (let it = 0; it < 10; it++) {
+        P.forEach((q, i) => { let bd = 1e9; C.forEach((m, k) => { const dd = (q[0] - m[0]) ** 2 + (q[1] - m[1]) ** 2 + (q[2] - m[2]) ** 2; if (dd < bd) { bd = dd; A[i] = k; } }); });
+        const s = C.map(() => [0, 0, 0, 0]); P.forEach((q, i) => { const t = s[A[i]]; t[0] += q[0]; t[1] += q[1]; t[2] += q[2]; t[3]++; });
+        C = s.map((t, k) => t[3] ? [t[0] / t[3], t[1] / t[3], t[2] / t[3]] : C[k]);
+      }
+      const n = C.map((_, k) => A.filter(a => a === k).length), bg = C[n.indexOf(Math.max(...n))];
+      const light = lum(bg) > 140, ink = light ? [20, 20, 20] : [242, 242, 240], mix = (a, b, t) => a.map((v, i) => Math.round(v * (1 - t) + b[i] * t));
+      const hex = q => '#' + q.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+      const st = document.documentElement.style, B = hex(bg.map(v => Math.round(v))), k2 = hex(mix(ink, bg, .45));
+      st.setProperty('transition', 'background-color .9s ease');
+      [['--pg-base', B], ['--pg-bg', B], ['--pg-k', hex(ink)], ['--pg-k2', k2], ['--pg-acc', hex(ink)]].forEach(([nm, v]) => st.setProperty(nm, v, 'important'));
+      st.setProperty('background', B, 'important');
+    } catch (e) { /* 읽을 수 없는 사진이면 정해 둔 색 그대로 */ } };
+  })();
+  /* 발표 자료가 있는 작업: 슬라이드를 비핸스처럼 세로로 늘어놓는다 (다른 블록은 빼고) */
+  /* FANNING: KeyShot 렌더와 경기 영상 (가로는 한 줄 가득, 세로는 두 장씩) */
+  if (ID === 'fanning') {
+    w.sections = [{ id: 'renders', label: 'Renders', rgrid: [["assets/fanning/action1.jpg","l"],["assets/fanning/action2.jpg","l"],["assets/fanning/r/r01.jpg","l"],["assets/fanning/r/r02.jpg","l"],["assets/fanning/r/r03.jpg","l"],["assets/fanning/r/r04.jpg","l"],["assets/fanning/r/r05.jpg","l"],["assets/fanning/r/r06.jpg","l"],["assets/fanning/r/r07.jpg","l"],["assets/fanning/r/r08.jpg","l"],["assets/fanning/r/r09.jpg","l"],["assets/fanning/r/r10.jpg","l"],["assets/fanning/r/r11.jpg","l"],["assets/fanning/r/r12.jpg","l"],["assets/fanning/r/r13.jpg","l"],["assets/fanning/r/r14.jpg","l"],["assets/fanning/r/r15.jpg","l"],["assets/fanning/r/r16.jpg","l"],["assets/fanning/r/r17.jpg","l"],["assets/fanning/r/r18.jpg","p"],["assets/fanning/r/r19.jpg","l"],["assets/fanning/r/r20.jpg","l"],["assets/fanning/r/r21.jpg","l"],["assets/fanning/r/r22.jpg","p"],["assets/fanning/r/r23.jpg","l"],["assets/fanning/r/r24.jpg","p"],["assets/fanning/r/r25.jpg","l"],["assets/fanning/r/r26.jpg","l"],["assets/fanning/r/r27.jpg","l"],["assets/fanning/r/r28.jpg","p"],["assets/fanning/r/r29.jpg","l"],["assets/fanning/r/r30.jpg","p"],["assets/fanning/r/r32.jpg","l"],["assets/fanning/r/r33.jpg","l"],["assets/fanning/r/r34.jpg","l"],["assets/fanning/r/r35.jpg","l"],["assets/fanning/r/r36.jpg","l"],["assets/fanning/r/r37.jpg","l"],["assets/fanning/r/r38.jpg","l"],["assets/fanning/r/r39.jpg","l"],["assets/video/fanning-orb.mp4","l"],["assets/fanning/r/r41.jpg","l"],["assets/fanning/r/r44.jpg","l"],["assets/fanning/r/r45.jpg","l"],["assets/fanning/r/r46.jpg","l"],["assets/fanning/r/r47.jpg","l"],["assets/fanning/r/r48.jpg","l"]] }];
+    w.hero = ['assets/fanning/opening.jpg', '팬과 오브가 빛 잔상을 남기며 지나가는 장면'];
+  }
+  if (ID === 'morph-lab') w.heroVideo = 'assets/video/morph-experiment.mp4';
+  if (w.sections.some(s => s.deck)) w.sections = w.sections.filter(s => s.deck || s.modes).sort((a, b) => (b.deck ? 1 : 0) - (a.deck ? 1 : 0));
+  if (ID === 'kelp-cmf') w.sections.unshift({ id: 'photos', label: 'Photos', rgrid: [["assets/kelp-photo/k01.jpg","l"],["assets/kelp-photo/k02.jpg","p"],["assets/kelp-photo/k03.jpg","p"],["assets/kelp-photo/k04.jpg","l"],["assets/kelp-photo/k05.jpg","p"],["assets/kelp-photo/k06.jpg","p"],["assets/kelp-photo/k07.jpg","l"],["assets/kelp-photo/k08.jpg","p"],["assets/kelp-photo/k09.jpg","p"],["assets/kelp-photo/k10.jpg","l"],["assets/kelp-photo/k11.jpg","p"],["assets/kelp-photo/k12.jpg","p"],["assets/kelp-photo/k13.jpg","l"],["assets/kelp-photo/k22.jpg","p"],["assets/kelp-photo/k23.jpg","p"],["assets/kelp-photo/k24.jpg","l"]] });   // 세컨드스튜디오 촬영 사진 (고화질)
+  if (ID === 'kelp-cmf') w.hero = ['assets/kelp-photo/k01.jpg', '다시마 시트 여러 장'];   // 첫 장면: 네모난 시트들
   document.title = w.title.replace(/<[^>]+>/g, '') + ' — KIM YEWON';
   const ppt = b => {
     if (b.t === 'quote') return `<div class="quote" data-rv><div><blockquote><small>${b.small || ''}</small>${b.q}</blockquote><p>${b.p}</p>${b.flow ? `<p class="flow">${b.flow.map((f, i) => f === '→' ? '<i>→</i>' : `<span class="${i === Math.floor(b.flow.length / 2) && b.flow.length === 3 ? 'k' : ''}">${f}</span>`).join(b.flow.length === 3 ? '<i>→</i>' : '')}</p>` : ''}</div>${b.img ? `<figure><img src="${b.img[0]}" alt="${b.img[1]}" loading="lazy" class="zoom"></figure>` : ''}</div>`;
@@ -248,22 +441,30 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
     if (s.modes) inner = `<ul class="modes">${s.modes.map(([f, n]) => `<li data-rv><img src="assets/${f}.jpg" alt="" loading="lazy"><span>${n}</span></li>`).join('')}</ul>`;
     if (s.img) inner = `<figure data-rv><img src="${s.img[0]}" alt="${s.img[1]}" loading="lazy" class="zoom"></figure><p class="cap">${s.cap || ''}</p>`;
     if (s.pair) inner = `<div class="pair">${s.pair.map(([src, c]) => `<figure data-rv><img src="${src}" alt="${c}" loading="lazy" class="zoom"><figcaption>${c}</figcaption></figure>`).join('')}</div>`;
-    if (s.deck) inner = `<div class="deck" data-lenis-prevent>${s.deck.map(([src, c], i) => `<figure><img src="${src}" alt="${c}" loading="lazy" class="zoom"><figcaption class="deck-n"><span>${c}</span><span>${String(i + 1).padStart(2, '0')} / ${String(s.deck.length).padStart(2, '0')}</span></figcaption></figure>`).join('')}</div>`;
-    return `<section class="pj-sec" id="${s.id}"><p class="mono">${s.label}</p>${inner}</section>`;
+    if (s.grid) inner = `<div class="pair g3">${s.grid.map(([src, c]) => `<figure data-rv><img src="${src}" alt="${c}" loading="lazy" class="zoom"></figure>`).join('')}</div>`;
+    if (s.rgrid) inner = `<div class="rg">${s.rgrid.map(([src, o]) => /\.mp4$/.test(src) ? `<video class="${o}" src="${src}" muted loop autoplay playsinline aria-label="FANNING 경기 영상"></video>` : `<img class="${o}" src="${src}" alt="FANNING 렌더" loading="lazy">`).join('')}</div>`;
+    if (s.deck) inner = `<div class="bh">${s.deck.map(([src, c]) => /\.mp4$/.test(src) ? `<video src="${src}" muted loop autoplay playsinline aria-label="${c}"></video>` : `<img src="${src}" alt="${c}" loading="lazy">`).join('')}</div>`;
+    return `<section class="pj-sec${s.deck || s.rgrid ? ' bh-sec' : ''}" id="${s.id}"><p class="mono">${s.label}</p>${inner}</section>`;
   };
+  /* 블록 그리기: 글 (한국어 · 영어 둘 다 넣고 CSS 로 하나만) / 큰 사진 + 작은 사진 줄 */
+  const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const both = (o, f) => ['ko', 'en'].map(l => `<div class="l-${l}" lang="${l}">${f(o[l] || o.ko)}</div>`).join('');
+  const at = x => 'assets/' + x + (/\.\w+$/.test(x) ? '' : '.jpg');
+  const media = (x, cls, lazy) => /\.mp4$/.test(x) ? `<video class="${cls}" src="${at(x)}" muted loop autoplay playsinline></video>` : `<img class="${cls}" src="${at(x)}" alt="" ${lazy ? 'loading="lazy"' : ''} draggable="false">`;
+  function block(b, i) {
+    if (b.t) return `<section class="tx">${both(b.t, o => `<p class="tx-k">${o.k || ''}</p>`)}<div>${both(b.t, o => `<h2>${o.h || ''}</h2>${(o.p || []).map(x => `<p>${x}</p>`).join('')}${o.li ? `<ul>${o.li.map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}`)}</div></section>`;
+    const n = b.items.length, cap = x => (CAP[x] || b.d || {});
+    return `<section class="vw" data-g="${i}"><div class="vw-big">${media(b.items[0], 'on', i > 2)}</div>
+      <div class="vw-strip">${b.items.map((x, k) => `<button class="vw-th${k ? '' : ' on'}" type="button" data-src="${x}" data-cko="${esc(cap(x).ko || '')}" data-cen="${esc(cap(x).en || '')}" aria-label="${k + 1} / ${n}"><i>${k + 1}</i>${media(x, '', true)}</button>`).join('')}</div>
+      <span class="vw-tot">/${n}</span>
+      <div class="vw-cap" aria-live="polite"><b><span class="l-ko">${b.g.ko}</span><span class="l-en">${b.g.en}</span></b><p></p></div></section>`;
+  }
   document.getElementById('main').innerHTML = `
-    <header class="pj-head">
-      <span class="tag" data-rv>${w.tag}</span>
-      <h1 class="pj-title" data-rv>${w.title}</h1>
-      <p class="pj-sub" data-rv>${w.sub}</p>
-      <dl class="pj-meta" data-rv>${w.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    </header>
-    <figure class="pj-wide" data-rv><img src="${w.hero[0]}" alt="${w.hero[1]}"></figure>
-    <div class="pj-text"><h2 class="lead" data-rv>${w.lead}</h2><div class="body" data-rv>${w.body.map(p => `<p>${p}</p>`).join('')}</div></div>
-    ${w.sections.map(sec).join('')}
-    ${w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
+    <section class="pj-hero"><div class="pj-hero-in">${w.heroVideo ? `<video src="${w.heroVideo}" poster="${w.hero[0]}" muted loop autoplay playsinline aria-label="${w.hero[1]}"></video>` : `<img src="${w.hero[0]}" alt="${w.hero[1]}">`}<h1 class="pj-hero-t">${w.title.replace(/<[^>]+>/g, '')}</h1></div></section>
+    ${(PAGES[ID] || []).map(block).join('')}
+    ${false && w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     ${w.cta ? `<p class="pj-cta"><a class="pill lg" href="${w.cta[1]}" target="_blank" rel="noopener">${w.cta[0]} <span>↗</span></a></p>` : ''}
-    <a class="pj-next" href="project.html?p=${w.next}"><span class="mono">Next work</span><b>${NAMES[w.next]}</b></a>`;
+    <a class="pj-next" href="project.html?p=${w.next}"><span class="mono" data-ko="다음 작업" data-en="Next work"></span><b>${NAMES[w.next]}</b></a>`;
   const nx = document.querySelector('.to-next'); nx.href = 'project.html?p=' + w.next; nx.querySelector('small').innerHTML = NAMES[w.next].replace(/<[^>]+>/g, '');
 })();
 </script>
@@ -278,6 +479,34 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   $('.pj-back').addEventListener('click', () => leave(history.length > 1 && document.referrer.includes('index.html') ? document.referrer : 'index.html#work'));
   $$('.to-next,.pj-next').forEach(a => a.addEventListener('click', e => { e.preventDefault(); leave(a.href); }));
   addEventListener('pageshow', () => root.classList.remove('out'));
+  /* 한국어 / English */
+  const lang = () => { const l = window.KYLang ? KYLang.get() : 'ko'; $$('[data-ko]').forEach(e => { e.textContent = e.dataset[l]; }); $$('.pj-lg button').forEach(b => b.classList.toggle('on', b.dataset.l === l)); };
+  $$('.pj-lg button').forEach(b => b.addEventListener('click', () => window.KYLang && KYLang.set(b.dataset.l)));
+  addEventListener('langchange', lang); lang();
+  /* 큰 사진 + 작은 사진 줄: 커서를 댄 사진이 커지고, 옆 칸에 그 사진의 설명 */
+  $$('.vw').forEach(v => {
+    const big = v.querySelector('.vw-big'), ths = [...v.querySelectorAll('.vw-th')], cap = v.querySelector('.vw-cap'), cp = cap.querySelector('p');
+    let at = 0;
+    const text = () => { const t = ths[at], l = window.KYLang ? KYLang.get() : 'ko'; cp.textContent = t.dataset[l === "en" ? "cen" : "cko"] || t.dataset.cko || ''; };
+    const place = () => { const t = ths[at], r = t.getBoundingClientRect(), vr = v.getBoundingClientRect(), w = cap.offsetWidth; v.style.setProperty('--cx', Math.max(16, Math.min(vr.width - w - 16, r.left - vr.left)) + 'px'); };
+    function pick(k) {
+      if (k === at) return; at = k;
+      ths.forEach((t, j) => t.classList.toggle('on', j === k));
+      const src = ths[k].dataset.src, old = big.querySelector('.on');
+      const m = /\.mp4$/.test(src) ? Object.assign(document.createElement('video'), { muted: true, loop: true, autoplay: true, playsInline: true }) : new Image();
+      m.src = 'assets/' + src + (/\.\w+$/.test(src) ? '' : '.jpg'); m.draggable = false; big.appendChild(m);
+      const show = () => requestAnimationFrame(() => { m.classList.add('on'); if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 700); } });
+      if (m.tagName === 'IMG' && !m.complete) m.onload = m.onerror = show; else show();
+      text(); setTimeout(place, 20); setTimeout(place, 650);
+    }
+    ths.forEach((t, k) => { t.addEventListener('mouseenter', () => pick(k)); t.addEventListener('focus', () => pick(k)); t.addEventListener('click', () => pick(k)); });
+    big.addEventListener('click', () => { const k = (at + 1) % ths.length; at = -1; pick(k); });
+    addEventListener('langchange', text); addEventListener('resize', place);
+    text(); place(); setTimeout(place, 700);
+  });
+  /* 스크롤하면 사진 위로 제목이 떠오른다 */
+  const ht = () => root.style.setProperty('--ht', Math.min(1, Math.max(0, (scrollY - innerHeight * .08) / (innerHeight * .4))).toFixed(3));
+  addEventListener('scroll', ht, { passive: true }); ht();
   addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('.lbx').classList.contains('on')) $('.lbx').classList.remove('on'); else if (pen) setPen(null); } });
 
   /* 슬라이드 · 사진 크게 보기 */
@@ -295,6 +524,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   const tray = $('.pjpens');
   tray.innerHTML = `<span class="lab">Pen</span>${COLORS.map((c, i) => `<button type="button" class="pen" data-i="${i}" style="--c:${c}" aria-label="Pen ${c}"></button>`).join('')}<i class="sep"></i><button type="button" class="t hand sel">Hand</button><button type="button" class="t undo">Undo</button><button type="button" class="t clear">Clear</button>`;
   function size() {
+    if (!strokes.length && !pen) { if (cv.width !== 1) { cv.width = cv.height = 1; cv.style.width = cv.style.height = '1px'; } return; }   // 그린 게 없으면 큰 캔버스를 만들지 않는다 (렉 방지)
     const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight;
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     const cw = Math.round(W * DPR), ch = Math.round(Math.min(H * DPR, 32000));
@@ -315,7 +545,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   const dot = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><circle cx='11' cy='11' r='7' fill='${c}' stroke='#fff' stroke-width='2'/><circle cx='11' cy='11' r='8.5' fill='none' stroke='#000' stroke-opacity='.3'/></svg>`)}") 11 11, crosshair`;
   function setPen(i) {
     pen = i == null ? null : { c: COLORS[i], i };
-    root.classList.toggle('drawing', !!pen); cv.style.cursor = pen ? dot(pen.c) : '';
+    root.classList.toggle('drawing', !!pen); size(); cv.style.cursor = pen ? dot(pen.c) : '';
     $$('.pjpens .pen').forEach(b => b.classList.toggle('sel', !!pen && +b.dataset.i === i));
     tray.querySelector('.hand').classList.toggle('sel', !pen);
   }
