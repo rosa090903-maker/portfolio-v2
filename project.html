@@ -356,11 +356,13 @@ html:not(.x) .pj-hero-t.big-on,html:not(.x) .tx.ed .ed-q.big-on,html:not(.x) .tx
 .pj-tools li:hover>button::after,.pj-tools li.on>button::after,.pj-tools li>button:focus-visible::after{clip-path:inset(0 0 0 0)}
 .pj-tools ul:hover li>button{opacity:1}
 .pj-home{display:inline-block;margin:14vh var(--gut) 12vh;color:var(--pg-k);text-decoration:none;font:200 clamp(15px,1.2vw,19px)/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em;transition:opacity .3s}.pj-home:hover{opacity:.55}
+/* 뒤로 가기: 어떤 사진 위에서도 보이게 */
+html:not(.x) .pj-back{z-index:960!important;top:calc(clamp(16px,3.4vh,34px) - 4px)!important;color:#fff!important;font:300 15px/1 "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.01em;filter:drop-shadow(0 0 1px rgba(0,0,0,.8)) drop-shadow(0 0 8px rgba(0,0,0,.35))}
 </style>
 </head>
 <body>
 <noscript><p style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;margin:0;padding:24px;text-align:center;background:#f4f5f7;color:#151212;font:500 15px/1.7 system-ui,sans-serif">이 포트폴리오는 JavaScript 로 움직여요.<br>브라우저 설정에서 JavaScript 를 켠 뒤 새로고침해 주세요.</p></noscript>
-<button class="pj-back" type="button" aria-label="Back">←</button>
+<button class="pj-back" type="button" aria-label="Back">← <span class="l-ko">뒤로</span><span class="l-en">Back</span></button>
 
 <div class="pj-lg" role="group" aria-label="Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
 <main id="main" class="pj"></main>
@@ -518,6 +520,14 @@ const WORKS = {
       { id: 'feed', label: '01 — Poster', grid: [['assets/imago/poster.jpg', 'IMAGO 포스터 흰색'], ['assets/imago/poster-black.jpg', 'IMAGO 포스터 검정']] },
     ],
     cta: ['인스타그램 바로가기 @kmuidofficial', 'https://www.instagram.com/kmuidofficial/', 'Instagram @kmuidofficial'],
+    next: 'gilbeot',
+  },
+  'gilbeot': {
+    tag: 'Universal · 07', title: 'Gil<i>beot</i>',
+    sub: '길벗 — 시각장애인의 자율적 버스 이용을 위한 통합 안내 시스템',
+    meta: [['Team', '4인'], ['Output', '동행 정류장 · 동행 태그 · 동행 패스 · 동행 길찾기'], ['Year', '2025']],
+    hero: ['assets/gilbeot/stop-render.jpg', '동행 정류장 렌더'],
+    lead: '', body: [], sections: [],
     next: 'morph-lab',
   },
 };
@@ -530,7 +540,7 @@ const WRITE = {
     { h: '실험과 결과', p: [] },
   ],
 };
-const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>', 'fanning': '<i>FANNING</i>', 'ongi': 'Ongi<i>jongi</i>', 'imago': '<i>IMAGO</i>' };
+const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>', 'fanning': '<i>FANNING</i>', 'ongi': 'Ongi<i>jongi</i>', 'imago': '<i>IMAGO</i>', 'gilbeot': 'Gil<i>beot</i>' };
 const ASK = new URLSearchParams(location.search).get('p');
 const ID = WORKS[ASK] ? ASK : 'morph-lab';
 document.documentElement.dataset.pj = ID;
@@ -545,6 +555,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
     'fanning': ['#05070b', '#dfe8f2', 'rgba(223,232,242,.6)'],
     'ongi': ['#f0efec', '#2a2620', '#77706a'],
     'imago': ['#eef2f6', '#8f1119', '#5c6b7a'],
+    'gilbeot': ['#eef1f3', '#1d1d1b', '#5d6870'],
     'portfolio-v2': ['#9c9d9a', '#121212', '#3c3c3c'],
   }[ID];
   if (COL) {
@@ -652,7 +663,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
     ${PG.slice(PG[0] && PG[0].t ? 1 : 0).map((x, k) => block(x, k + (PG[0] && PG[0].t ? 1 : 0))).join('')}
     ${false && w.ai ? `<section class="pj-ai" data-rv><h3 class="pj-ai-h">AI — 어떻게 썼나</h3>${w.ai.map(p => `<p>${p}</p>`).join('')}</section>` : ''}
     ${w.cta ? `<a class="pj-go" href="${w.cta[1]}" target="_blank" rel="noopener"><span class="l-ko">${w.cta[0]}</span><span class="l-en">${w.cta[2] || w.cta[0]}</span><i>↗</i></a>` : ''}
-    ${toolsHtml()}
+
     <a class="pj-home" href="index.html"><span class="l-ko">처음으로</span><span class="l-en">Back to start</span> ↑</a>`;
 })();
 </script>
@@ -665,7 +676,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   const addDot = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null; while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) last = tw.currentNode; if (last && !/[.?!。]\s*$/.test(last.nodeValue)) last.nodeValue = last.nodeValue.replace(/\s*$/, '.'); };
   $$('.pj-hero-t, .tx.ed .ed-h, .pj-next b, .md-h b, .pj-tools li>button').forEach(el => { const parts = el.querySelectorAll('.l-ko, .l-en'); parts.length ? parts.forEach(addDot) : addDot(el); });
   /* 형광펜: 커서가 글을 읽듯 지나가면 근처 단어가 작업 색으로 칠해진다 (마우스가 있는 화면에서만) */
-  const HL = { 'kelp-cmf': '#b6ff5e', ongi: '#ffe14a', fanning: '#93dcff', 'morph-lab': '#ff9ccd', imago: '#ff3d3d' }[ID];
+  const HL = { 'kelp-cmf': '#b6ff5e', ongi: '#ffe14a', fanning: '#93dcff', 'morph-lab': '#ff9ccd', imago: '#ff3d3d', gilbeot: '#ffe600' }[ID];
   if (HL) root.style.setProperty('--hl', HL);
   /* 큰 글씨: 마우스는 커서를 대면, 휴대폰은 화면 가운데를 지날 때 작업 색으로 바뀐다 */
   const BIG = '.pj-hero-t, .tx.ed .ed-q, .tx.ed .ed-h span, .md-h b';

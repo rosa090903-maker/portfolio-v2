@@ -47,6 +47,7 @@ html:not([data-lang="en"]) .kbc-one>small{letter-spacing:-.03em}
 .kc-job{grid-column:2;grid-row:2;align-self:center}
 .kc-ct{grid-column:1/-1;grid-row:3;justify-self:end;display:grid;grid-template-columns:auto auto;column-gap:16cqw}
 .kc-ct dt{text-align:left}.kc-ct dd{margin:0;text-align:right}
+html:not([data-lang="en"]) .kc-n{letter-spacing:-.04em}html:not([data-lang="en"]) .kc-tr,html:not([data-lang="en"]) .kc-job{letter-spacing:-.02em}
 .kc-ct a{color:inherit;text-decoration:none}.kc-ct a:hover{opacity:.55}
 .kbc-sg{display:block;width:36cqw;aspect-ratio:1412/368;margin:0 0 -.2em -.4em;background:url(assets/sign.png) left bottom/contain no-repeat}
 .kbc.ink-d .kbc-sg{filter:brightness(0);opacity:.92}
@@ -126,10 +127,10 @@ html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,h
     const why = !top.length
       ? (l === 'en' ? 'You have not opened a project yet, so this is my plain card. Look around, and it will change with what you see.' : '아직 열어 본 작업이 없어서 기본 명함이에요. 작업을 둘러보면, 본 작업에 맞춰 명함이 바뀌어요.')
       : (l === 'en' ? `The role on this card follows the work you looked at most: ${names.join(', ')}.` : `명함의 직종은 오래 본 작업 ${names.join(', ')}에 맞춰 적혀요.`);
-    const arena = M.me.arena, jobEn = (w0 ? w0.job.en : 'Designer').toUpperCase();
+    const arena = M.me.arena, jobEn = l === 'en' ? (w0 ? w0.job.en : 'Designer').toUpperCase() : (w0 ? w0.job.ko : '디자이너'), cName = l === 'en' ? M.me.name : '김예원', cSchool = l === 'en' ? ['KOOKMIN UNIV.', 'INDUSTRIAL DESIGN'] : ['국민대학교', '공업디자인학과'];
     wrap.innerHTML = `<div class="kbc-two">
       <div class="kbc-one"><div class="kbc kc-a"><i class="kc-mk" aria-hidden="true"></i><i class="kc-sg" role="img" aria-label="${M.me.name}"></i></div>
-        <div class="kbc kc-b"><b class="kc-n">${M.me.name}</b><p class="kc-tr">KOOKMIN UNIV.<br>INDUSTRIAL DESIGN</p><p class="kc-job">${jobEn}</p>
+        <div class="kbc kc-b"><b class="kc-n">${cName}</b><p class="kc-tr">${cSchool.join('<br>')}</p><p class="kc-job">${jobEn}</p>
           <dl class="kc-ct"><dt>w:</dt><dd><a href="${SITE}" target="_blank" rel="noopener">${SITE.replace(/^https?:\/\//, '')}</a></dd><dt>m:</dt><dd><a href="mailto:${M.me.mail}">${M.me.mail}</a></dd><dt>ig:</dt><dd><a href="https://www.instagram.com/${M.me.insta}/" target="_blank" rel="noopener">@${M.me.insta}</a></dd>${arena ? `<dt>a:</dt><dd><a href="${arena}" target="_blank" rel="noopener">are.na/yewon-kim</a></dd>` : ''}</dl></div>
         <div class="kbc-qrbox" aria-hidden="true"></div>
         <div class="kbc-info">
@@ -142,7 +143,7 @@ html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,h
           <button type="button" class="kbc-x">${l === 'en' ? 'Keep looking' : '다시 둘러보기'}</button>
         </div></div></div>`;
     wrap.querySelector('.kbc-x').addEventListener('click', close);
-    last = { cols, at, ink, job, words, l, arena, jobEn };
+    last = { cols, at, ink, job, words, l, arena, jobEn, cName, cSchool };
     wrap.classList.remove('qr');
     const qb = wrap.querySelector('.kbc-q');
     qb.addEventListener('click', () => withQR(() => {
@@ -194,9 +195,9 @@ html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,h
     /* 뒷면: 정보 */
     const bx = X + 7.5 * u, by = Y + CH + GAP + 7 * u, rx = X + CW - 7.5 * u, bb = Y + CH * 2 + GAP - 6.5 * u;
     g.fillStyle = '#161616'; g.textBaseline = 'top';
-    g.font = `700 ${5.6 * u}px ${F2}`; g.textAlign = 'left'; g.fillText(M.me.name, bx, by);
+    g.font = `700 ${5.6 * u}px ${F2}`; g.textAlign = 'left'; g.fillText(last.cName, bx, by);
     const sm = 2.15 * u, lh = sm * 1.25; g.font = `700 ${sm}px ${F2}`; g.textAlign = 'right';
-    g.fillText('KOOKMIN UNIV.', rx, by); g.fillText('INDUSTRIAL DESIGN', rx, by + lh);
+    g.fillText(last.cSchool[0], rx, by); g.fillText(last.cSchool[1], rx, by + lh);
     g.textBaseline = 'middle'; g.fillText(last.jobEn, rx, Y + CH + GAP + CH / 2);
     const rows = [['w:', SITE.replace(/^https?:\/\//, '')], ['m:', M.me.mail], ['ig:', '@' + M.me.insta], ...(last.arena ? [['a:', 'are.na/yewon-kim']] : [])];
     g.textBaseline = 'alphabetic'; const vw = Math.max(...rows.map(rw => g.measureText(rw[1]).width)), dx = rx - vw - 16 * u;

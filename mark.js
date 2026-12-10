@@ -1,4 +1,4 @@
-/* 오른쪽 위 로고 (assets/mark.png): 어느 페이지에서든 누르면 카드 화면으로 */
+/* 오른쪽 위 로고 (assets/mark.png): 어느 페이지에서든 누르면 이 사이트를 잡지 책으로 (book.html). 작업 페이지에서는 그 작업 쪽이 펼쳐진다. */
 (() => {
   const css = document.createElement('style');
   css.textContent = `
@@ -9,8 +9,8 @@
 @media (max-width:760px){.ky-mark{width:36px;height:17px}}`;
   document.head.appendChild(css);
   const a = document.createElement('a');
-  a.className = 'ky-mark'; a.href = 'index.html?w=cards'; a.setAttribute('aria-label', 'KIM YEWON, all works');
+  const pj = /project\.html/.test(location.pathname) && new URLSearchParams(location.search).get('p');
+  a.className = 'ky-mark'; a.href = 'book.html' + (pj ? '?w=' + encodeURIComponent(pj) : ''); a.setAttribute('aria-label', 'Read as a magazine book'); a.title = document.documentElement.lang === 'en' ? 'Read as a book' : '책으로 보기';
   a.innerHTML = '<i aria-hidden="true"></i>';
-  a.addEventListener('click', e => { if (window.KYToCards) { e.preventDefault(); KYToCards(); } });
   document.body.appendChild(a);
 })();

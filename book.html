@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIM YEWON — Portfolio Book</title>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png"><link rel="apple-touch-icon" href="assets/icon/icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<script src="lang.js"></script>
+<script src="pj-data.js"></script>
+<script src="meta.js"></script>
+<style>
+/* ═════════ 책으로 보기: 펼친 잡지 두 쪽, 넘기면 종이가 넘어간다 ═════════ */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0b0b;color:#ecebe8;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.bk-top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2.6vh,26px) clamp(16px,3.4vw,52px);font:300 13px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em}
+.bk-top a{color:inherit;text-decoration:none}
+.bk-top .r{display:flex;gap:22px;align-items:center}
+.bk-top .lg button{opacity:.45}.bk-top .lg button.on{opacity:1}
+.bk-top .lg{display:flex;gap:12px}
+.bk-top a:hover,.bk-top button:hover{opacity:.6}
+.bk-bot{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:26px;padding:clamp(12px,2.4vh,24px);font:200 12px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.06em;color:rgba(236,235,232,.75)}
+.bk-bot button{font-size:18px;opacity:.8}.bk-bot button:hover{opacity:1}
+.bk-bot button[disabled]{opacity:.15;cursor:default}
+.bk-stage{position:fixed;inset:0;display:grid;place-items:center;perspective:2600px}
+.bk-spread{position:relative;width:calc(var(--pw) * 2);height:var(--ph);display:flex;transform-style:preserve-3d}
+.bk-spread.single{width:var(--pw)}
+.bk-slot{position:relative;width:var(--pw);height:var(--ph)}
+.bk-slot.L{box-shadow:inset -18px 0 26px -18px rgba(0,0,0,.35)}
+.bk-spread:not(.single) .bk-slot>.pg{box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.bk-leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:5;display:none}
+.bk-leaf.on{display:block}
+.bk-leaf>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-leaf>.b{transform:rotateY(180deg)}
+.bk-leaf>div::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,var(--sh,0)),rgba(0,0,0,0) 60%)}
+
+/* ── 한 쪽: 흰 종이. 상세페이지처럼 큰 라벨 단어 · 먹 띠 위 제목 · 굵은 라벨로 시작하는 본문, 사진은 엇갈려 겹친다 ── */
+.pg{position:absolute;inset:0;overflow:hidden;background:#fff;color:#141414;container-type:size;--hl:#ffe600;font-family:"Pretendard Variable",Pretendard,sans-serif}
+.pg.dk{background:#111;color:#f2f2f0}
+.pg.blank{background:#fff}
+.pg-hd,.pg-no{position:absolute;z-index:6;font:300 1.5cqw/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pg-hd{top:4cqh}.pg-no{bottom:3.6cqh}
+.pg.l .pg-hd,.pg.l .pg-no{left:6cqw}.pg.r .pg-hd,.pg.r .pg-no{right:6cqw}
+.pg.on-img .pg-hd,.pg.on-img .pg-no{color:#fff;mix-blend-mode:difference}
+.pg img{display:block;width:100%;height:100%;object-fit:cover}
+.pg.fit img{object-fit:contain}
+.pg .fx{position:absolute;overflow:hidden;margin:0}
+.pg.fit .fx{background:transparent}
+.pg .vt{position:absolute;writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;font:300 1.45cqw/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+html[data-lang="ko"] .pg .vt{letter-spacing:.02em}
+/* 표지 */
+.pg-cv{position:absolute;inset:0}
+.pg-cv .sg{position:absolute;left:-6cqw;right:-10cqw;top:30cqh;aspect-ratio:1412/368;background:url(assets/sign.png) center/contain no-repeat;filter:brightness(0)}
+.pg-cv .nm{position:absolute;left:6cqw;right:6cqw;top:27cqh;display:flex;justify-content:space-between;font:300 3.1cqw/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.02em;mix-blend-mode:difference;color:#fff}
+.pg-cv .st{position:absolute;left:6cqw;right:6cqw;top:56cqh;margin:0;text-align:center;font:300 1.55cqw/1.55 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+
+html[data-lang="ko"] .pg-cv .st{letter-spacing:-.01em}
+.pg-cv .bt{position:absolute;left:6cqw;right:6cqw;bottom:5cqh;display:flex;justify-content:space-between;align-items:end;font:300 1.5cqw/1.4 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pg-cv .mk{width:9cqw;aspect-ratio:1175/543;background:url(assets/mark.png) center/contain no-repeat;filter:brightness(0)}
+/* 목차 */
+.pg-ix{position:absolute;left:6cqw;right:6cqw;top:9cqh;bottom:10cqh;display:flex;flex-direction:column}
+.pg-ix h2{margin:0 0 5cqh;font:600 13cqw/.88 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.07em}
+.pg-ix .gr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4cqh 2.2cqw}
+.pg-ix button{display:flex;flex-direction:column;gap:1.2cqh;min-height:0;text-align:left}
+.pg-ix .lb{display:flex;justify-content:space-between;font:400 1.6cqw/1 "Pretendard Variable",Pretendard,sans-serif}
+.pg-ix .ph{flex:1;min-height:0;overflow:hidden;background:#f1f1ef}
+.pg-ix .ph img{filter:grayscale(1);transition:filter .5s}
+.pg-ix button:hover .ph img{filter:none}
+.pg-ix .ph.ct img{object-fit:contain}
+/* 작업 첫 쪽: 이름이 쪽 밖으로 넘치게 */
+.pg-op .nm{position:absolute;left:-1.5cqw;bottom:-3cqh;margin:0;writing-mode:vertical-rl;text-orientation:sideways;rotate:180deg;font:600 31cqw/.8 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.07em;white-space:nowrap}
+.pg-op .jb{position:absolute;right:6cqw;top:14cqh;margin:0;font:400 2.6cqw/1.2 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em}
+.pg-op .jb span{background:var(--hl);padding:.02em .25em .06em}
+.pg-op .wd{position:absolute;right:6cqw;top:22cqh;margin:0;display:grid;justify-items:end;gap:.5em;font:300 1.7cqw/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+html[data-lang="ko"] .pg-op .wd{letter-spacing:0}
+.pg-op .fx{right:6cqw;bottom:10cqh;width:44cqw;height:38cqh}
+/* 사진 한 장 가득 */
+.pg-full{position:absolute;inset:0}
+.pg.fit .pg-full{inset:7cqh 7cqw}
+.pg-full .big{position:absolute;left:-4cqw;bottom:-6cqh;margin:0;font:600 64cqw/.8 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.08em;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.pg.fit .pg-full .big{display:none}
+.pg-cap{position:absolute;z-index:6;left:6cqw;bottom:8cqh;margin:0;font:300 1.6cqw/1.3 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:.04em}
+.pg.on-img .pg-cap{color:#fff;mix-blend-mode:difference}
+/* 글: 상세페이지 매거진 */
+.pg-tx{position:absolute;left:6cqw;right:6cqw;top:10cqh;bottom:9cqh;display:flex;flex-direction:column;font-size:var(--fs,1.95cqw)}
+.pg-tx .q{margin:0 0 0 -.6cqw;font:600 8.4em/.86 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.07em;word-break:keep-all}
+.pg-tx h2{margin:2.2em 0 0 18cqw;font:400 1.5em/1.42 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;word-break:keep-all}
+.pg-tx h2 span{background:#141414;color:#fff;padding:.02em .22em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pg-tx .bd{margin:auto 0 0 34cqw;columns:1}
+.pg-tx .bd p{margin:0 0 .9em;font:300 1em/1.62 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all}
+.pg-tx .bd p:first-child b{font-weight:600;margin-right:.5em}
+.pg-tx dl{margin:1.4em 0 0;display:grid;grid-template-columns:auto 1fr;gap:.6em 1.4em;font:300 .9em/1.5 "Pretendard Variable",Pretendard,sans-serif}
+.pg-tx dt{font-weight:600}.pg-tx dd{margin:0;word-break:keep-all}
+.pg-tx .by{margin:1.6em 0 0;font-size:.8em;opacity:.6}
+.pg-tx .hl{background:linear-gradient(transparent 58%,var(--hl) 58%)}
+html[data-lang="ko"] .pg-tx .bd p,html[data-lang="ko"] .pg-tx dl{letter-spacing:-.03em}
+.pg-tx.flip .q{text-align:right;margin:0 -.6cqw 0 0}.pg-tx.flip h2{margin-left:0;margin-right:18cqw}.pg-tx.flip .bd{margin-left:0;margin-right:30cqw}
+.pg .cut{position:absolute;right:6cqw;top:10cqh;width:22cqw;height:24cqh;overflow:hidden}
+.pg-tx.flip~.cut{right:auto;left:6cqw}
+/* 사진 겹침 A · B */
+.pg-ca .a{left:28cqw;right:-2cqw;top:7cqh;height:56cqh}
+.pg-ca .b{left:6cqw;width:38cqw;top:52cqh;height:32cqh;z-index:2}
+.pg-ca .c{right:6cqw;width:24cqw;bottom:9cqh;height:20cqh}
+.pg-ca .vt{left:6cqw;top:8cqh}
+.pg-cb .bg{position:absolute;left:4cqw;top:36cqh;margin:0;font:600 25cqw/.8 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.08em;color:#f0f0ee;white-space:nowrap}
+.pg-cb .a{left:6cqw;width:50cqw;top:8cqh;height:36cqh}
+.pg-cb .b{right:6cqw;width:54cqw;top:34cqh;height:30cqh;z-index:2}
+.pg-cb .c{left:16cqw;width:40cqw;top:68cqh;height:20cqh}
+.pg-cb .vt{right:6cqw;top:9cqh}
+.pg.fit .fx img{object-fit:contain}
+@media (max-width:760px){.bk-top{font-size:12px}.bk-top .mid{display:none}}
+/* PDF: 쪽마다 한 장씩, 화면 밖에 미리 깔아 두고 인쇄 (PDF로 저장) */
+.bk-pdf{display:inline-flex;align-items:center;gap:7px}
+.bk-pdf svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.bk-pdf[aria-busy=true]{opacity:.4;pointer-events:none}
+.bk-print{position:absolute;left:-30000px;top:0;width:180mm}
+.bk-print .pg::before,.bk-print .pg-full>div::after{display:none}.bk-print .pg-ix .ph img{transition:none}
+.bk-print .pp{position:relative;width:180mm;height:243mm;overflow:hidden;break-after:page;page-break-after:always}
+.bk-print .pp:last-child{break-after:auto;page-break-after:auto}
+@page{size:180mm 243mm;margin:0}
+@media print{html,body{height:auto;overflow:visible;background:#fff}.bk-top,.bk-bot,.bk-stage{display:none!important}.bk-print{position:static;left:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="bk-top">
+  <a class="bk-back" href="index.html">← <span class="t-back"></span></a>
+  <span class="mid">KIM YEWON — PORTFOLIO</span>
+  <span class="r"><button type="button" class="bk-pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg><span class="t-pdf"></span></button><button type="button" class="bk-ixbtn"></button><span class="lg"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></span></span>
+</header>
+<main class="bk-stage"><div class="bk-spread"><div class="bk-slot L"></div><div class="bk-slot R"></div><div class="bk-leaf"><div class="f"></div><div class="b"></div></div></div></main>
+<footer class="bk-bot"><button type="button" class="prev" aria-label="Previous">‹</button><span class="bk-no"></span><button type="button" class="next" aria-label="Next">›</button></footer>
+<script>
+(() => {
+  const M = KYMeta, L = () => KYLang.get(), T = o => (o && typeof o === 'object' ? (o[L()] ?? o.ko) : o || '');
+  const at = x => 'assets/' + x.replace(/\.mp4$/, '.jpg') + (/\.\w+$/.test(x) ? '' : '.jpg');   // 영상은 책에서 첫 장면 사진으로
+  const ORDER = ['kelp-cmf', 'morph-lab', 'imago', 'fanning', 'ongi', 'gilbeot'];
+  const HERO = { 'kelp-cmf': 'kelp-photo/k06', 'morph-lab': 'video/morph-experiment', imago: 'imago/poster', fanning: 'fanning/opening', ongi: 'ongi-run', gilbeot: 'gilbeot/stop-render' };
+  const KO_NAME = { ongi: '옹기종기', gilbeot: '길벗' };
+  const fit = id => id === 'imago';   // 포스터는 자르지 않는다
+  const pad2 = n => String(n).padStart(2, '0'), pad3 = n => String(n).padStart(3, '0');
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let pages = [], starts = {};
+
+  /* ── 쪽 만들기: 각 쪽은 { html, cls, hd, hl } · 전체 50쪽을 넘지 않는다 (작업마다 최대 7쪽) ── */
+  const HL = { 'kelp-cmf': '#b6ff5e', ongi: '#ffe14a', fanning: '#93dcff', 'morph-lab': '#ff9ccd', imago: '#ff3d3d', gilbeot: '#ffe600' };
+  const MAX = 50, PER = 7;
+  const label = k => String(k || '').replace(/^\d+\s+/, '').split(/[\s·]+/)[0].replace(/의$/, '');
+  const fx = (cls, x) => x ? `<figure class="fx ${cls}"><img src="${at(x)}" alt="" loading="lazy" draggable="false"></figure>` : '';
+  const ST = { ko: ['형태와 기능,', '그리고 감정을 향한', '계속되는 탐구.', '사람과 디자인', '사이의 관계를 탐구한', '작업들.'], en: ['An ongoing exploration', 'of form, function', 'and feeling.', 'Selected projects exploring', 'the relationship', 'between people and design.'] };
+  const IN = [0, 11, 5, 14, 8, 12];
+  function build() {
+    const l = L(); pages = []; starts = {};
+    const P = (html, cls = '', hd = '', hl = '') => pages.push({ html, cls, hd, hl });
+    /* 표지 */
+    P(`<div class="pg-cv"><p class="st">${ST[l].join(' ')}</p>
+      <i class="sg"></i><p class="nm"><span>KIM</span><span>YEWON.</span><span>PORTFOLIO</span></p>
+      <div class="bt"><span>${l === 'en' ? 'Kookmin University<br>Industrial Design' : '국민대학교<br>공업디자인학과'}</span><i class="mk"></i><span>2024 — 2026</span></div></div>`, 'nohd');
+    /* 목차 */
+    const ixAt = pages.length; P('', 'ix');
+    /* 작업들 */
+    ORDER.forEach(id => {
+      const w = M.works[id]; if (!w) return;
+      starts[id] = pages.length;
+      const hl = HL[id] || '#ffe600', f = fit(id) ? ' fit' : '', nm = T({ ko: KO_NAME[id] || w.name, en: w.name });
+      const blocks = PAGES[id] || [];
+      const texts = blocks.filter(b => b.t).map(b => b.t[l] || b.t.ko).filter(o => (o.p && o.p.length) || (o.li && o.li.length));
+      const imgs = [];
+      blocks.forEach(b => { (b.items || []).forEach(x => imgs.push(x)); (b.m || []).forEach(gr => gr.items.forEach(x => imgs.push(x.img))); });
+      const pics = [...new Set(imgs)].filter(x => x !== HERO[id]);
+      const caps = blocks.filter(b => b.items && b.items.length).map(b => T(b.g || b.q)).filter(Boolean);
+      const out = [];
+      const W = (html, cls = '') => out.push([html, cls]);
+      /* 1 첫 쪽 */
+      W(`<div class="pg-op"><h2 class="nm">${esc(nm)}</h2><p class="jb"><span>${esc(T(w.job))}</span></p>
+        <p class="wd">${(w.words ? T(w.words) : []).map(x => `<span>${esc(x)}</span>`).join('')}</p>${fx('', pics[0] || HERO[id])}</div>`, f);
+      /* 2 대표 사진 */
+      W(`<div class="pg-full"><img src="${at(HERO[id])}" alt="" draggable="false"><p class="big">${esc(nm.slice(0, 1))}</p></div><p class="pg-cap">${esc(nm)}</p>`, 'on-img' + f);
+      /* 글 · 사진을 번갈아 */
+      const tx = (o, k) => {
+        const first = (o.p || [])[0], rest = (o.p || []).slice(1);
+        return `<div class="pg-tx${k % 2 ? ' flip' : ''}"><p class="q">${esc(label(o.k) || nm)}</p>${o.h ? `<h2><span>${esc(o.h)}</span></h2>` : ''}
+          <div class="bd">${first ? `<p><b>${esc(o.k || nm)}</b>${esc(first)}</p>` : ''}${rest.map(x => `<p>${esc(x)}</p>`).join('')}
+          ${o.li && o.li.length ? `<dl>${o.li.map(([a, c]) => `<dt>${esc(a)}</dt><dd>${esc(c)}</dd>`).join('')}</dl>` : ''}${o.by ? `<p class="by">${esc(o.by)}</p>` : ''}</div></div>`;
+      };
+      let pi = 1, ti = 0;
+      const collage = (k) => {
+        const a = pics[pi], b = pics[pi + 1], c = pics[pi + 2]; if (!a) return false; pi += 3;
+        const cap = caps[k % Math.max(1, caps.length)] || nm;
+        if (k % 2 === 0) W(`<div class="pg-ca">${fx('a', a)}${fx('b', b)}${fx('c', c)}<p class="vt">${esc(cap)}</p></div>`, f);
+        else W(`<div class="pg-cb"><p class="bg">${esc(nm)}</p>${fx('a', a)}${fx('b', b)}${fx('c', c)}<p class="vt">${esc(cap)}</p></div>`, f);
+        return true;
+      };
+      let k = 0;
+      while (out.length < PER - 1 && (ti < texts.length || pics[pi])) {
+        if (ti < texts.length && (k % 2 === 0 || !pics[pi])) { W(tx(texts[ti], ti), ''); ti++; }
+        else if (!collage(k)) break;
+        k++;
+      }
+      /* 마지막: 남은 사진 한 장 가득 */
+      const end = pics[pi] || pics[pics.length - 1];
+      if (out.length < PER && end) W(`<div class="pg-full"><img src="${at(end)}" alt="" loading="lazy" draggable="false"><p class="big">${esc(nm.slice(-1))}</p></div>`, 'on-img' + f);
+      out.forEach(([html, cls]) => P(html, cls, nm, hl));
+    });
+    /* 뒤표지 */
+    P(`<div class="pg-cv"><i class="sg" style="top:38cqh"></i><div class="bt" style="flex-direction:column;align-items:flex-start;gap:1.2em;bottom:9cqh"><i class="mk"></i><span>@${M.me.insta}<br>${M.me.mail}<br>kimyewonworks.com</span></div></div>`, 'nohd');
+    if (pages.length % 2 === 1 && pages.length < MAX) pages.splice(pages.length - 1, 0, { html: '', cls: 'blank', hd: '' });   // 뒤표지가 왼쪽에
+    while (pages.length > MAX) pages.splice(pages.length - 2, 1);
+    /* 목차 채우기 (쪽 번호가 정해진 뒤) */
+    pages[ixAt].html = `<div class="pg-ix"><h2>${l === 'en' ? 'Projects.' : '작업.'}</h2><div class="gr">${ORDER.filter(id => M.works[id]).map(id => `<button type="button" data-go="${starts[id]}"><span class="lb"><span>${esc(T({ ko: KO_NAME[id] || M.works[id].name, en: M.works[id].name }))}</span><span>${pad3(starts[id])}</span></span><span class="ph${fit(id) ? ' ct' : ''}"><img src="${at(HERO[id])}" alt="" draggable="false"></span></button>`).join('')}</div></div>`;
+  }
+
+  /* ── 쪽 그리기 ── */
+  function pageEl(i) {
+    const d = document.createElement('div');
+    if (i == null || i < 0 || i >= pages.length) return d;
+    const p = pages[i], side = i % 2 ? 'l' : 'r';
+    d.className = `pg ${side} ${p.cls}`; if (p.hl) d.style.setProperty('--hl', p.hl);
+    const showHd = !/nohd|cover/.test(p.cls) && i > 0;
+    d.innerHTML = p.html + (showHd ? `<span class="pg-hd">${side === 'l' ? 'KIM YEWON' : esc(p.hd || 'Portfolio')}</span><span class="pg-no">${pad3(i)}</span>` : '');
+    requestAnimationFrame(() => fitText(d));
+    return d;
+  }
+  function fitText(d) {   // 글이 쪽을 넘치면 글자를 조금씩 줄인다
+    const tx = d.querySelector('.pg-tx'); if (!tx) return;
+    let fs = 1.95; tx.style.removeProperty('--fs');
+    while (tx.scrollHeight > tx.clientHeight + 1 && fs > 1.05) { fs -= .05; tx.style.setProperty('--fs', fs + 'cqw'); }
+  }
+
+  /* ── 펼침 / 넘기기 ── */
+  const spread = document.querySelector('.bk-spread'), SL = spread.querySelector('.L'), SR = spread.querySelector('.R'), leaf = spread.querySelector('.bk-leaf');
+  const one = () => innerWidth < 760;
+  let s = 0, busy = false;   // s: 두 쪽일 때는 펼침 번호, 한 쪽일 때는 쪽 번호
+  const pair = k => (k === 0 ? [null, 0] : [2 * k - 1, 2 * k]);
+  const last = () => (one() ? pages.length - 1 : Math.ceil((pages.length - 1) / 2));
+  const fill = (slot, i) => { slot.innerHTML = ''; slot.appendChild(pageEl(i)); };
+  function size() {
+    const sp = !one(), ar = .74, maxH = innerHeight * (sp ? .8 : .78), maxW = innerWidth * (sp ? .9 : .92) / (sp ? 2 : 1);
+    const pw = Math.min(maxW, maxH * ar), ph = pw / ar;
+    document.documentElement.style.setProperty('--pw', pw + 'px'); document.documentElement.style.setProperty('--ph', ph + 'px');
+    spread.classList.toggle('single', !sp);
+  }
+  function render() {
+    size();
+    if (one()) { SL.style.display = 'none'; fill(SR, s); }
+    else { SL.style.display = ''; const [a, b] = pair(s); fill(SL, a); fill(SR, b); }
+    const lab = one() ? pad3(s) : pair(s).filter(x => x != null && x < pages.length).map(pad3).join(' — ');
+    document.querySelector('.bk-no').textContent = `${lab}  /  ${pad3(pages.length - 1)}`;
+    document.querySelector('.prev').disabled = s <= 0; document.querySelector('.next').disabled = s >= last();
+    history.replaceState(null, '', '#p' + (one() ? s : pair(s)[1]));
+  }
+  function turn(dir) {
+    if (busy) return; const to = s + dir; if (to < 0 || to > last()) return;
+    busy = true;
+    const f = leaf.querySelector('.f'), bk = leaf.querySelector('.b');
+    if (one()) {   // 한 쪽: 왼쪽 가장자리를 축으로 넘긴다
+      f.innerHTML = ''; bk.innerHTML = '';
+      if (dir > 0) { f.appendChild(pageEl(s)); fill(SR, to); leaf.style.left = '0'; leaf.style.transformOrigin = 'left center'; }
+      else { f.appendChild(pageEl(to)); leaf.style.left = '0'; leaf.style.transformOrigin = 'left center'; }
+      leaf.classList.add('on');
+      const from = dir > 0 ? 0 : -180, end = dir > 0 ? -180 : 0;
+      animate(from, end, () => { s = to; leaf.classList.remove('on'); render(); busy = false; });
+      return;
+    }
+    const [a, b] = pair(s), [c, d] = pair(to);
+    f.innerHTML = ''; bk.innerHTML = '';
+    if (dir > 0) { f.appendChild(pageEl(b)); bk.appendChild(pageEl(c)); fill(SR, d); leaf.style.left = 'var(--pw)'; leaf.style.transformOrigin = 'left center'; }
+    else { f.appendChild(pageEl(a)); bk.appendChild(pageEl(d)); fill(SL, c); leaf.style.left = '0'; leaf.style.transformOrigin = 'right center'; }
+    leaf.classList.add('on');
+    animate(0, dir > 0 ? -180 : 180, () => { s = to; leaf.classList.remove('on'); render(); busy = false; });
+  }
+  function animate(from, to, done) {
+    const t0 = performance.now(), dur = 900;
+    const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    (function step(now) {
+      const t = Math.min(1, (now - t0) / dur), a = from + (to - from) * ease(t);
+      leaf.style.transform = `rotateY(${a}deg)`;
+      leaf.style.setProperty('--sh', (Math.sin(Math.abs(a) / 180 * Math.PI) * .35).toFixed(3));
+      if (t < 1) requestAnimationFrame(step); else done();
+    })(t0);
+  }
+  function goPage(i) {   // 쪽 번호로 바로 가기 (목차)
+    s = one() ? i : Math.ceil(i / 2); render();
+  }
+
+  /* ── 조작 ── */
+  document.querySelector('.next').onclick = () => turn(1);
+  document.querySelector('.prev').onclick = () => turn(-1);
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); turn(1); } if (e.key === 'ArrowLeft' || e.key === 'PageUp') turn(-1); });
+  spread.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'); if (go) { goPage(+go.dataset.go); return; }
+    const r = spread.getBoundingClientRect(); turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
+  });
+  let tx0 = null; addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => { if (tx0 == null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 40) turn(dx < 0 ? 1 : -1); tx0 = null; }, { passive: true });
+  let wl = 0; addEventListener('wheel', e => { const now = performance.now(); if (now - wl < 700 || Math.abs(e.deltaY) < 12) return; wl = now; turn(e.deltaY > 0 ? 1 : -1); }, { passive: true });
+  document.querySelector('.bk-ixbtn').onclick = () => goPage(1);
+  document.querySelectorAll('.lg button').forEach(b => b.onclick = () => KYLang.set(b.dataset.l));
+  function labels() {
+    const l = L();
+    document.querySelector('.t-back').textContent = l === 'en' ? 'Back' : '뒤로';
+    document.querySelector('.bk-ixbtn').textContent = l === 'en' ? 'Index' : '목차';
+    document.querySelector('.t-pdf').textContent = l === 'en' ? 'Save PDF' : 'PDF 저장';
+    document.querySelectorAll('.lg button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  }
+  addEventListener('langchange', () => { build(); labels(); render(); });
+  let wasOne = one();
+  addEventListener('resize', () => { const o = one(); if (o !== wasOne) { const pg = wasOne ? s : pair(s)[1]; wasOne = o; s = o ? pg : Math.ceil(pg / 2); } render(); });
+  /* ── PDF 저장: 모든 쪽을 한 장씩 깔고 사진이 다 들어오면 인쇄 창 (대상: PDF로 저장) ── */
+  async function makePrint() {
+    document.querySelectorAll('.bk-print').forEach(x => x.remove());
+    const box = document.createElement('div'); box.className = 'bk-print'; box.setAttribute('aria-hidden', 'true');
+    pages.forEach((_, i) => { const pp = document.createElement('div'); pp.className = 'pp'; const d = pageEl(i); d.querySelectorAll('img').forEach(m => m.removeAttribute('loading')); pp.appendChild(d); box.appendChild(pp); });
+    document.body.appendChild(box);
+    await Promise.all([...box.querySelectorAll('img')].map(m => m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; })));
+    if (document.fonts) await document.fonts.ready;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    box.querySelectorAll('.pg').forEach(fitText);
+    return box;
+  }
+  window.KYBookPrint = makePrint;   // PDF 만들기 (자동화용)
+  document.querySelector('.bk-pdf').onclick = async e => {
+    const b = e.currentTarget; b.setAttribute('aria-busy', 'true');
+    try { await makePrint(); window.print(); } finally { b.removeAttribute('aria-busy'); }
+  };
+  addEventListener('afterprint', () => document.querySelectorAll('.bk-print').forEach(x => x.remove()));
+  build(); labels();
+  const h = /#p(\d+)/.exec(location.hash); if (h) s = one() ? Math.min(+h[1], pages.length - 1) : Math.ceil(+h[1] / 2);
+  const wq = new URLSearchParams(location.search).get('w'); if (wq && starts[wq] != null) s = one() ? starts[wq] : Math.ceil(starts[wq] / 2);   // 작업 페이지에서 로고를 누르면 그 작업 쪽으로
+  render();
+})();
+</script>
+</body>
+</html>
