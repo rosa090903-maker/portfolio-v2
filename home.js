@@ -36,8 +36,8 @@
       bg: ['assets/ppt/ongi-01.jpg', '옹기종기 — 아이들이 박 흔들의자를 타는 모습'], links: [['View project →', '작업 자세히 보기 →', 'project.html?p=ongi']] },
     { id: 'imago', lay: 'web', label: 'IMAGO',
       cover: { a: ['IMAGO'], b: ['Feed', 'Poster', 'Colour', 'Type', 'Mirror', 'Instagram'], c: '국민대학교 공업디자인학과 전시 IMAGO — 인스타그램 피드', d: 'Industrial Design Exhibition IMAGO, 12.17 – 12.22. One mirrored image, eleven colourways, for the department feed.', e: ['Graphic', 'Feed', '2026'] },
-      story: ['INDUSTRIAL', 'DESIGN', 'EXHIBITION', { img: 'assets/imago/feed-02.jpg', alt: 'IMAGO 피드 — 보라' }, { s: 'IMAGO' }, '.', '하나의', '이미지를', '거울처럼', '펼치고,', '색을', '바꿔', '열한', '장의', { k: '피드' }, '를', '만들었습니다.', { img: 'assets/imago/feed-09.jpg', alt: 'IMAGO 피드 — 빨강' }, '12.17', '—', '12.22,', '@kmuidofficial', '에서', '볼', '수', '있습니다.'],
-      bg: ['assets/imago/feed-05.jpg', 'IMAGO 피드 — 분홍'], links: [['See on Instagram ↗', '인스타그램에서 보기 ↗', 'https://www.instagram.com/kmuidofficial/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=imago']] },
+      story: ['INDUSTRIAL', 'DESIGN', 'EXHIBITION', { img: 'assets/imago/poster.jpg', alt: 'IMAGO 포스터 — 흰색' }, { s: 'IMAGO' }, '.', '하나의', '이미지를', '거울처럼', '펼치고,', '색을', '바꿔', '열한', '장의', { k: '피드' }, '를', '만들었습니다.', { img: 'assets/imago/poster-black.jpg', alt: 'IMAGO 포스터 — 검정' }, '12.17', '—', '12.22,', '@kmuidofficial', '에서', '볼', '수', '있습니다.'],
+      bg: ['assets/imago/poster-black.jpg', 'IMAGO 포스터 — 검정'], links: [['See on Instagram ↗', '인스타그램에서 보기 ↗', 'https://www.instagram.com/kmuidofficial/'], ['View project →', '작업 자세히 보기 →', 'project.html?p=imago']] },
   ];
   /* 펜: 펼친 카드를 휠로 가까이 당기면 그 카드의 펜이 아래에서 올라온다 (카드마다 팔레트가 다르다)
      hl = 형광펜 (반투명, 겹치면 곱해짐) · mk = 마커 (불투명) · glow = 빛 번지는 펜 (바깥 색 + 밝은 심)

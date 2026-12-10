@@ -279,14 +279,14 @@ html:not([data-lang="en"]) .tx.ed .ed-h{letter-spacing:-.085em;line-height:1.08}
 html:not([data-lang="en"]) .tx.ed .ed-p p,html:not([data-lang="en"]) .tx.ed .ed-li span,html:not([data-lang="en"]) .tx.ed .ed-li b,html:not([data-lang="en"]) .vw-cap p,html:not([data-lang="en"]) .md-f p,html:not([data-lang="en"]) .md-f dd,html:not([data-lang="en"]) .pj-tools .tl-pop p{font-family:"Nanum Myeongjo",serif!important;font-weight:400!important;letter-spacing:-.075em!important}
 html:not([data-lang="en"]) .tx.ed .ed-p p{line-height:1.75}
 html:not([data-lang="en"]) .tx.ed .ed-li span{line-height:1.75}
-.pj-lg{right:calc(clamp(16px,3.4vw,52px) + 86px)!important;top:calc(clamp(16px,3.4vh,34px) + 1px)!important}
+.pj-lg{right:calc(clamp(16px,3.4vw,52px) + 66px)!important;top:calc(clamp(16px,3.4vh,34px) + 1px)!important}
 .vw.few .vw-strip{justify-content:center}
 /* IMAGO: 포스터는 자르지 않고 한 장 전체로 */
 html[data-pj="imago"] .pj-hero-in{background:transparent}
-html[data-pj="imago"] .pj-hero img{object-fit:contain;padding:10vh var(--gut);box-sizing:border-box}
+html[data-pj="imago"] .pj-hero img{object-fit:cover;object-position:50% 50%}
 html[data-pj="imago"] .vw-th,html[data-pj="imago"] .vw-th.on{flex:none;width:10.4vh;max-width:none}
 html[data-pj="imago"] .vw-th img{object-fit:contain}
-@media (max-width:760px){html[data-pj="imago"] .pj-hero img{padding:12vh 6vw}html[data-pj="imago"] .vw-th,html[data-pj="imago"] .vw-th.on{width:10.4vh}}
+@media (max-width:760px){html[data-pj="imago"] .vw-th,html[data-pj="imago"] .vw-th.on{width:10.4vh}}
 /* 모드: 이미지 + 이름 + 조건 */
 .md{padding:16vh var(--gut) 12vh;color:var(--pg-k)}
 .md-g+.md-g{margin-top:12vh}
@@ -315,10 +315,33 @@ html[data-pj="imago"] .vw-th img{object-fit:contain}
 .tl-pop a{display:flex;align-items:center;gap:12px;margin:0 0 8px;color:inherit;text-decoration:none;font:200 16px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .tl-pop a img{width:64px;height:40px;object-fit:cover;display:block}
 .tl-pop a:hover{opacity:.6}
-@media (max-width:760px){.md-row{grid-template-columns:1fr 1fr}.pj-lg{right:calc(clamp(16px,3.4vw,52px) + 70px)!important}.tl-pop{position:static;display:none;padding-top:10px}.pj-tools li.on .tl-pop{display:block}}
+@media (max-width:760px){.md-row{grid-template-columns:1fr 1fr}.pj-lg{right:calc(clamp(16px,3.4vw,52px) + 54px)!important}.tl-pop{position:static;display:none;padding-top:10px}.pj-tools li.on .tl-pop{display:block}}
 /* 한국어일 때 큰 글씨(Pretendard)는 굵게 */
 html:not([data-lang="en"]) .tx.ed .ed-h,html:not([data-lang="en"]) .pj-next b,html:not([data-lang="en"]) .md-h b,html:not([data-lang="en"]) .md-f figcaption,html:not([data-lang="en"]) .pj-tools li>button{font-weight:700!important;letter-spacing:-.055em!important}
 html:not([data-lang="en"]) .md-f figcaption small{font-weight:400}
+/* 큰 글씨: 굵게, 좁은 자간 */
+.pj-hero-t,.tx.ed .ed-h,.pj-next b,.md-h b,.md-f figcaption,.pj-tools li>button{font-weight:700!important;letter-spacing:-.07em!important}
+html:not([data-lang="en"]) .pj-hero-t,html:not([data-lang="en"]) .tx.ed .ed-h,html:not([data-lang="en"]) .pj-next b,html:not([data-lang="en"]) .md-h b,html:not([data-lang="en"]) .md-f figcaption,html:not([data-lang="en"]) .pj-tools li>button{letter-spacing:-.085em!important}
+/* 큰 글씨 조금 얇게 */
+.pj-hero-t,.tx.ed .ed-h,.pj-next b,.md-h b,.md-f figcaption,.pj-tools li>button{font-weight:600!important}
+.ed-q,.ed-lb{display:none}
+/* 글: 매거진 배치 (한국어 · 영어 모두) — 큰 라벨(단어 단위), 띠 위의 제목, 아래 본문 */
+html:not(.x) .tx.ed{grid-template-rows:auto auto auto auto auto 1fr;row-gap:0}
+html:not(.x) .tx.ed .ed-k{display:none}
+html:not(.x) .tx.ed .ed-q{display:block;grid-column:1/12;grid-row:2;align-self:start;margin-top:clamp(36px,8vh,100px);font:600 clamp(46px,6.2vw,118px)/.96 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.05em;color:inherit;word-break:keep-all;overflow-wrap:normal}
+html:not(.x):not([data-lang="en"]) .ed-q{letter-spacing:-.07em}
+html:not(.x) .tx.ed .ed-h{grid-column:3/11;grid-row:3;align-self:start;margin-top:clamp(22px,4vh,48px);font:400 clamp(21px,2.2vw,38px)/1.34 "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.025em!important}
+html:not(.x):not([data-lang="en"]) .tx.ed .ed-h{letter-spacing:-.035em!important}
+html:not(.x) .tx.ed .ed-h span{background:var(--pg-k);color:var(--pg-bg);padding:.02em .22em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html:not(.x) .tx.ed.first .ed-h span{background:#fff;color:#111}
+html:not(.x) .ed-p{grid-column:3/9;grid-row:4;margin-top:clamp(60px,15vh,190px)}
+html:not(.x) .tx.ed .ed-p p{font:400 clamp(15px,1.22vw,20px)/1.48 "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.01em!important;text-indent:0!important}
+html:not(.x):not([data-lang="en"]) .tx.ed .ed-p p{letter-spacing:-.02em!important}
+html:not(.x) .tx.ed .ed-p p.ed-by{font-size:clamp(12px,.9vw,14px)!important;opacity:.6}
+html:not(.x) .ed-li{grid-row:5}
+html:not(.x):not([data-lang="en"]) .tx.ed .ed-li b{font-family:"Pretendard Variable",Pretendard,sans-serif!important;font-weight:500!important;letter-spacing:-.03em!important}
+html:not(.x):not([data-lang="en"]) .tx.ed .ed-li span,html:not(.x):not([data-lang="en"]) .vw-cap p,html:not(.x):not([data-lang="en"]) .md-f p,html:not(.x):not([data-lang="en"]) .md-f dd,html:not(.x):not([data-lang="en"]) .pj-tools .tl-pop p{font-family:"Pretendard Variable",Pretendard,sans-serif!important;font-weight:400!important;letter-spacing:-.02em!important}
+@media (max-width:760px){html:not(.x) .tx.ed .ed-q{grid-column:1/-1;font-size:clamp(38px,11vw,56px);margin-top:5vh}html:not(.x) .tx.ed .ed-h{grid-column:1/-1;margin-top:16px;font-size:20px!important}html:not(.x) .ed-p{grid-column:1/-1;margin-top:8vh}}
 </style>
 </head>
 <body>
@@ -478,7 +501,7 @@ const WORKS = {
     body: ['하나의 이미지를 거울처럼 펼치고, 색을 바꿔 열한 장의 피드를 만들었다.',
       'INDUSTRIAL DESIGN EXHIBITION · IMAGO. 같은 구성 위에 노랑, 보라, 라임, 남색, 분홍, 먹색, 초록, 빨강을 입혀 피드가 이어질 때마다 다른 얼굴이 보이게 했다. 실제 피드는 학과 인스타그램 @kmuidofficial 에서 볼 수 있다.'],
     sections: [
-      { id: 'feed', label: '01 — Feed', grid: [['assets/imago/feed-01.jpg', 'IMAGO 피드 01'], ['assets/imago/feed-02.jpg', 'IMAGO 피드 02'], ['assets/imago/feed-03.jpg', 'IMAGO 피드 03'], ['assets/imago/feed-04.jpg', 'IMAGO 피드 04'], ['assets/imago/feed-05.jpg', 'IMAGO 피드 05'], ['assets/imago/feed-06.jpg', 'IMAGO 피드 06'], ['assets/imago/feed-07.jpg', 'IMAGO 피드 07'], ['assets/imago/feed-08.jpg', 'IMAGO 피드 08'], ['assets/imago/feed-09.jpg', 'IMAGO 피드 09'], ['assets/imago/feed-10.jpg', 'IMAGO 피드 10'], ['assets/imago/feed-11.jpg', 'IMAGO 피드 11']] },
+      { id: 'feed', label: '01 — Poster', grid: [['assets/imago/poster.jpg', 'IMAGO 포스터 흰색'], ['assets/imago/poster-black.jpg', 'IMAGO 포스터 검정']] },
     ],
     cta: ['인스타그램 바로가기 @kmuidofficial', 'https://www.instagram.com/kmuidofficial/', 'Instagram @kmuidofficial'],
     next: 'morph-lab',
@@ -589,7 +612,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   function block(b, i) {
     if (b.t) {   // 글: 사진 없이, 글자 배치로 (작은 번호 · 문단 · 항목 · 큰 제목)
       const no = ++txi;
-      return `<section class="tx ed${i ? '' : ' first'}">${both(b.t, o => `<div class="ed-top">${o.logo ? `<span class="ed-logo">${RINGS}<b>FANNING</b></span>` : ''}<span class="ed-k">${(o.k || '').replace(/^\d+\s+/, '')}</span><span class="ed-pj">${w.title.replace(/<[^>]+>/g, '')}</span></div>${(o.p || []).length || o.by ? `<div class="ed-p">${(o.p || []).map(x => `<p>${x}</p>`).join('')}${o.by ? `<p class="ed-by">${o.by}</p>` : ''}</div>` : ''}${o.li ? `<ul class="ed-li">${o.li.map(([t, d], k) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}<h2 class="ed-h">${o.h || ''}</h2>`)}</section>`;
+      return `<section class="tx ed${i ? '' : ' first'}">${both(b.t, o => `<div class="ed-top">${o.logo ? `<span class="ed-logo">${RINGS}<b>FANNING</b></span>` : ''}<span class="ed-k">${(o.k || '').replace(/^\d+\s+/, '')}</span><span class="ed-pj">${w.title.replace(/<[^>]+>/g, '')}</span></div>${(o.p || []).length || o.by ? `<div class="ed-p">${(o.p || []).map(x => `<p>${x}</p>`).join('')}${o.by ? `<p class="ed-by">${o.by}</p>` : ''}</div>` : ''}${o.li ? `<ul class="ed-li">${o.li.map(([t, d], k) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}${o.k ? `<p class="ed-q">${o.k.replace(/^[\d\s]+/, '').trim()}</p>` : ''}<h2 class="ed-h"><span>${o.h || ''}</span></h2>`)}</section>`;
     }
     if (b.m) {   // 모드: 이미지 + 이름 + 조건
       return `<section class="md">${b.m.map(gr => `<div class="md-g"><p class="md-h"><b>${gr.h.en}</b><span class="l-ko">${gr.h.ko}</span><span class="l-en">${gr.h.d}</span></p><div class="md-row">${gr.items.map(x => `<figure class="md-f"><div class="im"><img src="${at(x.img)}" alt="${x.ko.n}" loading="lazy" draggable="false"></div>${both(x, o => `<figcaption>${o.n}<small>${x.en.n === o.n ? '' : x.en.n}</small></figcaption><p>${o.v}</p><dl>${o.c.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}</figure>`).join('')}</div></div>`).join('')}</section>`;
@@ -624,6 +647,9 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
 <script>
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  /* 큰 글씨 끝에 온점 */
+  const addDot = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null; while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) last = tw.currentNode; if (last && !/[.?!。]\s*$/.test(last.nodeValue)) last.nodeValue = last.nodeValue.replace(/\s*$/, '.'); };
+  $$('.pj-hero-t, .tx.ed .ed-h, .pj-next b, .md-h b, .pj-tools li>button').forEach(el => { const parts = el.querySelectorAll('.l-ko, .l-en'); parts.length ? parts.forEach(addDot) : addDot(el); });
   if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => Site.scrollToEl(t, 1.4), 300); }
   /* 페이지 넘김: 펼친 화면처럼 살짝 밀리며 사라진다 */
   const leave = to => { root.classList.add('out'); setTimeout(() => { location.href = to; }, 430); };
@@ -741,6 +767,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   size();
 })();
 </script>
+<script src="snd.js"></script>
 <script src="mark.js"></script>
 <script src="exit.js"></script>
 </body>

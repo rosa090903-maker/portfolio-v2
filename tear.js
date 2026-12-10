@@ -122,7 +122,7 @@
 .tr-lang button,.tr-lg button{padding:4px 0;border:0;background:none;color:#fff;font:200 clamp(14px,1.15vw,18px)/1 ${F};letter-spacing:.02em;cursor:pointer;opacity:.55;transition:opacity .4s;text-shadow:0 0 16px rgba(0,0,0,.3)}
 .tr-lang button:hover,.tr-lang button:focus-visible,.tr-lg button.on,.tr-lg button:hover{opacity:1}
 .tr-lang button:focus-visible{outline:none}
-.tr-lg{position:absolute;right:calc(clamp(16px,3.4vw,52px) + 86px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
+.tr-lg{position:absolute;right:calc(clamp(16px,3.4vw,52px) + 66px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
 .tr-lg button{font-size:12px}
 .tear.gate .tr-lg{opacity:0;pointer-events:none}
 .tr-top{pointer-events:auto;cursor:pointer}
@@ -131,7 +131,6 @@
 .tr-bot i{display:inline-block;width:2.2em}
 html[data-lang="ko"] .tr-w,html[data-lang="ko"] .tr-n{letter-spacing:-.06em}
 html[data-lang="ko"] .tr-bot,html[data-lang="ko"] .tr-bot b{letter-spacing:-.03em}
-html[data-lang="ko"] .tr-t b,html[data-lang="ko"] .tl-name,html[data-lang="ko"] .tr-ct-b,html[data-lang="ko"] .tr-fw>p,html[data-lang="ko"] .tr-top b{font-weight:700;letter-spacing:-.055em}
 html[data-lang="ko"] .tl-name{font-size:clamp(19px,2.2vw,34px);white-space:nowrap}
 html[data-lang="ko"] .tl-q{letter-spacing:-.07em}
 html[data-lang="ko"] .tl-job,html[data-lang="ko"] .tl-top,html[data-lang="ko"] .tr-works,html[data-lang="ko"] .tr-rec b{letter-spacing:-.06em}
@@ -188,7 +187,7 @@ html[data-lang="ko"] .tl-q{font-family:"Nanum Myeongjo",serif;font-weight:400;le
 .tr-x i{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .tr-x.done i{opacity:1}
 html.tear-on .snd-chip{opacity:0;pointer-events:none}
-@media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 70px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
+@media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 54px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
 `;
   document.head.appendChild(css);
 
@@ -215,7 +214,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
     <button class="tr-rec" type="button"></button>
     <div class="tr-lk"></div>
     <p class="tr-bot"><b class="tr-job"></b><span class="tr-info"></span></p>
-    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><p>${NAME}</p><p class="r">${SUB}</p><div class="tr-feed"></div><div class="tr-ct"><p class="tr-ct-top"><span class="tr-works"></span><span class="tr-school"></span></p><a class="tr-ct-b" href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a class="tr-ct-b" href="mailto:${MAIL}">${MAIL}</a></div></div></div>`;
+    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><p>${NAME}</p><p class="r">${SUB}</p><div class="tr-feed"></div><div class="tr-ct"><p class="tr-ct-top"><span class="tr-works"></span><span class="tr-school"></span></p><a class="tr-ct-b" href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a class="tr-ct-b" href="mailto:${MAIL}">${MAIL}</a><a class="tr-ct-b" href="https://www.are.na/yewon-kim-qtztbwpksaq" target="_blank" rel="noopener">Are.na</a></div></div></div>`;
   document.body.appendChild(el);
   root.classList.add('tear-on');
   const rec = el.querySelector('.tr-rec'), lk = el.querySelector('.tr-lk'), slides = [...el.querySelectorAll('.tr-s')], job = el.querySelector('.tr-job'), top = el.querySelector('.tr-top'), gal = el.querySelector('.tr-gal'), feed = el.querySelector('.tr-feed');
@@ -391,7 +390,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   let caught = null;   // 잡힌 단어
   const onWord = (p, pad) => { const r = p.getBoundingClientRect(); return mx >= r.left - pad && mx <= r.right + pad && my >= r.top - pad && my <= r.bottom + pad; };
   function catchWord(p) {
-    caught = p; p.classList.add('caught');
+    caught = p; p.classList.add('caught'); if (window.KYSnd) KYSnd.word([...p.parentNode.children].indexOf(p));
     const t = getComputedStyle(p).translate; p.style.transition = 'opacity .7s ease'; p.style.translate = t === 'none' ? '' : t;   // 그 자리에 멈춘다
     touch(p.dataset.k); openLinks(p);
   }
@@ -452,7 +451,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
     const now = performance.now(); if (now < lock) return; lock = now + (reduce ? 250 : 800);
     const n = cur + d;
     if (n < 0 || n > GAL) return;
-    if (window.Site && window.Site.sound) try { window.Site.sound.play('page-whoosh', { volume: .14 }); } catch (e) {}
+    if (window.KYSnd) KYSnd.whoosh();
     show(n);
   }
 
