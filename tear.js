@@ -131,6 +131,8 @@
 .tr-bot i{display:inline-block;width:2.2em}
 html[data-lang="ko"] .tr-w,html[data-lang="ko"] .tr-n{letter-spacing:-.06em}
 html[data-lang="ko"] .tr-bot,html[data-lang="ko"] .tr-bot b{letter-spacing:-.03em}
+html[data-lang="ko"] .tr-t b,html[data-lang="ko"] .tl-name,html[data-lang="ko"] .tr-ct-b,html[data-lang="ko"] .tr-fw>p,html[data-lang="ko"] .tr-top b{font-weight:700;letter-spacing:-.055em}
+html[data-lang="ko"] .tl-name{font-size:clamp(19px,2.2vw,34px);white-space:nowrap}
 html[data-lang="ko"] .tl-q{letter-spacing:-.07em}
 html[data-lang="ko"] .tl-job,html[data-lang="ko"] .tl-top,html[data-lang="ko"] .tr-works,html[data-lang="ko"] .tr-rec b{letter-spacing:-.06em}
 html[data-lang="ko"] .tl-name{letter-spacing:-.09em}
@@ -174,6 +176,7 @@ html[data-lang="ko"] .tl-name{letter-spacing:-.09em}
 .tr-ct-b{color:#f2f2f0;text-decoration:none;font:200 clamp(24px,3.4vw,52px)/1.08 ${F};letter-spacing:-.06em;transition:opacity .3s}
 .tr-ct-b:hover{opacity:.55}
 html[data-lang="ko"] .tr-ct-top{letter-spacing:-.05em}
+html[data-lang="ko"] .tl-name{font-size:clamp(19px,2.2vw,34px);white-space:nowrap}
 html[data-lang="ko"] .tl-q{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.075em}
 .tl-me{display:flex;justify-content:space-between;gap:8px;margin-top:1.3em;font:200 clamp(8px,.66vw,11px)/1 ${F};letter-spacing:0;white-space:nowrap}
 .tl-me a{color:inherit;text-decoration:none;pointer-events:auto;transition:opacity .3s}

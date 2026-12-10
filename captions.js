@@ -155,6 +155,19 @@ const CAP = {
 
   /* ───────── FANNING ───────── */
 
+
+  // 픽토그램
+  'fanning/sk-picto': { ko: '', en: '' },   // 1번
+  'fanning/sk-pose': { ko: '', en: '' },   // 2번
+  'fanning/sk-orb': { ko: '', en: '' },   // 3번
+
+  // IOA
+  'fanning/sk-arena': { ko: '', en: '' },   // 1번
+
+  // 경기 흐름
+  'fanning/sk-play': { ko: '', en: '' },   // 1번
+  'fanning/sk-rule2': { ko: '', en: '' },   // 2번
+
   // 팬
   'fanning/fan-white': { ko: '', en: '' },   // 1번
   'fanning/fan-dark': { ko: '', en: '' },   // 2번
@@ -186,17 +199,29 @@ const CAP = {
   'ongi2/o33': { ko: '', en: '' },   // 1번
   'ongi2/o34': { ko: '', en: '' },   // 2번
   'ongi2/o37': { ko: '', en: '' },   // 3번
-  'ongi2/o35': { ko: '', en: '' },   // 4번
+
+  // 옹기종기 스케치
+  'ongi-sk/o1a': { ko: '', en: '' },   // 1번
+  'ongi-sk/o1b': { ko: '', en: '' },   // 2번
+  'ongi-sk/o1c': { ko: '', en: '' },   // 3번
 
   // 주렁주렁
   'ongi2/o30': { ko: '', en: '' },   // 1번
   'ongi2/o31': { ko: '', en: '' },   // 2번
-  'ongi2/o32': { ko: '', en: '' },   // 3번
+
+  // 주렁주렁 스케치
+  'ongi-sk/o2a': { ko: '', en: '' },   // 1번
+  'ongi-sk/o2b': { ko: '', en: '' },   // 2번
+  'ongi-sk/o2c': { ko: '', en: '' },   // 3번
 
   // 오순도순
   'ongi2/o27': { ko: '', en: '' },   // 1번
   'ongi2/o28': { ko: '', en: '' },   // 2번
-  'ongi2/o29': { ko: '', en: '' },   // 3번
+
+  // 오순도순 스케치
+  'ongi-sk/o3a': { ko: '', en: '' },   // 1번
+  'ongi-sk/o3b': { ko: '', en: '' },   // 2번
+  'ongi-sk/o3c': { ko: '', en: '' },   // 3번
 
   /* ───────── IMAGO ───────── */
 

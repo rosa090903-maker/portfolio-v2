@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — KIM YEWON</title>
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon/icon-32.png"><link rel="apple-touch-icon" href="assets/icon/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
 <script src="theme.js"></script>
 <script src="lang.js"></script>
 <script src="pj-data.js"></script>
@@ -228,6 +229,7 @@ html:not([data-lang="en"]) .pj-next .mono{letter-spacing:-.04em}
 .ed-p{grid-column:7/12;grid-row:2;align-self:start;margin-top:clamp(28px,7vh,90px)}
 .tx.ed .ed-p p{margin:0 0 1.1em;max-width:none;font:400 clamp(14px,1.02vw,16.5px)/1.55 "Pretendard Variable",Pretendard,sans-serif;color:var(--pg-k);word-break:keep-all}
 .tx.ed .ed-p p:first-child{text-indent:6em}
+.tx.ed .ed-p p.ed-by{margin-top:2.6em;text-indent:0;font-size:clamp(12px,.86vw,14px);opacity:.6}
 .ed-li{grid-column:1/-1;grid-row:3;list-style:none;margin:5vh 0 4vh;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:3.2vh 1.6vw}
 .ed-li li{border-top:1px solid currentColor;padding-top:10px}
 .tx.ed .ed-li i{display:block;font:400 11px/1 "Pretendard Variable",Pretendard,sans-serif;font-style:normal;opacity:.7}
@@ -279,6 +281,12 @@ html:not([data-lang="en"]) .tx.ed .ed-p p{line-height:1.75}
 html:not([data-lang="en"]) .tx.ed .ed-li span{line-height:1.75}
 .pj-lg{right:calc(clamp(16px,3.4vw,52px) + 86px)!important;top:calc(clamp(16px,3.4vh,34px) + 1px)!important}
 .vw.few .vw-strip{justify-content:center}
+/* IMAGO: 포스터는 자르지 않고 한 장 전체로 */
+html[data-pj="imago"] .pj-hero-in{background:transparent}
+html[data-pj="imago"] .pj-hero img{object-fit:contain;padding:10vh var(--gut);box-sizing:border-box}
+html[data-pj="imago"] .vw-th,html[data-pj="imago"] .vw-th.on{flex:none;width:10.4vh;max-width:none}
+html[data-pj="imago"] .vw-th img{object-fit:contain}
+@media (max-width:760px){html[data-pj="imago"] .pj-hero img{padding:12vh 6vw}html[data-pj="imago"] .vw-th,html[data-pj="imago"] .vw-th.on{width:10.4vh}}
 /* 모드: 이미지 + 이름 + 조건 */
 .md{padding:16vh var(--gut) 12vh;color:var(--pg-k)}
 .md-g+.md-g{margin-top:12vh}
@@ -308,6 +316,9 @@ html:not([data-lang="en"]) .tx.ed .ed-li span{line-height:1.75}
 .tl-pop a img{width:64px;height:40px;object-fit:cover;display:block}
 .tl-pop a:hover{opacity:.6}
 @media (max-width:760px){.md-row{grid-template-columns:1fr 1fr}.pj-lg{right:calc(clamp(16px,3.4vw,52px) + 70px)!important}.tl-pop{position:static;display:none;padding-top:10px}.pj-tools li.on .tl-pop{display:block}}
+/* 한국어일 때 큰 글씨(Pretendard)는 굵게 */
+html:not([data-lang="en"]) .tx.ed .ed-h,html:not([data-lang="en"]) .pj-next b,html:not([data-lang="en"]) .md-h b,html:not([data-lang="en"]) .md-f figcaption,html:not([data-lang="en"]) .pj-tools li>button{font-weight:700!important;letter-spacing:-.055em!important}
+html:not([data-lang="en"]) .md-f figcaption small{font-weight:400}
 </style>
 </head>
 <body>
@@ -485,6 +496,7 @@ const WRITE = {
 const NAMES = { 'morph-lab': 'morph lab<i>.</i>', 'kelp-cmf': 'KELP <i>CMF</i>', 'portfolio-v2': 'Portfolio <i>Web</i>', 'fanning': '<i>FANNING</i>', 'ongi': 'Ongi<i>jongi</i>', 'imago': '<i>IMAGO</i>' };
 const ASK = new URLSearchParams(location.search).get('p');
 const ID = WORKS[ASK] ? ASK : 'morph-lab';
+document.documentElement.dataset.pj = ID;
 if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없어서 morph lab. 을 먼저 보여 드려요.', [{ t: '전체 작업', href: 'index.html#work' }], 7000);
 
 (() => {
@@ -577,7 +589,7 @@ if (ASK && !WORKS[ASK] && window.KYStatus) KYStatus.toast('찾는 작업이 없�
   function block(b, i) {
     if (b.t) {   // 글: 사진 없이, 글자 배치로 (작은 번호 · 문단 · 항목 · 큰 제목)
       const no = ++txi;
-      return `<section class="tx ed${i ? '' : ' first'}">${both(b.t, o => `<div class="ed-top">${o.logo ? `<span class="ed-logo">${RINGS}<b>FANNING</b></span>` : ''}<span class="ed-k">${(o.k || '').replace(/^\d+\s+/, '')}</span><span class="ed-pj">${w.title.replace(/<[^>]+>/g, '')}</span></div>${(o.p || []).length ? `<div class="ed-p">${o.p.map(x => `<p>${x}</p>`).join('')}</div>` : ''}${o.li ? `<ul class="ed-li">${o.li.map(([t, d], k) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}<h2 class="ed-h">${o.h || ''}</h2>`)}</section>`;
+      return `<section class="tx ed${i ? '' : ' first'}">${both(b.t, o => `<div class="ed-top">${o.logo ? `<span class="ed-logo">${RINGS}<b>FANNING</b></span>` : ''}<span class="ed-k">${(o.k || '').replace(/^\d+\s+/, '')}</span><span class="ed-pj">${w.title.replace(/<[^>]+>/g, '')}</span></div>${(o.p || []).length || o.by ? `<div class="ed-p">${(o.p || []).map(x => `<p>${x}</p>`).join('')}${o.by ? `<p class="ed-by">${o.by}</p>` : ''}</div>` : ''}${o.li ? `<ul class="ed-li">${o.li.map(([t, d], k) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul>` : ''}<h2 class="ed-h">${o.h || ''}</h2>`)}</section>`;
     }
     if (b.m) {   // 모드: 이미지 + 이름 + 조건
       return `<section class="md">${b.m.map(gr => `<div class="md-g"><p class="md-h"><b>${gr.h.en}</b><span class="l-ko">${gr.h.ko}</span><span class="l-en">${gr.h.d}</span></p><div class="md-row">${gr.items.map(x => `<figure class="md-f"><div class="im"><img src="${at(x.img)}" alt="${x.ko.n}" loading="lazy" draggable="false"></div>${both(x, o => `<figcaption>${o.n}<small>${x.en.n === o.n ? '' : x.en.n}</small></figcaption><p>${o.v}</p><dl>${o.c.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}</figure>`).join('')}</div></div>`).join('')}</section>`;

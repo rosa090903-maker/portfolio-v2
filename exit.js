@@ -6,8 +6,10 @@
   const F = '"Pretendard Variable",Pretendard,sans-serif', SER = '"Nanum Myeongjo",serif';
   const css = document.createElement('style');
   css.textContent = `
-.ky-exit{position:fixed;right:calc(clamp(16px,3.4vw,52px) + 150px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:600;padding:4px 0;border:0;background:none;color:#fff;mix-blend-mode:difference;font:200 12px/1 ${F};letter-spacing:.02em;cursor:pointer;opacity:.75;transition:opacity .3s}
+.ky-exit{position:fixed;right:calc(clamp(16px,3.4vw,52px) + 158px);top:calc(clamp(16px,3.4vh,34px) - 3px);z-index:600;padding:4px 0;border:0;background:none;color:#fff;mix-blend-mode:difference;font:200 12px/1 ${F};letter-spacing:.02em;cursor:pointer;opacity:.75;transition:opacity .3s}
 .ky-exit:hover{opacity:1}
+.ky-exit svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+.ky-exit:hover svg{translate:2px 0}
 html:not([data-lang="en"]) .ky-exit{letter-spacing:-.04em}
 .ky-bc{position:fixed;inset:0;z-index:900;display:grid;place-items:center;align-content:center;gap:28px;padding:24px;background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;color:#fff;font-family:${F}}
 .ky-bc.on{opacity:1;visibility:visible;transition:opacity .6s ease}
@@ -33,14 +35,16 @@ html:not([data-lang="en"]) .kbc-why{font-family:${SER};font-weight:400;letter-sp
 .kbc-act{display:flex;gap:28px;justify-content:center}
 .kbc-act button,.kbc-act a{padding:4px 0;border:0;background:none;color:#fff;font:200 13px/1 ${F};text-decoration:none;cursor:pointer;opacity:.6;transition:opacity .3s}
 .kbc-act button:hover,.kbc-act a:hover{opacity:1}
+html:not([data-lang="en"]) .kbc-name{font-weight:700;letter-spacing:-.05em}
 html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,html:not([data-lang="en"]) .kbc-act button,html:not([data-lang="en"]) .kbc-act a{letter-spacing:-.04em}
-@media (max-width:760px){.ky-exit{right:calc(clamp(16px,3.4vw,52px) + 128px)}.kbc{grid-template-columns:1fr;grid-template-rows:42% 1fr;aspect-ratio:5/7;width:min(340px,84vw)}.kbc-w{max-width:100%}}`;
+@media (max-width:760px){.ky-exit{right:calc(clamp(16px,3.4vw,52px) + 136px)}.kbc{grid-template-columns:1fr;grid-template-rows:42% 1fr;aspect-ratio:5/7;width:min(340px,84vw)}.kbc-w{max-width:100%}}`;
   document.head.appendChild(css);
 
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ky-exit';
   const wrap = document.createElement('div'); wrap.className = 'ky-bc'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true');
   document.body.append(btn, wrap);
-  const label = () => { btn.textContent = L() === 'en' ? 'Exit' : '나가기'; };
+  btn.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5H4.5v13H8"/><path d="M8.5 10h8"/><path d="M13.5 6.5 17 10l-3.5 3.5"/></svg>';
+  const label = () => { const t = L() === 'en' ? 'Exit' : '나가기'; btn.setAttribute('aria-label', t); btn.title = t; };
   label(); addEventListener('langchange', () => { label(); if (wrap.classList.contains('on')) draw(); });
 
   function draw() {
