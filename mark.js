@@ -2,11 +2,11 @@
 (() => {
   const css = document.createElement('style');
   css.textContent = `
-.ky-mark{position:fixed;right:clamp(16px,3.4vw,52px);top:clamp(16px,3.4vh,34px);z-index:600;display:block;width:48px;height:11px;color:#fff;filter:drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(0,0,0,.35));cursor:pointer;transition:opacity .4s,translate .6s cubic-bezier(.2,.8,.2,1)}
-.ky-mark i{display:block;width:100%;height:100%;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
+.ky-mark{position:fixed;right:clamp(16px,3.4vw,52px);top:clamp(16px,3.4vh,34px);z-index:950;display:block;width:44px;height:20px;color:#fff;filter:drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(0,0,0,.35));cursor:pointer;transition:opacity .4s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.ky-mark i{display:block;width:100%;height:100%;background:url(assets/mark.png) center/contain no-repeat}
 .ky-mark:hover{opacity:.7;translate:-3px 0}
 .ky-mark:focus-visible{outline:1px solid #fff;outline-offset:4px}
-@media (max-width:760px){.ky-mark{width:40px;height:9px}}`;
+@media (max-width:760px){.ky-mark{width:36px;height:17px}}`;
   document.head.appendChild(css);
   const a = document.createElement('a');
   a.className = 'ky-mark'; a.href = 'index.html?w=cards'; a.setAttribute('aria-label', 'KIM YEWON, all works');

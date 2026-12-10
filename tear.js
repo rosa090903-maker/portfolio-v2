@@ -101,9 +101,25 @@
 .tr-top{width:max-content;top:clamp(22px,4vh,40px);transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .7s ease}
 .tear.at-intro .tr-top{transform:translateY(var(--name-y,45vh))}
 .tr-top b{display:block;font:300 clamp(15px,1.25vw,20px)/1 ${F};letter-spacing:-.015em;text-shadow:0 0 24px rgba(0,0,0,.18)}
-.tr-top{position:absolute}.tr-top-mk{position:absolute;left:50%;bottom:100%;translate:-50% 0;width:clamp(44px,3.6vw,60px);aspect-ratio:991/230;margin:0 0 .9em;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(0,0,0,.2))}
-.tr-st{position:absolute;left:50%;top:var(--st-y,60vh);translate:-50% 0;z-index:3;margin:0;display:grid;gap:1.35em;text-align:center;white-space:nowrap;pointer-events:none;font:100 clamp(9px,.74vw,12px)/1.5 ${F};letter-spacing:.06em;text-shadow:0 0 18px rgba(0,0,0,.2);opacity:0;transition:opacity .7s ease}
-.tear.at-intro .tr-st{opacity:1;transition:opacity 1.2s ease .5s}
+.tr-top{position:absolute}.tr-top-mk{position:absolute;left:50%;bottom:100%;translate:-50% 0;width:clamp(32px,2.6vw,42px);aspect-ratio:1175/543;margin:0 0 .9em;background:url(assets/mark.png) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(0,0,0,.2))}
+/* 첫 화면: 서명을 크게 깔고, 이름과 설명글이 그 위에 겹친다 (겹친 곳은 글자색이 뒤집힌다) */
+/* 첫 화면: 레퍼런스처럼 — 작은 크레딧 / 서명 위로 벌어진 큰 단어 / 양쪽 맞춘 문단 / 배지 */
+.tr-hero{position:absolute;left:50%;top:47%;z-index:3;width:min(72vw,1060px);translate:-50% -50%;display:grid;justify-items:center;pointer-events:none;color:#f4f3ef;opacity:0;transition:opacity .7s ease}
+.tear.at-intro .tr-hero{opacity:1;transition:opacity .9s ease .1s}
+.tear.at-intro .tr-top{opacity:0;pointer-events:none}
+.tr-cr{position:absolute;left:var(--cr-x,20vw);top:var(--cr-y,78vh);width:var(--cr-w,60vw);z-index:3;margin:0;display:flex;justify-content:space-between;gap:1.5em;pointer-events:none;color:#f4f3ef;font:100 clamp(8px,.62vw,10px)/1.4 ${F};font-weight:60;letter-spacing:.07em;text-transform:uppercase;opacity:0;transition:opacity .7s ease}
+.tear.at-intro .tr-cr{opacity:1;transition:opacity .9s ease .3s}
+.tr-cr>div{display:grid;align-content:start}
+.tr-cr dt{opacity:.62}.tr-cr dd{margin:0}
+.tr-sg{position:relative;width:100%}
+.tr-sign{display:block;width:100%;aspect-ratio:1412/368;background:url(assets/sign.png) center/contain no-repeat;opacity:.94;clip-path:inset(0 100% 0 0);transition:clip-path 0s .7s}
+.tear.at-intro .tr-sign{clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.6,0,.25,1) .25s}
+.tr-hw{position:absolute;left:0;right:0;top:30%;margin:0;display:flex;justify-content:space-between;padding:0 7% 0 9%;font:300 clamp(15px,1.75vw,28px)/1 ${F};letter-spacing:.02em;mix-blend-mode:difference;color:#fff}
+.tr-par{width:min(41%,440px);margin:clamp(14px,2.4vh,24px) 0 0;font:100 clamp(8px,.62vw,10px)/1.35 ${F};font-weight:60;letter-spacing:.06em;text-align:justify;text-align-last:left}
+.tr-badge{display:grid;justify-items:center;gap:.7em;margin:clamp(28px,6vh,64px) 0 0;font:100 clamp(8px,.62vw,10px)/1 ${F};font-weight:60;letter-spacing:.08em}
+.tr-badge i{width:clamp(22px,1.8vw,30px);aspect-ratio:1175/543;background:url(assets/mark.png) center/contain no-repeat}
+@media (max-width:760px){.tr-hero{width:92vw;top:45%}.tr-cr{display:grid;grid-template-columns:1fr 1fr;row-gap:.8em}.tr-cr>div:nth-child(even){text-align:right}.tr-hw{font-size:clamp(11px,3.4vw,15px);top:24%}.tr-par{text-align-last:auto}}
+.tr-top-mk{transition:opacity .5s ease}.tear .tr-top-mk{opacity:0}
 .tr-top span{display:block;margin-top:.6em;font:200 clamp(9px,.7vw,11px)/1.4 ${F};letter-spacing:.05em;text-indent:.05em;white-space:nowrap}
 .tr-bot{bottom:clamp(20px,4vh,40px);font:200 clamp(11px,.95vw,14px)/1.5 ${F};letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .tr-bot b{display:block;font:300 clamp(15px,1.4vw,21px)/1.2 ${F};letter-spacing:.04em}
@@ -125,7 +141,7 @@
 .tr-lang button,.tr-lg button{padding:4px 0;border:0;background:none;color:#fff;font:200 clamp(14px,1.15vw,18px)/1 ${F};letter-spacing:.02em;cursor:pointer;opacity:.55;transition:opacity .4s;text-shadow:0 0 16px rgba(0,0,0,.3)}
 .tr-lang button:hover,.tr-lang button:focus-visible,.tr-lg button.on,.tr-lg button:hover{opacity:1}
 .tr-lang button:focus-visible{outline:none}
-.tr-lg{position:absolute;right:calc(clamp(16px,3.4vw,52px) + 66px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
+.tr-lg{position:absolute;right:calc(clamp(16px,3.4vw,52px) + 62px);top:calc(clamp(16px,3.4vh,34px) + 1px);z-index:6;display:flex;gap:14px;transition:opacity .6s}
 .tr-lg button{font-size:12px}
 .tear.gate .tr-lg{opacity:0;pointer-events:none}
 .tr-top{pointer-events:auto;cursor:pointer}
@@ -190,7 +206,7 @@ html[data-lang="ko"] .tl-q{font-family:"Nanum Myeongjo",serif;font-weight:400;le
 .tr-x i{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .tr-x.done i{opacity:1}
 html.tear-on .snd-chip{opacity:0;pointer-events:none}
-@media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 54px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
+@media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 50px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
 /* 카드 화면: 카드가 화면 가득 + 매거진 배치 */
 .tr-gal{display:block!important;padding:0!important}
 .tr-fw{width:100%!important;display:block}
@@ -200,7 +216,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
 .tl-name{font-size:clamp(30px,4vw,72px)!important;line-height:.9}
 .tl-job{align-self:flex-start;margin-top:.9em;padding:.18em .42em .22em;background:#fff;color:#111;text-shadow:none;font-size:clamp(11px,.9vw,14px)}
 .tr-ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6vw;align-items:start;margin:0;padding:clamp(80px,16vh,180px) clamp(16px,3.4vw,52px) clamp(80px,16vh,170px);color:#f2f2f0}
-.tr-ct-mk{grid-column:1/3;grid-row:1;width:clamp(46px,5vw,84px);aspect-ratio:991/230;margin-top:.6em;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
+.tr-ct-mk{grid-column:1/3;grid-row:1;width:clamp(36px,3.6vw,60px);aspect-ratio:1175/543;margin-top:.6em;background:url(assets/mark.png) center/contain no-repeat}
 .tr-ct-q{grid-column:3/-1;grid-row:1;margin:0;font:200 clamp(56px,9vw,170px)/.9 ${F};letter-spacing:-.06em}
 .tr-ct-h{grid-column:3/11;grid-row:2;margin:clamp(18px,3vh,36px) 0 0;font:400 clamp(20px,2vw,34px)/1.34 ${F};letter-spacing:-.025em}
 .tr-ct-h span{background:#f2f2f0;color:#121212;padding:.02em .22em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -233,8 +249,18 @@ html[data-lang="ko"] .tr-ct-p{letter-spacing:-.03em}
       <p class="tr-t"><b>${w.name}</b></p>` : ''}
     </div>`).join('') + `
     <div class="tr-g soft"></div>
+    <div class="tr-hero">
+      <div class="tr-sg"><i class="tr-sign" aria-hidden="true"></i><p class="tr-hw"><span>KIM</span><span>YEWON.</span><span>PORTFOLIO</span></p></div>
+      <p class="tr-par">AN ONGOING EXPLORATION OF FORM, FUNCTION AND FEELING. SELECTED PROJECTS EXPLORING THE RELATIONSHIP BETWEEN PEOPLE AND DESIGN.</p>
+      <p class="tr-badge"><i aria-hidden="true"></i><span>2024 — 2026</span></p>
+    </div>
+    <dl class="tr-cr">
+      <div><dt>Designed by</dt><dd>KIM YEWON</dd></div>
+      <div><dt>Kookmin University</dt><dd>Industrial Design</dd></div>
+      <div><dt>Selected projects</dt><dd>KELP CMF, morph lab., IMAGO, FANNING, Ongijongi</dd></div>
+      <div><dt>Instagram</dt><dd>@${INSTA}</dd></div>
+    </dl>
     <h1 class="tr-top" role="link" tabindex="0" aria-label="KIM YEWON, works"><i class="tr-top-mk" aria-hidden="true"></i><b>${NAME}</b><span>${SUB}</span></h1>
-    <p class="tr-st" aria-hidden="false"><span>AN ONGOING EXPLORATION<br>OF FORM, FUNCTION AND FEELING.</span><span>SELECTED PROJECTS<br>EXPLORING THE RELATIONSHIP<br>BETWEEN PEOPLE AND DESIGN.</span><span>2024 — 2026</span></p>
     <div class="tr-lg" role="group" aria-label="Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
     <button class="tr-rec" type="button"></button>
     <div class="tr-lk"></div>
@@ -335,7 +361,6 @@ html[data-lang="ko"] .tr-ct-p{letter-spacing:-.03em}
       });
     } else {   // 첫 장의 이름: 화면 정가운데
       top.style.setProperty('--name-y', `${H / 2 - top.offsetHeight / 2 - top.offsetTop}px`);
-      el.querySelector('.tr-st').style.setProperty('--st-y', `${H / 2 + top.offsetHeight / 2 + Math.max(28, H * .045)}px`);
     }
     frame(i);
   }
@@ -349,6 +374,11 @@ html[data-lang="ko"] .tr-ct-p{letter-spacing:-.03em}
     const tt = s.querySelector('.tr-t'), nn = s.querySelector('.tr-n');
     if (tt) tt.style.transform = `translate(${bx}px,${Math.min(H * (l.fx ? .86 : .78), by + l.h + Math.max(14, H * .022))}px)`;
     if (nn) nn.style.transform = `translate(${bx}px,${by - 10}px) translateY(-100%)`;   // 네모 왼쪽 위
+    if (i === 0) {   // 첫 화면 크레딧: 아래 네모와 같은 폭, 네모 바로 위
+      const cr = el.querySelector('.tr-cr');
+      cr.style.setProperty('--cr-x', `${bx}px`); cr.style.setProperty('--cr-w', `${l.w}px`);
+      cr.style.setProperty('--cr-y', `${by - cr.offsetHeight - Math.max(12, H * .018)}px`);
+    }
   }
   const placeAll = () => slides.forEach((_, i) => place(i));
   slides.forEach((s, i) => {

@@ -70,11 +70,11 @@
 
   /* 스피커 아이콘 */
   const css = document.createElement('style');
-  css.textContent = `.ky-snd{position:fixed;right:calc(clamp(16px,3.4vw,52px) + 170px);top:calc(clamp(16px,3.4vh,34px) - 3px);z-index:600;padding:4px 0;border:0;background:none;color:#fff;filter:drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(0,0,0,.35));cursor:pointer;opacity:.85;transition:opacity .3s}
+  css.textContent = `.ky-snd{position:fixed;right:calc(clamp(16px,3.4vw,52px) + 166px);top:calc(clamp(16px,3.4vh,34px) - 3px);z-index:600;padding:4px 0;border:0;background:none;color:#fff;filter:drop-shadow(0 0 1px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(0,0,0,.35));cursor:pointer;opacity:.85;transition:opacity .3s}
 .ky-snd:hover{opacity:1}
 .ky-snd svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .ky-snd .w{transition:opacity .3s}.ky-snd.off .w{opacity:0}.ky-snd .x{opacity:0;transition:opacity .3s}.ky-snd.off .x{opacity:1}
-@media (max-width:760px){.ky-snd{right:calc(clamp(16px,3.4vw,52px) + 146px)}}`;
+@media (max-width:760px){.ky-snd{right:calc(clamp(16px,3.4vw,52px) + 142px)}}`;
   document.head.appendChild(css);
   const b = document.createElement('button'); b.type = 'button'; b.className = 'ky-snd';
   b.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5h3l4-3.5v12l-4-3.5h-3z"/><path class="w" d="M13.5 7.2c1 .8 1 4.8 0 5.6M15.6 5.4c2.2 1.9 2.2 7.3 0 9.2"/><path class="x" d="M13.5 8l4 4M17.5 8l-4 4"/></svg>';
