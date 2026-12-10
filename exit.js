@@ -157,7 +157,7 @@ html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,h
 
   /* ── 명함 저장 · QR ── */
   let last = null;
-  const SITE = /^https?:/.test(location.protocol) ? location.origin : 'http://kimyewonworks.com';
+  const SITE = /^https?:/.test(location.protocol) ? location.origin : 'https://kimyewonworks.com';
   const vcard = () => ['BEGIN:VCARD', 'VERSION:3.0', 'N:Kim;Yewon;;;', 'FN:KIM YEWON', 'ORG:Kookmin Univ.',
     'EMAIL:' + M.me.mail, 'URL:' + SITE, 'URL;type=Instagram:https://www.instagram.com/' + M.me.insta + '/', ...(M.me.arena ? ['URL;type=Are.na:' + M.me.arena] : []), 'END:VCARD'].join('\r\n');
   function withQR(fn) {
