@@ -5,5 +5,4 @@ desktop.ini
 *.tmp
 
 # IMAGO: A3 포스터만 공개 (피드 크기 이미지는 쓰지 않음)
-assets/imago/feed-*
 assets/kelp-lab/

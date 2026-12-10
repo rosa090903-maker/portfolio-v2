@@ -1,7 +1,6 @@
-/* 나가기: 누르면 명함 앞면과 뒷면이 나란히 나온다. 명함은 이 사람이 오래 본 작업에 맞춰 바뀐다 (meta.js 의 KYSeen.rank)
+/* 나가기: 누르면 명함 한 장이 나온다. 명함은 이 사람이 오래 본 작업에 맞춰 바뀐다 (meta.js 의 KYSeen.rank)
    사진은 쓰지 않고 색만 쓴다 (meta.js 의 pal: 작업 대표 사진에서 뽑은 주요 색)
-   앞면 = 관심 있게 본 작업(최대 세 개)의 색을 섞은 바탕 + 직종 · 키워드 · 툴 · 이름 · 연락처
-   뒷면 = 가장 오래 본 작업의 색 다섯 가지 */
+   명함 한 장 = 관심 있게 본 작업(최대 세 개)의 색을 섞은 바탕 + 직종 · 키워드 · 툴 · 이름 · 연락처 */
 (() => {
   if (!window.KYMeta) return;
   const M = KYMeta, L = () => (window.KYLang ? KYLang.get() : 'ko');
@@ -34,8 +33,13 @@ html:not([data-lang="en"]) .kbc-one>small{letter-spacing:-.03em}
 .kbc-mk{width:clamp(36px,4vw,52px);aspect-ratio:991/230;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
 .kbc-w{align-self:center;justify-self:end;max-width:72%;margin:0;text-align:right;font:300 clamp(10px,1vw,13px)/1.6 ${SER};word-break:keep-all}
 html[data-lang="en"] .kbc-w{font-family:${F};font-weight:200}
+/* 첫 화면처럼: 가운데 네모 박스와 그 둘레의 단어 */
+.kbc-fr{position:absolute;left:50%;top:50%;width:24%;height:40%;translate:-50% -50%;pointer-events:none}
+.kbc-bx{position:absolute;inset:0;border:1px solid var(--k);opacity:.75}
+.kbc-fr i{position:absolute;top:var(--t);translate:0 -50%;font:200 clamp(8px,.78vw,11px)/1 ${F};font-style:normal;letter-spacing:0;white-space:nowrap}
+.kbc-fr i.l{right:calc(100% + 9px)}.kbc-fr i.r{left:calc(100% + 9px)}
 .kbc-t{display:block;margin-top:.5em;font:200 clamp(9px,.85vw,11px)/1.5 ${F};letter-spacing:0}
-.kbc-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.kbc-bot{grid-row:3;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .kbc-name{margin:0;font:700 clamp(20px,2.6vw,34px)/.95 ${F};letter-spacing:-.06em}
 .kbc-name small{display:block;margin-top:.45em;font:200 clamp(9px,.85vw,11px)/1 ${F};letter-spacing:0}
 .kbc-me{display:grid;gap:4px;text-align:right;font:200 clamp(8px,.8vw,11px)/1.2 ${F}}
@@ -50,7 +54,7 @@ html:not([data-lang="en"]) .kbc-why{font-weight:300;letter-spacing:-.03em}
 .kbc-act button:hover,.kbc-act a:hover{opacity:1}
 html:not([data-lang="en"]) .kbc-name{letter-spacing:-.07em}
 html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,html:not([data-lang="en"]) .kbc-act button,html:not([data-lang="en"]) .kbc-act a{letter-spacing:-.04em}
-@media (max-width:760px){.ky-exit{right:calc(clamp(16px,3.4vw,52px) + 118px)}.ky-bc{align-content:start;padding:76px 20px 32px;gap:22px}.kbc-two{flex-direction:column;align-items:center}.kbc{width:min(420px,88vw)}.kbc-w{max-width:85%}.kbc-act{flex-wrap:wrap;gap:18px 24px}}`;
+@media (max-width:760px){.ky-exit{right:calc(clamp(16px,3.4vw,52px) + 118px)}.ky-bc{gap:22px}.kbc-two{flex-direction:column;align-items:center}.kbc{width:min(420px,88vw)}.kbc-w{max-width:85%}.kbc-act{flex-wrap:wrap;gap:18px 24px}}`;
   document.head.appendChild(css);
 
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ky-exit';
@@ -79,17 +83,15 @@ html:not([data-lang="en"]) .kbc-name small,html:not([data-lang="en"]) .kbc-top,h
     const names = top.map(id => M.works[id].name);
     const why = !top.length
       ? (l === 'en' ? 'You have not opened a project yet, so this is my plain card. Look around, and it will change with what you see.' : '아직 열어 본 작업이 없어서 기본 명함이에요. 작업을 둘러보면, 본 작업에 맞춰 명함이 바뀌어요.')
-      : (l === 'en' ? `Front: the colours of the work you looked at most, ${names.join(', ')}, mixed together. Back: the colours of ${names[0]}.` : `앞면은 오래 본 작업 ${names.join(', ')}의 색을 섞어 만들었고, 뒷면에는 ${names[0]}의 색이 있어요.`);
+      : (l === 'en' ? `A card made from the colours of the work you looked at most: ${names.join(', ')}.` : `오래 본 작업 ${names.join(', ')}의 색을 섞어 만든 명함이에요.`);
     const arena = M.me.arena;
     wrap.innerHTML = `<div class="kbc-two">
       <div class="kbc-one"><div class="kbc front" style="--b:${b};--g:${grad};--k:${ink}"><div class="kbc-mix"></div><div class="kbc-tx">
         <div class="kbc-top"><span>${job}</span><i class="kbc-mk" aria-hidden="true"></i></div>
-        <p class="kbc-w">${words.join(', ')}${tools.length ? `<span class="kbc-t">${tools.join(', ')}</span>` : ''}</p>
+        <div class="kbc-fr" aria-label="${words.join(', ')}"><span class="kbc-bx"></span>${words.map((w, k) => `<i style="--t:${((Math.floor(k / 2) + .5) / Math.ceil(words.length / 2)) * 100}%" class="${k % 2 ? 'r' : 'l'}">${w}</i>`).join('')}</div>
         <div class="kbc-bot"><p class="kbc-name">${M.me.name}<small>${M.me.school[l]}</small></p>
         <span class="kbc-me"><a href="https://www.instagram.com/${M.me.insta}/" target="_blank" rel="noopener">@${M.me.insta}</a><a href="mailto:${M.me.mail}">${M.me.mail}</a>${arena ? `<a href="${arena}" target="_blank" rel="noopener">Are.na</a>` : ''}</span></div></div></div>
-        <small>${l === 'en' ? 'Front' : '앞면'}</small></div>
-      <div class="kbc-one"><div class="kbc back" style="--b:${b};--k:${backInk}"><div class="kbc-ph">${bands}</div><span class="kbc-cap"><i class="kbc-mk" aria-hidden="true"></i></span></div>
-        <small>${l === 'en' ? 'Back' : '뒷면'}${w0 ? ` · ${w0.name}${l === 'en' ? ' colours' : '의 색'}` : ''}</small></div></div>
+        </div></div>
       <p class="kbc-why">${why}</p>
       <div class="kbc-act"><button type="button" class="kbc-x">${l === 'en' ? 'Keep looking' : '다시 둘러보기'}</button><a href="https://www.instagram.com/${M.me.insta}/" target="_blank" rel="noopener">Instagram</a><a href="mailto:${M.me.mail}">Email</a>${arena ? `<a href="${arena}" target="_blank" rel="noopener">Are.na</a>` : ''}</div>`;
     wrap.querySelector('.kbc-x').addEventListener('click', close);

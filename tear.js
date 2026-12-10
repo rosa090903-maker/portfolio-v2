@@ -13,9 +13,9 @@
   const WORKS = [
     { id: 'kelp-cmf', name: 'KELP CMF', job: 'cmf designer', bg: '#f6f6f4', img: 'assets/kelp-photo/k06.jpg', f: [.62, .62], z: 1,
       imgs: [{ img: 'assets/kelp-photo/k06.jpg', f: [.62, .62] }, { img: 'assets/kelp-photo/k23.jpg' }, { img: 'assets/kelp-photo/k11.jpg' }, { img: 'assets/kelp-photo/k01.jpg' }, { img: 'assets/kelp-photo/k13.jpg' }],
-      box: CMF_BOX, words: ['interaction', 'color', 'material', 'form', 'experiment', 'product design', 'solo project'] },
+      box: CMF_BOX, words: ['interaction', 'color', 'material', 'form', 'experiment', 'product design', 'team project', 'director'] },
     { id: 'morph-lab', name: 'morph lab.', job: 'graphic designer', bg: '#0b0b0b', img: 'assets/video/morph-experiment.jpg', video: 'assets/video/morph-experiment.mp4', f: [.5, .5], z: 1,
-      box: { x: .5, y: .43, w: .94, h: .6 }, words: ['website', 'graphic site', 'experimental', 'scientific', 'ui design', 'graphic design', 'team project'] },
+      box: { x: .5, y: .43, w: .94, h: .6 }, words: ['website', 'graphic site', 'experimental', 'scientific', 'ui design', 'graphic design', 'solo project'] },
     { id: 'imago', name: 'IMAGO', job: 'graphic designer', bg: '#eef2f6', img: 'assets/imago/poster.jpg', f: [.5, .5], z: 1,
       imgs: [{ img: 'assets/imago/poster.jpg' }, { img: 'assets/imago/poster-black.jpg' }],
       box: { x: .5, y: .42, w: .22, h: .36 }, words: ['instagram', 'exhibition', 'poster', 'molting', 'director'] },
@@ -24,7 +24,7 @@
       box: { x: .55, y: .42, w: .44, h: .4 }, words: ['olympics', 'space design', 'product design', 'future', '2056', 'team project'] },
     { id: 'ongi', name: 'Ongijongi', job: 'product designer', bg: '#f4ecdc', img: 'assets/ongi-run.jpg', f: [.5, .6], z: 1,
       imgs: [{ img: 'assets/ongi-run.jpg' }, { img: 'assets/ongi2/o33.jpg' }, { img: 'assets/ongi2/o30.jpg' }, { img: 'assets/ongi2/o27.jpg' }, { img: 'assets/ongi2/o36.jpg' }],
-      box: { x: .5, y: .44, w: .5, h: .4 }, words: ['joy', 'furniture design', 'product design', 'classic', 'reinterpretation'] },
+      box: { x: .5, y: .44, w: .5, h: .4 }, words: ['joy', 'furniture design', 'product design', 'classic', 'reinterpretation', 'team project'] },
   ];
   // 마지막 화면: 글자 없이 사진만 (누르면 그 작업으로)
   const GALLERY = [
@@ -101,6 +101,9 @@
 .tr-top{width:max-content;top:clamp(22px,4vh,40px);transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .7s ease}
 .tear.at-intro .tr-top{transform:translateY(var(--name-y,45vh))}
 .tr-top b{display:block;font:300 clamp(15px,1.25vw,20px)/1 ${F};letter-spacing:-.015em;text-shadow:0 0 24px rgba(0,0,0,.18)}
+.tr-top{position:absolute}.tr-top-mk{position:absolute;left:50%;bottom:100%;translate:-50% 0;width:clamp(44px,3.6vw,60px);aspect-ratio:991/230;margin:0 0 .9em;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(0,0,0,.2))}
+.tr-st{position:absolute;left:50%;top:var(--st-y,60vh);translate:-50% 0;z-index:3;margin:0;display:grid;gap:1.35em;text-align:center;white-space:nowrap;pointer-events:none;font:100 clamp(9px,.74vw,12px)/1.5 ${F};letter-spacing:.06em;text-shadow:0 0 18px rgba(0,0,0,.2);opacity:0;transition:opacity .7s ease}
+.tear.at-intro .tr-st{opacity:1;transition:opacity 1.2s ease .5s}
 .tr-top span{display:block;margin-top:.6em;font:200 clamp(9px,.7vw,11px)/1.4 ${F};letter-spacing:.05em;text-indent:.05em;white-space:nowrap}
 .tr-bot{bottom:clamp(20px,4vh,40px);font:200 clamp(11px,.95vw,14px)/1.5 ${F};letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .tr-bot b{display:block;font:300 clamp(15px,1.4vw,21px)/1.2 ${F};letter-spacing:.04em}
@@ -188,6 +191,27 @@ html[data-lang="ko"] .tl-q{font-family:"Nanum Myeongjo",serif;font-weight:400;le
 .tr-x.done i{opacity:1}
 html.tear-on .snd-chip{opacity:0;pointer-events:none}
 @media (max-width:760px){.tr-lg{right:calc(clamp(16px,3.4vw,52px) + 54px)}.tr-bot{white-space:normal;width:88vw}.tr-gal{justify-content:flex-start}.tr-feed{grid-template-columns:1fr 1fr}.tr-fw{width:92vw}}
+/* 카드 화면: 카드가 화면 가득 + 매거진 배치 */
+.tr-gal{display:block!important;padding:0!important}
+.tr-fw{width:100%!important;display:block}
+.tr-feed{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:0;height:100vh;height:100svh}
+.tr-tile{aspect-ratio:auto;height:100%;min-height:0}
+.tr-tile .tl{padding:clamp(16px,2.4vw,34px)}
+.tl-name{font-size:clamp(30px,4vw,72px)!important;line-height:.9}
+.tl-job{align-self:flex-start;margin-top:.9em;padding:.18em .42em .22em;background:#fff;color:#111;text-shadow:none;font-size:clamp(11px,.9vw,14px)}
+.tr-ct{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.6vw;align-items:start;margin:0;padding:clamp(80px,16vh,180px) clamp(16px,3.4vw,52px) clamp(80px,16vh,170px);color:#f2f2f0}
+.tr-ct-mk{grid-column:1/3;grid-row:1;width:clamp(46px,5vw,84px);aspect-ratio:991/230;margin-top:.6em;background:currentColor;-webkit-mask:url(assets/mark.png) center/contain no-repeat;mask:url(assets/mark.png) center/contain no-repeat}
+.tr-ct-q{grid-column:3/-1;grid-row:1;margin:0;font:200 clamp(56px,9vw,170px)/.9 ${F};letter-spacing:-.06em}
+.tr-ct-h{grid-column:3/11;grid-row:2;margin:clamp(18px,3vh,36px) 0 0;font:400 clamp(20px,2vw,34px)/1.34 ${F};letter-spacing:-.025em}
+.tr-ct-h span{background:#f2f2f0;color:#121212;padding:.02em .22em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.tr-ct-p{grid-column:3/9;grid-row:3;margin-top:clamp(56px,12vh,150px);font:400 clamp(15px,1.22vw,20px)/1.55 ${F};letter-spacing:-.01em}
+.tr-ct-p p{margin:0 0 1em}
+.tr-school{color:#8d929b}
+.tr-home{margin-top:clamp(40px,8vh,90px);padding:0;border:0;background:none;color:#f2f2f0;cursor:pointer;font:200 clamp(15px,1.2vw,19px)/1 ${F};letter-spacing:-.02em;transition:opacity .3s}.tr-home:hover{opacity:.55}
+.tr-ct-l{display:flex;flex-wrap:wrap;gap:.2em 1.6em}
+.tr-ct-b{font:inherit!important;letter-spacing:inherit!important;color:#f2f2f0}
+html[data-lang="ko"] .tr-ct-p{letter-spacing:-.03em}
+@media (max-width:760px){.tr-feed{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.tl-name{font-size:clamp(22px,7vw,34px)!important}.tr-ct-mk{grid-column:1/-1;margin:0 0 18px}.tr-ct-q{grid-column:1/-1;grid-row:2;font-size:clamp(44px,13vw,64px)}.tr-ct-h{grid-column:1/-1;grid-row:3}.tr-ct-p{grid-column:1/-1;grid-row:4;margin-top:9vh}}
 `;
   document.head.appendChild(css);
 
@@ -209,12 +233,13 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
       <p class="tr-t"><b>${w.name}</b></p>` : ''}
     </div>`).join('') + `
     <div class="tr-g soft"></div>
-    <h1 class="tr-top" role="link" tabindex="0" aria-label="KIM YEWON, works"><b>${NAME}</b><span>${SUB}</span></h1>
+    <h1 class="tr-top" role="link" tabindex="0" aria-label="KIM YEWON, works"><i class="tr-top-mk" aria-hidden="true"></i><b>${NAME}</b><span>${SUB}</span></h1>
+    <p class="tr-st" aria-hidden="false"><span>AN ONGOING EXPLORATION<br>OF FORM, FUNCTION AND FEELING.</span><span>SELECTED PROJECTS<br>EXPLORING THE RELATIONSHIP<br>BETWEEN PEOPLE AND DESIGN.</span><span>2024 — 2026</span></p>
     <div class="tr-lg" role="group" aria-label="Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button></div>
     <button class="tr-rec" type="button"></button>
     <div class="tr-lk"></div>
     <p class="tr-bot"><b class="tr-job"></b><span class="tr-info"></span></p>
-    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><p>${NAME}</p><p class="r">${SUB}</p><div class="tr-feed"></div><div class="tr-ct"><p class="tr-ct-top"><span class="tr-works"></span><span class="tr-school"></span></p><a class="tr-ct-b" href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a class="tr-ct-b" href="mailto:${MAIL}">${MAIL}</a><a class="tr-ct-b" href="https://www.are.na/yewon-kim-qtztbwpksaq" target="_blank" rel="noopener">Are.na</a></div></div></div>`;
+    <div class="tr-gal" data-lenis-prevent><div class="tr-fw"><div class="tr-feed"></div><div class="tr-ct"><i class="tr-ct-mk" aria-hidden="true"></i><p class="tr-ct-q">${NAME}</p><p class="tr-ct-h"><span>${SUB}</span></p><div class="tr-ct-p"><p class="tr-school"></p><p class="tr-ct-l"><a class="tr-ct-b" href="${INSTA_URL}" target="_blank" rel="noopener">@${INSTA}</a><a class="tr-ct-b" href="mailto:${MAIL}">${MAIL}</a><a class="tr-ct-b" href="https://www.are.na/yewon-kim-qtztbwpksaq" target="_blank" rel="noopener">Are.na</a></p><button type="button" class="tr-home"></button></div></div></div></div>`;
   document.body.appendChild(el);
   root.classList.add('tear-on');
   const rec = el.querySelector('.tr-rec'), lk = el.querySelector('.tr-lk'), slides = [...el.querySelectorAll('.tr-s')], job = el.querySelector('.tr-job'), top = el.querySelector('.tr-top'), gal = el.querySelector('.tr-gal'), feed = el.querySelector('.tr-feed');
@@ -227,7 +252,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
       s.querySelectorAll('.tr-w').forEach(p => { p.textContent = T(p.dataset.k); });
     });
     el.querySelector('.tr-info').innerHTML = INFO[l];
-    el.querySelector('.tr-works').textContent = l === 'ko' ? '연락처' : 'Contact';
+    el.querySelector('.tr-home').textContent = l === 'ko' ? '처음으로 ↑' : 'Back to start ↑';
     el.querySelector('.tr-school').textContent = l === 'ko' ? '국민대학교 공업디자인학과' : 'Kookmin Univ. Industrial Design';
     feed.innerHTML = GALLERY.map(tile).join('');
     if (cur === GAL) feed.querySelectorAll('img').forEach(g => g.loading = 'eager');
@@ -310,6 +335,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
       });
     } else {   // 첫 장의 이름: 화면 정가운데
       top.style.setProperty('--name-y', `${H / 2 - top.offsetHeight / 2 - top.offsetTop}px`);
+      el.querySelector('.tr-st').style.setProperty('--st-y', `${H / 2 + top.offsetHeight / 2 + Math.max(28, H * .045)}px`);
     }
     frame(i);
   }
@@ -552,6 +578,7 @@ html.tear-on .snd-chip{opacity:0;pointer-events:none}
   const qw = new URLSearchParams(location.search).get('w');
   const startAt = qw === 'cards' ? GAL : Math.min(GAL, Math.max(0, +qw || 0));
   window.KYToCards = toCards;   // 오른쪽 위 심볼 (mark.js)
+  el.querySelector('.tr-home').addEventListener('click', () => { gal.scrollTop = 0; show(0); });
   show(startAt);   // ?w=3 → 세 번째 작업부터 (?w=6 → 사진 화면)
   requestAnimationFrame(loop);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('init')));

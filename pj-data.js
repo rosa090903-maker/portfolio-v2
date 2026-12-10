@@ -274,6 +274,7 @@ const PAGES = {
       ko: { k: 'INDUSTRIAL DESIGN EXHIBITION', h: 'IMAGO', p: ['그들은 아직 완성되지 않은 채, 이전의 모습과 앞으로 되어갈 모습 사이 어딘가에 머물러 있는 것처럼 보일지도 모른다.', '하지만 보이지 않는 곳에서는 이미 변화가 시작되었다. 겨울이 찾아오면, 그들은 이전의 모습을 벗어나 새로운 날개와 아직 가보지 못한 곳을 향한 가능성을 품고 나오게 될 것이다.'] },
       en: { k: 'INDUSTRIAL DESIGN EXHIBITION', h: 'IMAGO', p: ['They may still appear unfinished, hidden somewhere between what they were and what they are about to become.', 'But transformation has already begun beneath the surface. When winter arrives, they will step out of their old form, carrying new wings and the possibility of somewhere they have never been before.'] } } },
     { g: { ko: '포스터', en: 'Poster' }, d: { ko: '', en: '' }, items: ['imago/poster', 'imago/poster-black'] },
+    { g: { ko: '색상 베리에이션', en: 'Colour variations' }, d: { ko: '', en: '' }, items: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11'].map(n => 'imago/feed-' + n) },
   ],
 };
 
@@ -282,6 +283,6 @@ const BY = {
   'kelp-cmf': { ko: '재료와 생산공정 수업에서 다섯 명이 함께한 작업이다. 나는 총 디렉터로 실험의 방향부터 제품과 사진까지 전체를 이끌었다.', en: 'Made by a team of five in a Materials and Manufacturing class. As creative director, I led the whole project, from the direction of the experiments to the products and photographs.' },
   'morph-lab': { ko: '혼자 기획하고, 디자인하고, 웹으로 만들었다.', en: 'Planned, designed and built for the web on my own.' },
   'fanning': { ko: '세 명이 함께 만들었다. 나는 그래픽 디자인을 맡았고 경기 기획에도 함께했다.', en: 'Made by a team of three. I worked as the graphic designer and took part in planning the game.' },
-  'ongi': { ko: '프로덕트디자인 IV 수업에서 세 명이 함께 만든 가구다.', en: 'Furniture made by a team of three in Product Design IV.' },
+  'ongi': { ko: '프로덕트디자인 IV 수업에서 세 명이 함께 만든 가구다. 나는 기획과 제품 디자인을 맡았고, 그래픽 디자인도 했다.', en: 'Furniture made by a team of three in Product Design IV. I worked on planning and product design, and did the graphic design too.' },
 };
 for (const id in BY) { const b = (PAGES[id] || []).find(x => x.t); if (b) { b.t.ko.by = BY[id].ko; b.t.en.by = BY[id].en; } }
